@@ -1,6 +1,7 @@
 import { defineConfig } from 'vitepress'
+import { withMermaid } from 'vitepress-plugin-mermaid'
 
-export default defineConfig({
+export default withMermaid(defineConfig({
   title: 'Mozia',
   description: 'Open-source backend platform with realtime APIs and built-in developer debugging tools.',
   base: '/mozia-docs/',
@@ -58,6 +59,7 @@ export default defineConfig({
       {
         text: 'SDK',
         items: [
+          { text: 'Installation', link: '/sdk/installation' },
           { text: 'JavaScript SDK', link: '/sdk/javascript' },
           { text: 'Authentication', link: '/sdk/authentication' },
           { text: 'Queries', link: '/sdk/queries' },
@@ -104,11 +106,13 @@ export default defineConfig({
         text: 'Deployment',
         items: [
           { text: 'Self-Hosting', link: '/deployment/self-hosting' },
+          { text: 'Production Checklist', link: '/deployment/production-checklist' },
         ],
       },
       {
         text: 'Architecture',
         items: [
+          { text: 'Platform Overview', link: '/architecture/platform-overview' },
           { text: 'Overview', link: '/architecture/overview' },
           { text: 'Event System', link: '/architecture/event-system' },
           { text: 'Query Engine', link: '/architecture/query-engine' },
@@ -119,6 +123,7 @@ export default defineConfig({
       {
         text: 'REST API',
         items: [
+          { text: 'Errors', link: '/api/errors' },
           { text: 'Authentication', link: '/api/authentication' },
           { text: 'Collections', link: '/api/collections' },
           { text: 'Records', link: '/api/records' },
@@ -139,4 +144,4 @@ export default defineConfig({
       copyright: 'Copyright © 2024 Mozia Platform',
     },
   },
-})
+}))

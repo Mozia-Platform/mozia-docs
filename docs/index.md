@@ -4,14 +4,14 @@ layout: home
 hero:
   name: Mozia
   text: Open-source backend platform
-  tagline: Realtime APIs and built-in developer debugging tools.
+  tagline: Similar to Firebase and Supabase, but designed with powerful developer debugging tools built in.
   image:
     src: /icon.png
     alt: Mozia
   actions:
     - theme: brand
       text: Get Started
-      link: /getting-started/installation
+      link: /getting-started/quick-start
     - theme: alt
       text: GitHub Repository
       link: https://github.com/Mozia-Platform/mozia
