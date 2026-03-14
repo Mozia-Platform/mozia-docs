@@ -3,9 +3,16 @@ import { withMermaid } from 'vitepress-plugin-mermaid'
 
 export default withMermaid(defineConfig({
   title: 'Mozia',
-  description: 'Open-source backend platform with realtime APIs and built-in developer debugging tools.',
+  description: 'Open-source Firebase alternative. Self-hosted backend platform with realtime APIs, MBaaS for modern apps, and built-in developer debugging tools.',
   base: '/mozia-docs/',
+  head: [
+    ['meta', { name: 'keywords', content: 'open source Firebase alternative, self-hosted backend platform, realtime backend infrastructure, MBaaS, backend as a service, Parse alternative, Supabase alternative' }],
+  ],
   themeConfig: {
+    editLink: {
+      pattern: 'https://github.com/Mozia-Platform/mozia-docs/edit/main/docs/:path',
+      text: 'Edit this page on GitHub',
+    },
     logo: '/icon.png',
     nav: [
       { text: 'Home', link: '/' },
@@ -25,6 +32,7 @@ export default withMermaid(defineConfig({
         items: [
           { text: 'Introduction', link: '/introduction' },
           { text: 'Why Mozia', link: '/introduction/why-mozia' },
+          { text: 'How Mozia Works', link: '/introduction/how-mozia-works' },
         ],
       },
       {
@@ -54,6 +62,7 @@ export default withMermaid(defineConfig({
           { text: 'Blog', link: '/examples/blog' },
           { text: 'Chat App', link: '/examples/chat-app' },
           { text: 'E-commerce', link: '/examples/ecommerce' },
+          { text: 'Social Network', link: '/examples/social-network' },
         ],
       },
       {

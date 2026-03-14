@@ -4,7 +4,7 @@ layout: home
 hero:
   name: Mozia
   text: Open-source backend platform
-  tagline: Similar to Firebase and Supabase, but designed with powerful developer debugging tools built in.
+  tagline: Open source Firebase alternative. Self-hosted backend platform with realtime APIs and powerful developer debugging tools built in.
   image:
     src: /icon.png
     alt: Mozia
