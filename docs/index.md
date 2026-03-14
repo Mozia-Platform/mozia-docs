@@ -1,0 +1,44 @@
+---
+layout: home
+
+hero:
+  name: Mozia
+  text: Open-source backend platform
+  tagline: Realtime APIs and built-in developer debugging tools.
+  image:
+    src: /logo.svg
+    alt: Mozia
+  actions:
+    - theme: brand
+      text: Get Started
+      link: /getting-started/installation
+    - theme: alt
+      text: GitHub Repository
+      link: https://github.com/Mozia-Platform/mozia
+    - theme: alt
+      text: JavaScript SDK
+      link: /sdk/javascript
+
+features:
+  - icon: 🗄️
+    title: Dynamic Collections & Records
+    details: Schema-flexible collections with JSONB storage. Create, query, and update records with Parse-style operators.
+  - icon: ⚡
+    title: Parse-style Query Engine
+    details: Rich query operators ($gt, $in, $regex), cursor pagination, and JSONB indexing for fast queries.
+  - icon: 📡
+    title: Realtime Subscriptions
+    details: LiveQuery subscriptions over WebSockets. Get notified when records match your query.
+  - icon: ☁️
+    title: Cloud Functions & Hooks
+    details: beforeSave, afterSave, beforeDelete, afterDelete. Run custom logic on the server.
+  - icon: 🔔
+    title: Push Notifications
+    details: FCM and APNS support. Send to users, channels, or broadcast.
+  - icon: 📁
+    title: File Storage
+    details: Upload, list, and serve files. Integrates with your storage backend.
+  - icon: 🛠️
+    title: Developer DevTools
+    details: Query Playground, API Debugger, Realtime Tester, Event Inspector, Time Travel, and more.
+---
