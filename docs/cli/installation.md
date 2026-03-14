@@ -1,24 +1,81 @@
 # CLI Installation
 
-The Mozia CLI (`mozia-cli`) is planned for future release. It will provide:
+The Mozia CLI (`mozia-cli`) provides command-line access to your Mozia platform for developer workflows and CI/CD.
 
-- `mozia login` — Authenticate with dashboard or API key
-- `mozia apps list` — List apps
-- `mozia collections create` — Create collections
-- `mozia records query` — Query records from terminal
-- `mozia push send` — Send push notifications
-- `mozia functions deploy` — Deploy cloud functions (future)
-
-## Status
-
-The CLI is on the roadmap. For now, use the REST API or dashboard.
-
-## Planned install
+## Install
 
 ```bash
 npm install -g mozia-cli
-# or
-npx mozia-cli
 ```
 
-See [Commands](/cli/commands) for planned command reference.
+Or run without installing:
+
+```bash
+npx mozia-cli --help
+```
+
+## Requirements
+
+- Node.js 18+
+- A Mozia server (self-hosted or cloud)
+
+## First-time setup
+
+1. **Log in** to your Mozia server:
+
+```bash
+mozia login
+```
+
+You'll be prompted for:
+- **Server URL** — e.g. `http://localhost:8000` or `https://api.mozia.io`
+- **Email** — Your dashboard user email
+- **Password** — Your dashboard user password
+
+2. **Verify** you're connected:
+
+```bash
+mozia apps list
+```
+
+## Configuration
+
+Credentials are stored in `~/.mozia/config.json`:
+
+```json
+{
+  "serverURL": "http://localhost:8000",
+  "token": "your-sanctum-token"
+}
+```
+
+### Environment variables
+
+| Variable | Description |
+|----------|-------------|
+| `MOZIA_CONFIG_DIR` | Override config directory (default: `~/.mozia`) |
+
+### Non-interactive login
+
+For CI/CD, use flags to avoid prompts:
+
+```bash
+mozia login --server https://api.mozia.io --email ci@example.com --password $MOZIA_PASSWORD
+```
+
+### Logout
+
+```bash
+mozia logout
+```
+
+### View config
+
+```bash
+mozia config show
+```
+
+## Next steps
+
+- [Commands reference](/cli/commands) — Full list of available commands
+- [Quick Start](/getting-started/quick-start) — Create your first app via dashboard or API

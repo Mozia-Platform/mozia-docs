@@ -24,6 +24,8 @@ In the dashboard, create an app (e.g. "My App"). Go to **Settings → App Keys**
 
 Create a collection named `posts` via the dashboard or API.
 
+**CLI alternative:** Install `mozia-cli` and run `mozia login`, then `mozia collections create --app 1 --name posts`. See [CLI docs](/cli/installation).
+
 ## 4. Install the SDK
 
 ```bash
