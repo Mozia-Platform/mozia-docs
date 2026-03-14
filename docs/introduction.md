@@ -1,6 +1,6 @@
 # Introduction
 
-Mozia is an **open-source Backend-as-a-Service (MBaaS)** platform. Think Firebase, Supabase, or Parse Server—but self-hosted and built for developers who want full control.
+Mozia is an **open-source Backend-as-a-Service (MBaaS)** platform. See [Why Mozia](/introduction/why-mozia) for a comparison with Firebase, Supabase, and Parse. Think Firebase, Supabase, or Parse Server—but self-hosted and built for developers who want full control.
 
 ## What is Mozia?
 

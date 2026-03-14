@@ -1,7 +1,27 @@
+# Dependencies
 node_modules/
+
+# Build output
 dist/
 docs/.vitepress/dist/
+docs/.vitepress/cache/
+
+# System
 .DS_Store
+Thumbs.db
+
+# Logs
 *.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Environment
 .env
 .env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

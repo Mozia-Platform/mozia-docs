@@ -1,6 +1,6 @@
 # JavaScript SDK
 
-The official Mozia SDK for JavaScript and TypeScript: `@mozia/js` v0.2.0.
+> **@mozia/js** `v0.2.0` — Official Mozia SDK for JavaScript and TypeScript.
 
 ## Installation
 

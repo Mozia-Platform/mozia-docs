@@ -1,0 +1,99 @@
+# E-commerce with Mozia
+
+Build an e-commerce backend: products, orders, cart.
+
+## Collections
+
+| Collection | Purpose |
+|------------|---------|
+| `products` | Product catalog |
+| `orders` | Customer orders |
+| `order_items` | Line items in orders |
+
+## Schema
+
+**products**
+
+```json
+{
+  "name": "Widget",
+  "price": 29.99,
+  "stock": 100,
+  "category": "electronics"
+}
+```
+
+**orders**
+
+```json
+{
+  "user_id": 1,
+  "status": "pending",
+  "total": 59.98,
+  "created_at": "2024-03-14T12:00:00Z"
+}
+```
+
+**order_items**
+
+```json
+{
+  "order_id": 1,
+  "product_id": 42,
+  "quantity": 2,
+  "price": 29.99
+}
+```
+
+## Query products
+
+```ts
+const { data: products } = await mozia.records.query(appId, productsId, {
+  where: {
+    category: 'electronics',
+    stock: { $gt: 0 },
+  },
+  order: '-created_at',
+  limit: 20,
+});
+```
+
+## Create order
+
+```ts
+const { data: order } = await mozia.records.create(appId, ordersId, {
+  user_id: userId,
+  status: 'pending',
+  total: 59.98,
+  created_at: new Date().toISOString(),
+});
+
+await mozia.records.create(appId, orderItemsId, {
+  order_id: order.id,
+  product_id: product.id,
+  quantity: 2,
+  price: product.data.price,
+});
+```
+
+## Update order status
+
+```ts
+await mozia.records.patch(appId, ordersId, order.id, {
+  status: 'shipped',
+});
+```
+
+## Realtime inventory (low stock)
+
+```ts
+await mozia.livequery.subscribe(
+  appId,
+  'products',
+  { where: { stock: { $lte: 5 } } },
+  {
+    onEnter: (p) => alertLowStock(p),
+    onUpdate: (p) => alertLowStock(p),
+  }
+);
+```

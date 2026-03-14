@@ -6,7 +6,7 @@ hero:
   text: Open-source backend platform
   tagline: Realtime APIs and built-in developer debugging tools.
   image:
-    src: /logo.svg
+    src: /icon.png
     alt: Mozia
   actions:
     - theme: brand

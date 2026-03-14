@@ -5,11 +5,12 @@ export default defineConfig({
   description: 'Open-source backend platform with realtime APIs and built-in developer debugging tools.',
   base: '/mozia-docs/',
   themeConfig: {
-    logo: '/logo.svg',
+    logo: '/icon.png',
     nav: [
       { text: 'Home', link: '/' },
-      { text: 'Getting Started', link: '/getting-started/installation' },
+      { text: 'Getting Started', link: '/getting-started/quick-start' },
       { text: 'SDK', link: '/sdk/javascript' },
+      { text: 'Examples', link: '/examples/blog' },
       { text: 'Platform', link: '/platform/collections' },
       { text: 'DevTools', link: '/devtools/overview' },
       { text: 'CLI', link: '/cli/installation' },
@@ -22,16 +23,36 @@ export default defineConfig({
         text: 'Introduction',
         items: [
           { text: 'Introduction', link: '/introduction' },
+          { text: 'Why Mozia', link: '/introduction/why-mozia' },
         ],
       },
       {
         text: 'Getting Started',
         items: [
+          { text: 'Quick Start', link: '/getting-started/quick-start' },
           { text: 'Installation', link: '/getting-started/installation' },
           { text: 'Create First App', link: '/getting-started/create-first-app' },
           { text: 'Create Collection', link: '/getting-started/create-collection' },
           { text: 'Create Record', link: '/getting-started/create-record' },
           { text: 'Querying Records', link: '/getting-started/querying-records' },
+        ],
+      },
+      {
+        text: 'Concepts',
+        items: [
+          { text: 'Apps', link: '/concepts/apps' },
+          { text: 'Collections', link: '/concepts/collections' },
+          { text: 'Records', link: '/concepts/records' },
+          { text: 'ACL', link: '/concepts/acl' },
+          { text: 'Realtime', link: '/concepts/realtime' },
+        ],
+      },
+      {
+        text: 'Examples',
+        items: [
+          { text: 'Blog', link: '/examples/blog' },
+          { text: 'Chat App', link: '/examples/chat-app' },
+          { text: 'E-commerce', link: '/examples/ecommerce' },
         ],
       },
       {
@@ -77,6 +98,12 @@ export default defineConfig({
         items: [
           { text: 'Installation', link: '/cli/installation' },
           { text: 'Commands', link: '/cli/commands' },
+        ],
+      },
+      {
+        text: 'Deployment',
+        items: [
+          { text: 'Self-Hosting', link: '/deployment/self-hosting' },
         ],
       },
       {

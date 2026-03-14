@@ -1,5 +1,35 @@
 # Realtime Architecture
 
+## Flow diagram
+
+```mermaid
+graph TD
+    Client[Client SDK]
+    Subscribe[POST /realtime/subscribe]
+    Manager[RealtimeSubscriptionManager]
+    Reverb[Reverb / WebSocket]
+    Auth[POST /broadcasting/auth]
+    EventBus[Event Bus]
+    Broadcaster[RealtimeEventBroadcaster]
+    Matcher[QueryMatcher]
+    ACL[ACL Check]
+
+    Client -->|1. subscribe| Subscribe
+    Subscribe --> Manager
+    Manager -->|2. channel + id| Client
+    Client -->|3. connect| Reverb
+    Client -->|4. auth| Auth
+    Reverb -->|5. private channel| Client
+
+    RecordChange[Record Created/Updated/Deleted] --> EventBus
+    EventBus --> Broadcaster
+    Broadcaster -->|6. find subscriptions| Manager
+    Broadcaster --> Matcher
+    Matcher --> ACL
+    ACL -->|7. broadcast| Reverb
+    Reverb -->|8. event| Client
+```
+
 ## Components
 
 | Component | Role |
