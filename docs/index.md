@@ -18,6 +18,9 @@ hero:
     - theme: alt
       text: JavaScript SDK
       link: /sdk/javascript
+    - theme: alt
+      text: iOS / Android
+      link: /sdk/installation
 
 features:
   - icon: 🗄️
@@ -38,6 +41,9 @@ features:
   - icon: 📁
     title: File Storage
     details: Upload, list, and serve files. Integrates with your storage backend.
+  - icon: 🔌
+    title: Plugin Marketplace
+    details: Search, rate limit, analytics, payments plugins. Enable and configure per app.
   - icon: 🛠️
     title: Developer DevTools
     details: Query Playground, API Debugger, Realtime Tester, Event Inspector, Time Travel, and more.

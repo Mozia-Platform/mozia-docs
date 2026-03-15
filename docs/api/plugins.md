@@ -1,0 +1,115 @@
+# Plugins API
+
+Manage plugins per app via the REST API.
+
+## List available plugins
+
+```http
+GET /api/plugins
+```
+
+**Auth:** None (public)
+
+**Response:**
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": "search",
+      "name": "Full-Text Search",
+      "version": "1.0.0",
+      "description": "Full-text search across records in your collections.",
+      "category": "search"
+    },
+    {
+      "id": "rate-limit",
+      "name": "Per-App Rate Limit",
+      "version": "1.0.0",
+      "description": "Configure custom rate limits per app.",
+      "category": "rate-limit"
+    }
+  ]
+}
+```
+
+## List plugins for an app
+
+```http
+GET /api/apps/{app}/plugins
+```
+
+**Auth:** API key or Sanctum (app member)
+
+**Response:**
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "id": "search",
+      "name": "Full-Text Search",
+      "version": "1.0.0",
+      "description": "Full-text search across records in your collections.",
+      "category": "search",
+      "enabled": true,
+      "config": {}
+    }
+  ]
+}
+```
+
+## Enable a plugin
+
+```http
+POST /api/apps/{app}/plugins
+Content-Type: application/json
+
+{
+  "plugin_id": "rate-limit",
+  "config": {
+    "requests_per_minute": 200
+  }
+}
+```
+
+**Auth:** API key or Sanctum (app admin)
+
+**Response:** `201 Created`
+
+```json
+{
+  "success": true,
+  "data": {
+    "plugin_id": "rate-limit",
+    "enabled": true,
+    "config": { "requests_per_minute": 200 }
+  }
+}
+```
+
+## Update plugin config
+
+```http
+PUT /api/apps/{app}/plugins/{pluginId}
+Content-Type: application/json
+
+{
+  "config": { "requests_per_minute": 300 },
+  "enabled": true
+}
+```
+
+**Auth:** API key or Sanctum (app admin)
+
+## Disable a plugin
+
+```http
+DELETE /api/apps/{app}/plugins/{pluginId}
+```
+
+**Auth:** API key or Sanctum (app admin)
+
+**Response:** `200 OK` with `{ "success": true, "message": "Plugin disabled." }`

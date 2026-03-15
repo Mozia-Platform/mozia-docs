@@ -13,6 +13,7 @@ Mozia provides:
 - **Push notifications** — FCM and APNS
 - **Cloud functions** — Server-side logic and hooks
 - **File storage** — Upload and serve files
+- **Plugin marketplace** — Search, rate limit, analytics, payments plugins
 - **DevTools** — Built-in debugging in the dashboard
 
 ## Who is it for?
@@ -33,7 +34,7 @@ Mozia provides:
 
 - **Backend:** Laravel 12, PostgreSQL, Redis
 - **Realtime:** Laravel Reverb (WebSockets)
-- **SDK:** `@mozia/js` (TypeScript/JavaScript)
+- **SDKs:** `@mozia/js` (JavaScript/TypeScript), mozia-ios (Swift), mozia-android (Kotlin)
 
 ## Next steps
 

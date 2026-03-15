@@ -65,6 +65,8 @@ const client = mozia.withSession(data.session_token);
 
 ## Next
 
+- [iOS SDK](/sdk/ios/) — Swift for iOS/macOS
+- [Android SDK](/sdk/android/) — Kotlin for Android
 - [Authentication](/sdk/authentication)
 - [Queries](/sdk/queries)
 - [Realtime](/sdk/realtime)

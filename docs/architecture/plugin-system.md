@@ -1,29 +1,44 @@
 # Plugin System
 
-Mozia supports plugins for extending functionality.
+Mozia supports plugins for extending functionality. Plugins can add API routes, event listeners, and per-app configuration.
+
+## Plugin Marketplace
+
+Enable and configure plugins per app via the REST API.
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/plugins` | GET | List all available plugins |
+| `/api/apps/{app}/plugins` | GET | List plugins for an app |
+| `/api/apps/{app}/plugins` | POST | Enable a plugin |
+| `/api/apps/{app}/plugins/{pluginId}` | PUT | Update config |
+| `/api/apps/{app}/plugins/{pluginId}` | DELETE | Disable a plugin |
+
+See [Plugins API](/api/plugins) for full reference.
+
+## Built-in plugins
+
+| Plugin | ID | Description |
+|--------|-----|-------------|
+| Full-Text Search | `search` | `GET /api/apps/{app}/search?q=term` |
+| Per-App Rate Limit | `rate-limit` | `GET /api/apps/{app}/rate-limit/config` |
+| Analytics Export | `analytics` | `GET /api/apps/{app}/analytics/export` |
+| Payments (Stripe) | `payments` | `POST /api/apps/{app}/payments/create-intent` |
 
 ## Structure
 
-Plugins live in `plugins/` and are registered in config.
-
-## Example: Search plugin
-
-The Search plugin adds full-text search to collections. It:
-
-- Indexes record data
-- Exposes search API
-- Integrates with query engine
+Plugins live in `plugins/` and are registered in `config/mozia.php`.
 
 ## Creating a plugin
 
 1. Create folder `plugins/YourPlugin/`
-2. Register in `config/modules.php` or plugin config
-3. Implement hooks/listeners as needed
-4. Expose API routes if needed
+2. Implement `PluginInterface` (extend `BasePlugin`)
+3. Add to `config/mozia.php` under `plugins.enabled`
+4. Add PSR-4 autoload in `composer.json`
+5. Run `composer dump-autoload`
 
 ## Extensibility points
 
 - Event listeners (RecordCreated, etc.)
-- API routes
-- Dashboard pages (Inertia)
-- Query operators (custom `$` operators)
+- API routes (use `mozia.context` middleware)
+- Per-app config via `app_plugins` table
