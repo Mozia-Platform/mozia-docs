@@ -10,7 +10,7 @@ Authenticate with your Mozia server and store the token locally.
 
 ```bash
 mozia login
-mozia login --server https://api.mozia.io
+mozia login --server https://your-mozia-server.com
 mozia login --email user@example.com --password secret
 ```
 
@@ -49,7 +49,7 @@ mozia config show
 Set the Mozia server URL.
 
 ```bash
-mozia config set-server https://api.mozia.io
+mozia config set-server https://your-mozia-server.com
 ```
 
 ---

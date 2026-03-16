@@ -8,7 +8,7 @@ Use `appKey` for server-side or anonymous access:
 
 ```kotlin
 val mozia = Mozia(MoziaConfig(
-    serverURL = "https://api.mozia.io",
+    serverURL = "https://your-mozia-server.com",
     appKey = "your-app-key"
 ))
 ```

@@ -10,7 +10,7 @@ Configure `LiveQueryConfig` for WebSocket connection (when using Reverb):
 let lqConfig = LiveQueryConfig(
     config: mozia.config,
     reverbKey: "your-reverb-key",
-    reverbHost: "reverb.mozia.io",
+    reverbHost: "reverb.your-server.com",
     reverbPort: 443,
     reverbSecure: true
 )

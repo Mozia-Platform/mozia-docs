@@ -40,7 +40,7 @@ Build a blog backend: posts, comments, users. Realtime comments, query posts, pu
 import { Mozia } from '@mozia/js';
 
 const mozia = new Mozia({
-  serverURL: 'https://api.mozia.io',
+  serverURL: 'https://your-mozia-server.com',
   appKey: 'your-app-key',
 });
 

@@ -32,7 +32,7 @@ Or use the [local module](https://github.com/Mozia-Platform/mozia-android) for d
 import { Mozia } from '@mozia/js';
 
 const mozia = new Mozia({
-  serverURL: 'https://api.mozia.io',
+  serverURL: 'https://your-mozia-server.com',
   appKey: 'your-app-key',
 });
 
@@ -54,7 +54,7 @@ await mozia.records.create(appId, collectionId, {
 
 | Option | Required | Description |
 |--------|----------|-------------|
-| `serverURL` | Yes | Base URL (e.g. `https://api.mozia.io`) |
+| `serverURL` | Yes | Base URL (e.g. `https://your-mozia-server.com`) |
 | `appKey` | Yes | REST API Key |
 | `sessionToken` | No | App user session for ACL |
 | `reverbKey` | No | For LiveQuery (WebSocket) |

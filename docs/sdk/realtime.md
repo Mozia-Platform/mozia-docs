@@ -8,10 +8,10 @@ Configure Reverb for WebSocket connection:
 
 ```ts
 const mozia = new Mozia({
-  serverURL: 'https://api.mozia.io',
+  serverURL: 'https://your-mozia-server.com',
   appKey: 'your-app-key',
   reverbKey: 'your-reverb-key',
-  reverbHost: 'reverb.mozia.io',
+  reverbHost: 'reverb.your-server.com',
   reverbPort: 443,
   reverbSecure: true,
 });

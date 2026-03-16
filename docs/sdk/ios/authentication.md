@@ -8,7 +8,7 @@ Use `appKey` for server-side or anonymous access:
 
 ```swift
 let mozia = Mozia(config: MoziaConfig(
-    serverURL: "https://api.mozia.io",
+    serverURL: "https://your-mozia-server.com",
     appKey: "your-app-key"
 ))
 ```

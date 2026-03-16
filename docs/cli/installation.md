@@ -28,7 +28,7 @@ mozia login
 ```
 
 You'll be prompted for:
-- **Server URL** — e.g. `http://localhost:8000` or `https://api.mozia.io`
+- **Server URL** — e.g. `http://localhost:8000` or `https://your-mozia-server.com`
 - **Email** — Your dashboard user email
 - **Password** — Your dashboard user password
 
@@ -60,7 +60,7 @@ Credentials are stored in `~/.mozia/config.json`:
 For CI/CD, use flags to avoid prompts:
 
 ```bash
-mozia login --server https://api.mozia.io --email ci@example.com --password $MOZIA_PASSWORD
+mozia login --server https://your-mozia-server.com --email ci@example.com --password $MOZIA_PASSWORD
 ```
 
 ### Logout
