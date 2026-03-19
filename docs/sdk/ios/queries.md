@@ -19,7 +19,7 @@ Filter conditions. Supports operators:
 
 ```swift
 let result = try await mozia.records.query(appId: 1.asAppId, collectionId: 1, params: QueryParams(
-    whereClause: [
+    where: [
         "published": true,
         "likes": ["$gt": 100],
         "status": ["$in": ["active", "pending"]]
