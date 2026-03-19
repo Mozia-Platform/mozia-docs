@@ -1,6 +1,6 @@
 # Queries
 
-Query records with Parse-style operators, sorting, and cursor pagination.
+Query records with Parse-style operators, logical operators (`$or`, `$and`), nested fields, sorting, and cursor pagination.
 
 ## Basic query
 
@@ -26,6 +26,49 @@ const { data } = await mozia.records.query(appId, collectionId, {
 });
 ```
 
+## Logical operators ($or, $and)
+
+```ts
+// Match any condition
+where: {
+  $or: [
+    { status: 'active' },
+    { views: { $gt: 100 } },
+  ],
+}
+
+// Match all conditions
+where: {
+  $and: [
+    { category: 'tech' },
+    { published: true },
+  ],
+}
+```
+
+## Nested fields
+
+Use dot notation for nested JSON:
+
+```ts
+where: {
+  'author.name': 'John',
+  'address.city': { $eq: 'Cairo' },
+}
+```
+
+## includeTotal
+
+Skip the count query for faster responses (e.g. infinite scroll):
+
+```ts
+const { data, meta } = await mozia.records.query(appId, collectionId, {
+  limit: 20,
+  includeTotal: false,
+});
+// meta has limit, skip, but no total
+```
+
 ## Operators
 
 | Operator | Example |
@@ -47,13 +90,13 @@ Sort by field. Prefix `-` for descending:
 
 ```ts
 // Newest first
-order: '-created_at'
+order: '-createdAt'
 
 // Oldest first
-order: 'created_at'
+order: 'createdAt'
 
 // Multiple (comma-separated)
-order: '-likes,created_at'
+order: '-likes,createdAt'
 ```
 
 ## Cursor pagination
@@ -64,7 +107,7 @@ let cursor: string | undefined;
 const { data, meta } = await mozia.records.query(appId, collectionId, {
   limit: 20,
   cursor,
-  cursor_direction: 'next',
+  cursor_direction: 'after',
 });
 
 cursor = meta?.next_cursor ?? undefined;

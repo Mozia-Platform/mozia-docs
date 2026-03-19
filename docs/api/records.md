@@ -14,11 +14,14 @@
 | Param | Example |
 |-------|---------|
 | where | `{"likes":{"$gt":100}}` |
-| order | `-created_at` |
+| order | `-createdAt` |
 | limit | `20` |
 | skip | `0` |
 | cursor | `eyJpZCI6MTIzfQ==` |
-| cursor_direction | `next` or `prev` |
+| cursor_direction | `after` or `before` |
+| include_total | `false` — skip count query for faster responses |
+
+**where** supports `$or`, `$and`, and nested fields: `{"author.name":"John"}`, `{"$or":[{"status":"active"},{"views":{"$gt":100}}]}`
 
 ## Create
 
