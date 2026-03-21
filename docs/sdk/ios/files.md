@@ -14,7 +14,7 @@ let fileId = response.data.id
 ## List files
 
 ```swift
-let list = try await mozia.files.list(appId: 1.asAppId, limit: 20, offset: 0)
+let list = try await mozia.files.list(appId: 1.asAppId, limit: 20, skip: 0)
 let files = list.data
 ```
 

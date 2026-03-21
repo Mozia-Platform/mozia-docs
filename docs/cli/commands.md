@@ -62,13 +62,13 @@ List apps you have access to.
 
 ```bash
 mozia apps list
-mozia apps list --limit 10 --offset 0
+mozia apps list --limit 10 --skip 0
 ```
 
 | Option | Description |
 |--------|-------------|
 | `-l, --limit <n>` | Max apps to return (default: 20) |
-| `-o, --offset <n>` | Pagination offset (default: 0) |
+| `-s, --skip <n>` | Pagination offset (default: 0) |
 
 ---
 

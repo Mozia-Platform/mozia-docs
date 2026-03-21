@@ -22,6 +22,7 @@ php artisan key:generate
 ./vendor/bin/sail up -d
 ./vendor/bin/sail artisan migrate
 ./vendor/bin/sail npm install && ./vendor/bin/sail npm run build
+./vendor/bin/sail artisan queue:work
 ```
 
 Then visit `http://localhost` and log in (or register).
@@ -52,24 +53,26 @@ php artisan key:generate
 php artisan migrate
 npm install && npm run build
 php artisan serve
+php artisan queue:work
 ```
 
 ## Realtime (optional)
 
-For LiveQuery and WebSocket subscriptions, run Laravel Reverb:
+Mozia's OSS core stores subscriptions and emits broadcast events, but it does not bundle a websocket server. If you want LiveQuery delivery over WebSockets, install and operate a compatible broadcaster such as Laravel Reverb separately.
 
 ```bash
-# Add to .env
-BROADCAST_CONNECTION=reverb
-REVERB_APP_ID=mozia
-REVERB_APP_KEY=mozia
-REVERB_APP_SECRET=your-secret
-REVERB_HOST=localhost
-REVERB_PORT=6001
-REVERB_SCHEME=http
+# Example .env values after installing Reverb separately
+# BROADCAST_CONNECTION=reverb
+# REVERB_APP_ID=mozia
+# REVERB_APP_KEY=mozia
+# REVERB_APP_SECRET=your-secret
+# REVERB_HOST=localhost
+# REVERB_PORT=6001
+# REVERB_SCHEME=http
 ```
 
 ```bash
+# only after installing/configuring Reverb separately
 php artisan reverb:start
 ```
 

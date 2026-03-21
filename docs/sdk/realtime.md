@@ -1,10 +1,10 @@
 # Realtime (LiveQuery)
 
-Subscribe to record changes with LiveQuery. Uses WebSockets (Pusher/Reverb).
+Subscribe to record changes with LiveQuery. The subscribe API lives in the OSS core; WebSocket delivery requires a separately installed compatible broadcaster such as Laravel Reverb.
 
 ## Setup
 
-Configure Reverb for WebSocket connection:
+Configure your client for the broadcaster you install:
 
 ```ts
 const mozia = new Mozia({
@@ -55,6 +55,6 @@ The backend filters events server-side. Only records that match your `where` and
 
 ## Backend requirements
 
-- Reverb (or Pusher) must be running
-- `BROADCAST_CONNECTION=reverb` in `.env`
+- A compatible broadcaster must be installed and running separately
+- Set the matching broadcast driver in `.env`
 - `POST /api/broadcasting/auth` for private channel auth

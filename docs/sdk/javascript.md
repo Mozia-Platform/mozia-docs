@@ -38,7 +38,7 @@ await mozia.records.patch(appId, collectionId, recordId, { status: 'archived' })
 | `serverURL` | string | Base URL of the Mozia API |
 | `appKey` | string | REST API Key |
 | `sessionToken` | string | App user session (optional) |
-| `reverbKey` | string | Reverb/Pusher key (for LiveQuery) |
+| `reverbKey` | string | Optional broadcaster key for LiveQuery transport |
 | `reverbHost` | string | WebSocket host |
 | `reverbPort` | number | WebSocket port |
 | `reverbSecure` | boolean | Use wss |

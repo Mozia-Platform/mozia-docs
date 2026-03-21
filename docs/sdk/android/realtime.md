@@ -1,6 +1,6 @@
 # Realtime (LiveQuery) (Android)
 
-Subscribe to record changes with LiveQuery. Uses REST subscription; WebSocket events (Pusher/Reverb) require custom implementation.
+Subscribe to record changes with LiveQuery. The Android SDK uses the REST subscription API; WebSocket event delivery requires a compatible broadcaster and custom client integration.
 
 ## Subscribe
 
@@ -32,7 +32,7 @@ launch {
 
 ## Events
 
-WebSocket event handling (onEnter, onUpdate, onLeave) requires integrating with Pusher/Reverb in your app. The REST `subscribe` call creates the subscription; connect to the returned channel for realtime events.
+WebSocket event handling (onEnter, onUpdate, onLeave) requires integrating with a compatible broadcaster in your app. The REST `subscribe` call creates the subscription; connect to the returned channel for realtime events.
 
 | Callback | Event | When |
 |----------|-------|------|
@@ -46,6 +46,6 @@ The backend filters events server-side. Only records that match your `where` and
 
 ## Backend requirements
 
-- Reverb (or Pusher) must be running for WebSocket events
-- `BROADCAST_CONNECTION=reverb` in `.env`
+- A compatible broadcaster must be installed and running separately
+- Set the matching broadcast driver in `.env`
 - `POST /api/broadcasting/auth` for private channel auth

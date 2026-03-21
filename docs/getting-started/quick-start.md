@@ -66,6 +66,8 @@ const { data: records } = await mozia.records.query(appId, collectionId, {
 
 ## 7. Subscribe to realtime (optional)
 
+The subscribe API is available in the OSS core. For actual WebSocket delivery, install and operate a compatible broadcaster such as Laravel Reverb separately.
+
 ```ts
 const unsubscribe = await mozia.livequery.subscribe(
   appId,
@@ -88,6 +90,6 @@ You now have:
 - Mozia running locally
 - An app with a collection
 - Records created and queried via SDK
-- Optional realtime subscription
+- Optional realtime subscription setup
 
 Next: [Installation](/getting-started/installation) for production setup, or [SDK](/sdk/javascript) for full API reference.

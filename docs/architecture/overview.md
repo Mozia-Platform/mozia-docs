@@ -14,7 +14,7 @@ Mozia is built on Laravel with PostgreSQL and Redis.
 | **Installation** | Push device registration (token, platform). |
 | **Cloud Function** | Server-side logic. Invoked by name. |
 | **Hook** | Lifecycle trigger (beforeSave, afterSave, etc.). |
-| **Realtime Subscription** | Query-scoped WebSocket subscription. |
+| **Realtime Subscription** | Query-scoped LiveQuery subscription. |
 
 ## Data flow
 
@@ -39,6 +39,6 @@ Client subscribes (REST) → SubscriptionManager
 Record changes → RealtimeEventBroadcaster
     → QueryMatcher (filter)
     → ACL check
-    → Broadcast to Reverb
-Client receives via WebSocket
+    → Broadcast to configured transport
+Client receives via the chosen realtime transport
 ```

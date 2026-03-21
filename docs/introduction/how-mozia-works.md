@@ -71,7 +71,7 @@ On create/update/delete:
 - Finds subscriptions for the collection
 - QueryMatcher filters: only matching records
 - ACL check: only records the subscriber can read
-- Broadcasts to Reverb → WebSocket clients
+- Broadcasts through the configured broadcaster → subscribed clients
 
 ### 8. Response
 

@@ -1,0 +1,19 @@
+import { ssrRenderAttrs } from "vue/server-renderer";
+import { useSSRContext } from "vue";
+import { _ as _export_sfc } from "./plugin-vue_export-helper.1tPrXgE0.js";
+const __pageData = JSON.parse('{"title":"Production Checklist","description":"","frontmatter":{},"headers":[],"relativePath":"deployment/production-checklist.md","filePath":"deployment/production-checklist.md"}');
+const _sfc_main = { name: "deployment/production-checklist.md" };
+function _sfc_ssrRender(_ctx, _push, _parent, _attrs, $props, $setup, $data, $options) {
+  _push(`<div${ssrRenderAttrs(_attrs)}><h1 id="production-checklist" tabindex="-1">Production Checklist <a class="header-anchor" href="#production-checklist" aria-label="Permalink to &quot;Production Checklist&quot;">​</a></h1><p>Before going live, ensure:</p><h2 id="infrastructure" tabindex="-1">Infrastructure <a class="header-anchor" href="#infrastructure" aria-label="Permalink to &quot;Infrastructure&quot;">​</a></h2><table tabindex="0"><thead><tr><th>Item</th><th>Status</th><th>Notes</th></tr></thead><tbody><tr><td>PostgreSQL configured</td><td>☐</td><td>Use dedicated DB, not SQLite</td></tr><tr><td>Redis enabled</td><td>☐</td><td>For cache, queue, sessions</td></tr><tr><td>Queue workers running</td><td>☐</td><td><code>php artisan queue:work</code></td></tr><tr><td>Websocket transport running</td><td>☐</td><td>Optional. Only needed if you install LiveQuery delivery over WebSockets</td></tr></tbody></table><h2 id="security" tabindex="-1">Security <a class="header-anchor" href="#security" aria-label="Permalink to &quot;Security&quot;">​</a></h2><table tabindex="0"><thead><tr><th>Item</th><th>Status</th><th>Notes</th></tr></thead><tbody><tr><td>SSL enabled</td><td>☐</td><td>HTTPS via reverse proxy</td></tr><tr><td>APP_DEBUG=false</td><td>☐</td><td>Never expose in production</td></tr><tr><td>Rate limiting enabled</td><td>☐</td><td>Laravel throttle middleware</td></tr><tr><td>CORS configured</td><td>☐</td><td>Restrict origins if needed</td></tr></tbody></table><h2 id="storage" tabindex="-1">Storage <a class="header-anchor" href="#storage" aria-label="Permalink to &quot;Storage&quot;">​</a></h2><table tabindex="0"><thead><tr><th>Item</th><th>Status</th><th>Notes</th></tr></thead><tbody><tr><td>File storage configured</td><td>☐</td><td>S3, R2, or local disk</td></tr><tr><td>Session driver</td><td>☐</td><td><code>database</code> or <code>redis</code></td></tr></tbody></table><h2 id="reliability" tabindex="-1">Reliability <a class="header-anchor" href="#reliability" aria-label="Permalink to &quot;Reliability&quot;">​</a></h2><table tabindex="0"><thead><tr><th>Item</th><th>Status</th><th>Notes</th></tr></thead><tbody><tr><td>Backups configured</td><td>☐</td><td>PostgreSQL + files</td></tr><tr><td>Monitoring enabled</td><td>☐</td><td>Logs, errors, uptime</td></tr><tr><td>Cron for scheduler</td><td>☐</td><td><code>* * * * * php artisan schedule:run</code></td></tr></tbody></table><h2 id="optional" tabindex="-1">Optional <a class="header-anchor" href="#optional" aria-label="Permalink to &quot;Optional&quot;">​</a></h2><table tabindex="0"><thead><tr><th>Item</th><th>Status</th><th>Notes</th></tr></thead><tbody><tr><td>CDN for assets</td><td>☐</td><td>Static files, images</td></tr><tr><td>Log aggregation</td><td>☐</td><td>Sentry, Logtail, etc.</td></tr></tbody></table></div>`);
+}
+const _sfc_setup = _sfc_main.setup;
+_sfc_main.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("deployment/production-checklist.md");
+  return _sfc_setup ? _sfc_setup(props, ctx) : void 0;
+};
+const productionChecklist = /* @__PURE__ */ _export_sfc(_sfc_main, [["ssrRender", _sfc_ssrRender]]);
+export {
+  __pageData,
+  productionChecklist as default
+};

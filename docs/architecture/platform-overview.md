@@ -30,7 +30,7 @@ graph TD
     subgraph Realtime
         EventBus[Event Bus]
         RealtimeSystem[Realtime System]
-        Reverb[Reverb / WebSocket]
+        Transport[Optional WebSocket Transport]
     end
 
     subgraph DevTools
@@ -56,8 +56,8 @@ graph TD
 
     MoziaAPI --> EventBus
     EventBus --> RealtimeSystem
-    RealtimeSystem --> Reverb
-    Reverb -->|events| SDK
+    RealtimeSystem --> Transport
+    Transport -->|events| SDK
 
     Dashboard --> MoziaAPI
     QueryPlayground --> Postgres
@@ -72,7 +72,7 @@ graph TD
 4. **Files** → **File Storage** (local, S3, etc.)
 5. **Push** → **Redis** queue → FCM/APNS
 6. **Cloud Functions** → PHP hooks / logic
-7. **Record events** → **Event Bus** → **Realtime System** → **Reverb** → WebSocket clients
+7. **Record events** → **Event Bus** → **Realtime System** → optional websocket transport → subscribed clients
 
 ## Key components
 
@@ -84,7 +84,7 @@ graph TD
 | **Redis** | Cache, queue, sessions |
 | **Event Bus** | RecordCreated, RecordUpdated, RecordDeleted |
 | **Realtime** | Subscription manager, query matcher, ACL-aware broadcast |
-| **Reverb** | WebSocket server (Pusher protocol) |
+| **Realtime transport** | Optional websocket server such as Laravel Reverb |
 | **DevTools** | Dashboard debugging tools |
 
 ## Next

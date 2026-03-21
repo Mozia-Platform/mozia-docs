@@ -63,10 +63,21 @@ var cursor: String? = null
 var result = mozia.records.query(1, 1, QueryParams(
     limit = 20,
     cursor = cursor,
-    cursorDirection = "next"
+    cursorDirection = "after"
 ))
 
 cursor = result.meta?.nextCursor
+```
+
+Cursor pagination is currently supported only when the primary sort field is `createdAt` or `created_at`.
+
+## includeTotal
+
+```kotlin
+val result = mozia.records.query(1, 1, QueryParams(
+    limit = 20,
+    includeTotal = false
+))
 ```
 
 ## Get single record

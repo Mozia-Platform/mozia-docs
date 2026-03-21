@@ -9,7 +9,7 @@ Before going live, ensure:
 | PostgreSQL configured | ☐ | Use dedicated DB, not SQLite |
 | Redis enabled | ☐ | For cache, queue, sessions |
 | Queue workers running | ☐ | `php artisan queue:work` |
-| Reverb running | ☐ | For realtime (if using LiveQuery) |
+| Websocket transport running | ☐ | Optional. Only needed if you install LiveQuery delivery over WebSockets |
 
 ## Security
 

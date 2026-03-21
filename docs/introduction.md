@@ -8,7 +8,7 @@ Mozia provides:
 
 - **Dynamic databases** — Collections and records with flexible schemas
 - **REST APIs** — Auto-generated, app-scoped endpoints
-- **Realtime subscriptions** — LiveQuery over WebSockets
+- **Realtime subscriptions** — LiveQuery subscription registry and broadcast hooks
 - **Authentication** — App users, sessions, and API keys
 - **Push notifications** — FCM and APNS
 - **Cloud functions** — Server-side logic and hooks
@@ -33,7 +33,7 @@ Mozia provides:
 ## Tech stack
 
 - **Backend:** Laravel 12, PostgreSQL, Redis
-- **Realtime:** Laravel Reverb (WebSockets)
+- **Realtime:** Subscription manager + broadcast events; websocket delivery requires an optional compatible broadcaster
 - **SDKs:** `@mozia/js` (JavaScript/TypeScript), mozia-ios (Swift), mozia-android (Kotlin)
 
 ## Next steps

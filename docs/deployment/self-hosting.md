@@ -1,6 +1,6 @@
 # Self-Hosting
 
-Deploy Mozia on your own infrastructure.
+Deploy the Mozia OSS core on your own infrastructure.
 
 ## Requirements
 
@@ -36,30 +36,26 @@ DB_PASSWORD=your_password
 REDIS_HOST=redis
 REDIS_PASSWORD=null
 
-BROADCAST_CONNECTION=reverb
-REVERB_APP_ID=mozia
-REVERB_APP_KEY=your-key
-REVERB_APP_SECRET=your-secret
-REVERB_HOST=0.0.0.0
-REVERB_PORT=6001
-REVERB_SCHEME=http
+QUEUE_CONNECTION=redis
+CACHE_STORE=redis
 ```
 
 ```bash
 ./vendor/bin/sail up -d
 ./vendor/bin/sail artisan migrate
 ./vendor/bin/sail npm install && ./vendor/bin/sail npm run build
+./vendor/bin/sail artisan queue:work
 ```
 
 ## Manual install
 
 1. Clone the repo
 2. `composer install --no-dev`
-3. Configure `.env` (DB, Redis, Reverb)
+3. Configure `.env` (DB, Redis, queue, storage)
 4. `php artisan migrate`
 5. `npm install && npm run build`
 6. Queue worker: `php artisan queue:work`
-7. Reverb: `php artisan reverb:start`
+7. Optional websocket transport: install and run Laravel Reverb separately if you need LiveQuery delivery over WebSockets
 
 ## Production checklist
 
@@ -67,7 +63,7 @@ REVERB_SCHEME=http
 |------|-------|
 | **HTTPS** | Use reverse proxy (Nginx, Caddy) |
 | **Queue** | Run `queue:work` or use Redis/SQS |
-| **Reverb** | Run WebSocket server for realtime |
+| **Realtime transport** | Optional. Install and run Laravel Reverb separately if you need LiveQuery over WebSockets |
 | **Cron** | `* * * * * php artisan schedule:run` |
 | **Sessions** | Use `database` or `redis` driver |
 
@@ -77,7 +73,7 @@ For production, run:
 
 - **Web server** — PHP-FPM or `php artisan serve` (dev only)
 - **Queue worker** — `php artisan queue:work --tries=3`
-- **Reverb** — `php artisan reverb:start`
+- **Optional realtime transport** — `php artisan reverb:start` only after installing/configuring Reverb separately
 
 ## Scaling
 
@@ -85,3 +81,4 @@ For production, run:
 - **Queue**: Redis or database queue
 - **Redis**: Shared cache and sessions
 - **PostgreSQL**: Partitioning by `collection_id` (built-in)
+- **Realtime**: The OSS core manages subscriptions; websocket delivery requires a separately operated broadcaster

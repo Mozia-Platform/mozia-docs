@@ -107,11 +107,13 @@ let cursor: string | undefined;
 const { data, meta } = await mozia.records.query(appId, collectionId, {
   limit: 20,
   cursor,
-  cursor_direction: 'after',
+  cursorDirection: 'after',
 });
 
 cursor = meta?.next_cursor ?? undefined;
 ```
+
+Cursor pagination is currently supported only when the primary sort field is `createdAt` or `created_at`.
 
 ## Get single record
 

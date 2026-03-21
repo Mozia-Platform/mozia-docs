@@ -1,10 +1,10 @@
 # Realtime (LiveQuery) (iOS)
 
-Subscribe to record changes with LiveQuery. Uses REST subscription; WebSocket events (Pusher/Reverb) can be integrated via custom implementation.
+Subscribe to record changes with LiveQuery. The iOS SDK uses the REST subscription API; WebSocket event delivery requires a compatible broadcaster and client integration.
 
 ## Setup
 
-Configure `LiveQueryConfig` for WebSocket connection (when using Reverb):
+Configure `LiveQueryConfig` for your broadcaster connection if you install one:
 
 ```swift
 let lqConfig = LiveQueryConfig(
@@ -55,6 +55,6 @@ The backend filters events server-side. Only records that match your `where` and
 
 ## Backend requirements
 
-- Reverb (or Pusher) must be running for WebSocket events
-- `BROADCAST_CONNECTION=reverb` in `.env`
+- A compatible broadcaster must be installed and running separately
+- Set the matching broadcast driver in `.env`
 - `POST /api/broadcasting/auth` for private channel auth

@@ -66,10 +66,21 @@ var cursor: String?
 var result = try await mozia.records.query(appId: 1.asAppId, collectionId: 1, params: QueryParams(
     limit: 20,
     cursor: cursor,
-    cursorDirection: "next"
+    cursorDirection: "after"
 ))
 
 cursor = result.meta?.nextCursor
+```
+
+Cursor pagination is currently supported only when the primary sort field is `createdAt` or `created_at`.
+
+## includeTotal
+
+```swift
+let result = try await mozia.records.query(appId: 1.asAppId, collectionId: 1, params: QueryParams(
+    limit: 20,
+    includeTotal: false
+))
 ```
 
 ## Get single record

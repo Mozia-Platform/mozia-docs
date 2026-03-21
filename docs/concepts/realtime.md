@@ -1,12 +1,12 @@
 # Realtime
 
-Subscribe to record changes over WebSockets. Mozia uses LiveQuery.
+Subscribe to record changes with LiveQuery. The OSS core stores subscriptions and emits broadcast events; WebSocket delivery requires a separately installed compatible broadcaster.
 
 ## How it works
 
 1. Client calls **subscribe** API with collection + query (where, order)
 2. Backend registers subscription
-3. Client connects to WebSocket (Reverb/Pusher)
+3. Client connects to a compatible websocket transport
 4. When records change, backend broadcasts to matching subscriptions
 5. Client receives `record.created`, `record.updated`, `record.deleted`
 

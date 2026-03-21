@@ -18,6 +18,6 @@ curl -X POST "http://localhost:8000/api/apps/1/files" \
 ## List
 
 ```bash
-curl "http://localhost:8000/api/apps/1/files?limit=20&offset=0" \
+curl "http://localhost:8000/api/apps/1/files?limit=20&skip=0" \
   -H "X-Mozia-App-Key: your-key"
 ```

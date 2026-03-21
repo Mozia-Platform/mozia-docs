@@ -1,0 +1,19 @@
+import { ssrRenderAttrs } from "vue/server-renderer";
+import { useSSRContext } from "vue";
+import { _ as _export_sfc } from "./plugin-vue_export-helper.1tPrXgE0.js";
+const __pageData = JSON.parse('{"title":"Introduction","description":"","frontmatter":{},"headers":[],"relativePath":"introduction.md","filePath":"introduction.md"}');
+const _sfc_main = { name: "introduction.md" };
+function _sfc_ssrRender(_ctx, _push, _parent, _attrs, $props, $setup, $data, $options) {
+  _push(`<div${ssrRenderAttrs(_attrs)}><h1 id="introduction" tabindex="-1">Introduction <a class="header-anchor" href="#introduction" aria-label="Permalink to &quot;Introduction&quot;">​</a></h1><p>Mozia is an <strong>open-source Backend-as-a-Service (MBaaS)</strong> platform. See <a href="/mozia-docs/introduction/why-mozia.html">Why Mozia</a> for a comparison with Firebase, Supabase, and Parse. Think Firebase, Supabase, or Parse Server—but self-hosted and built for developers who want full control.</p><h2 id="what-is-mozia" tabindex="-1">What is Mozia? <a class="header-anchor" href="#what-is-mozia" aria-label="Permalink to &quot;What is Mozia?&quot;">​</a></h2><p>Mozia provides:</p><ul><li><strong>Dynamic databases</strong> — Collections and records with flexible schemas</li><li><strong>REST APIs</strong> — Auto-generated, app-scoped endpoints</li><li><strong>Realtime subscriptions</strong> — LiveQuery subscription registry and broadcast hooks</li><li><strong>Authentication</strong> — App users, sessions, and API keys</li><li><strong>Push notifications</strong> — FCM and APNS</li><li><strong>Cloud functions</strong> — Server-side logic and hooks</li><li><strong>File storage</strong> — Upload and serve files</li><li><strong>Plugin marketplace</strong> — Search, rate limit, analytics, payments plugins</li><li><strong>DevTools</strong> — Built-in debugging in the dashboard</li></ul><h2 id="who-is-it-for" tabindex="-1">Who is it for? <a class="header-anchor" href="#who-is-it-for" aria-label="Permalink to &quot;Who is it for?&quot;">​</a></h2><ul><li><strong>Indie developers</strong> building apps quickly</li><li><strong>Teams</strong> who want a self-hosted backend</li><li><strong>Enterprises</strong> needing data sovereignty and custom logic</li></ul><h2 id="how-it-works" tabindex="-1">How it works <a class="header-anchor" href="#how-it-works" aria-label="Permalink to &quot;How it works&quot;">​</a></h2><ol><li><strong>Install</strong> Mozia (Laravel + PostgreSQL + Redis)</li><li><strong>Create an app</strong> in the dashboard</li><li><strong>Define collections</strong> (or use the API)</li><li><strong>Use the SDK</strong> or REST API to read/write data</li><li><strong>Subscribe</strong> to realtime changes with LiveQuery</li></ol><h2 id="tech-stack" tabindex="-1">Tech stack <a class="header-anchor" href="#tech-stack" aria-label="Permalink to &quot;Tech stack&quot;">​</a></h2><ul><li><strong>Backend:</strong> Laravel 12, PostgreSQL, Redis</li><li><strong>Realtime:</strong> Subscription manager + broadcast events; websocket delivery requires an optional compatible broadcaster</li><li><strong>SDKs:</strong> <code>@mozia/js</code> (JavaScript/TypeScript), mozia-ios (Swift), mozia-android (Kotlin)</li></ul><h2 id="next-steps" tabindex="-1">Next steps <a class="header-anchor" href="#next-steps" aria-label="Permalink to &quot;Next steps&quot;">​</a></h2><p><a href="/mozia-docs/getting-started/installation.html">Install Mozia locally</a> and create your first app.</p></div>`);
+}
+const _sfc_setup = _sfc_main.setup;
+_sfc_main.setup = (props, ctx) => {
+  const ssrContext = useSSRContext();
+  (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("introduction.md");
+  return _sfc_setup ? _sfc_setup(props, ctx) : void 0;
+};
+const introduction = /* @__PURE__ */ _export_sfc(_sfc_main, [["ssrRender", _sfc_ssrRender]]);
+export {
+  __pageData,
+  introduction as default
+};
