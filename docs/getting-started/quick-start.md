@@ -1,6 +1,6 @@
 # Quick Start
 
-Get Mozia running in 5 minutes. One tutorial, end-to-end.
+Get Mozia running and querying data in under 15 minutes.
 
 ## 1. Install Mozia
 
@@ -16,23 +16,54 @@ php artisan key:generate
 
 Visit `http://localhost` and create an account.
 
-## 2. Create an app
+## 2. Install the CLI and log in
 
-In the dashboard, create an app (e.g. "My App"). Go to **Settings → App Keys** and create a key. Copy it.
+```bash
+npm install -g mozia-cli
+mozia login --server http://localhost
+```
 
-## 3. Create a collection
+## 3. Create an app
 
-Create a collection named `posts` via the dashboard or API.
+Create a blog app with starter collections:
 
-**CLI alternative:** Install `mozia-cli` and run `mozia login`, then `mozia collections create --app 1 --name posts`. See [CLI docs](/cli/installation).
+```bash
+mozia apps create --name "My Blog" --template blog
+```
 
-## 4. Install the SDK
+This creates an app plus `posts` and `comments` collections.
+
+## 4. List collections
+
+```bash
+mozia collections list --app 1
+```
+
+Note the `posts` collection ID from the output.
+
+## 5. Create an app key
+
+```bash
+mozia keys create --app 1 --type rest_api_key
+```
+
+Copy the returned raw key.
+
+## 6. Install the SDK
 
 ```bash
 npm install @mozia/js
 ```
 
-## 5. Create a record
+## 7. Create a record
+
+Using the CLI:
+
+```bash
+mozia records create --app 1 --collection 1 --data '{"title":"Hello Mozia","body":"My first post","likes":0}'
+```
+
+Or using the SDK:
 
 ```ts
 import { Mozia } from '@mozia/js';
@@ -54,17 +85,18 @@ const { data: record } = await mozia.records.create(appId, collectionId, {
 console.log(record.id); // e.g. 42
 ```
 
-## 6. Query records
+## 8. Query records
 
 ```ts
 const { data: records } = await mozia.records.query(appId, collectionId, {
   where: { likes: { $gte: 0 } },
-  order: '-created_at',
+  order: '-createdAt',
   limit: 10,
+  includeTotal: false,
 });
 ```
 
-## 7. Subscribe to realtime (optional)
+## 9. Subscribe to realtime (optional)
 
 The subscribe API is available in the OSS core. For actual WebSocket delivery, install and operate a compatible broadcaster such as Laravel Reverb separately.
 
@@ -88,8 +120,18 @@ const unsubscribe = await mozia.livequery.subscribe(
 You now have:
 
 - Mozia running locally
-- An app with a collection
-- Records created and queried via SDK
+- An app created from a template
+- Collections listed from the CLI
+- An app key created from the CLI
+- Records created and queried via CLI or SDK
 - Optional realtime subscription setup
+
+If you want the fastest developer loop, keep one terminal for:
+
+```bash
+./vendor/bin/sail artisan queue:work
+```
+
+And use the CLI plus JS SDK for the first 15 minutes. Add websocket delivery only when you're ready to operate a compatible broadcaster.
 
 Next: [Installation](/getting-started/installation) for production setup, or [SDK](/sdk/javascript) for full API reference.

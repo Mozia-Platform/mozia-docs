@@ -38,6 +38,26 @@ You'll be prompted for:
 mozia apps list
 ```
 
+3. **Create your first app**:
+
+```bash
+mozia apps create --name "My Blog" --template blog
+```
+
+Supported templates:
+
+- `blank`
+- `blog`
+- `chat`
+- `ecommerce`
+- `social`
+
+4. **Create a key for SDK or API access**:
+
+```bash
+mozia keys create --app 1 --type rest_api_key
+```
+
 ## Configuration
 
 Credentials are stored in `~/.mozia/config.json`:
@@ -78,4 +98,4 @@ mozia config show
 ## Next steps
 
 - [Commands reference](/cli/commands) — Full list of available commands
-- [Quick Start](/getting-started/quick-start) — Create your first app via dashboard or API
+- [Quick Start](/getting-started/quick-start) — Create your first app and record in under 15 minutes

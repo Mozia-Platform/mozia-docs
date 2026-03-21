@@ -22,10 +22,11 @@ curl -X POST http://localhost:8000/api/apps \
 
 After creating an app:
 
-1. Open the app in the dashboard
-2. Go to **Settings** → **App Keys**
-3. Create a new key (REST API Key or Client Key)
-4. Copy the key—you'll use it as `X-Mozia-App-Key`
+```bash
+mozia keys create --app 1 --type rest_api_key
+```
+
+Copy the returned key. You'll use it as `X-Mozia-App-Key`.
 
 ## Initialize the SDK
 

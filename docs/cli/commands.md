@@ -56,6 +56,22 @@ mozia config set-server https://your-mozia-server.com
 
 ## Apps
 
+### apps create
+
+Create a new app. Use `--template` to seed common collection layouts.
+
+```bash
+mozia apps create --name "My Blog"
+mozia apps create --name "My Blog" --template blog
+mozia apps create --name "Team Chat" --template chat --description "Internal chat backend"
+```
+
+| Option | Description |
+|--------|-------------|
+| `-n, --name <name>` | App name (required) |
+| `-d, --description <desc>` | Optional app description |
+| `-t, --template <template>` | Template preset: `blank`, `blog`, `chat`, `ecommerce`, `social` |
+
 ### apps list
 
 List apps you have access to.
@@ -74,6 +90,21 @@ mozia apps list --limit 10 --skip 0
 
 ## Collections
 
+### collections list
+
+List collections in an app.
+
+```bash
+mozia collections list --app 1
+mozia collections list --app 1 --limit 10 --skip 0
+```
+
+| Option | Description |
+|--------|-------------|
+| `-a, --app <id>` | App ID (required) |
+| `-l, --limit <n>` | Max collections to return (default: 20) |
+| `-s, --skip <n>` | Pagination offset (default: 0) |
+
 ### collections create
 
 Create a new collection in an app.
@@ -91,7 +122,67 @@ mozia collections create --app 1 --name products --description "Product catalog"
 
 ---
 
+## Keys
+
+### keys list
+
+List keys for an app.
+
+```bash
+mozia keys list --app 1
+mozia keys list --app 1 --include-revoked
+```
+
+| Option | Description |
+|--------|-------------|
+| `-a, --app <id>` | App ID (required) |
+| `-l, --limit <n>` | Max keys to return (default: 20) |
+| `-s, --skip <n>` | Pagination offset (default: 0) |
+| `--include-revoked` | Include revoked keys |
+
+### keys create
+
+Create a new key for an app.
+
+```bash
+mozia keys create --app 1 --type rest_api_key
+mozia keys create --app 1 --type client_key
+mozia keys create --app 1 --type read --expires-at 2026-12-31T23:59:59Z
+```
+
+| Option | Description |
+|--------|-------------|
+| `-a, --app <id>` | App ID (required) |
+| `-t, --type <type>` | Key type (default: `rest_api_key`) |
+| `-e, --expires-at <datetime>` | Optional expiry timestamp |
+| `--scope <scope...>` | Optional scopes |
+
+Common key types:
+
+- `rest_api_key`
+- `client_key`
+- `javascript_key`
+- `read`
+- `write`
+- `admin`
+
+---
+
 ## Records
+
+### records create
+
+Create a record in a collection.
+
+```bash
+mozia records create --app 1 --collection 1 --data '{"title":"Hello Mozia","body":"First post"}'
+```
+
+| Option | Description |
+|--------|-------------|
+| `-a, --app <id>` | App ID (required) |
+| `-c, --collection <id>` | Collection ID (required) |
+| `-d, --data <json>` | Record data as a JSON object (required) |
 
 ### records query
 
@@ -109,8 +200,12 @@ mozia records query --app 1 --collection 1 --cursor abc123
 | `-a, --app <id>` | App ID (required) |
 | `-c, --collection <id>` | Collection ID (required) |
 | `-l, --limit <n>` | Max records (default: 10) |
+| `-s, --skip <n>` | Pagination offset (default: 0) |
 | `-w, --where <json>` | Where clause (Parse-style JSON) |
+| `-o, --order <order>` | Order string (for example `-createdAt`) |
 | `--cursor <cursor>` | Cursor for pagination |
+| `--cursor-direction <direction>` | Cursor direction: `after` or `before` |
+| `--include-total <value>` | Include total count: `true` or `false` |
 
 **Where clause examples:**
 
