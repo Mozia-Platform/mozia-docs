@@ -2,6 +2,8 @@
 
 Deploy the Mozia OSS core on your own infrastructure.
 
+For the recommended managed-service topology, see [Hosted Architecture](/deployment/hosted-architecture).
+
 ## Requirements
 
 - **PHP 8.2+**
@@ -71,9 +73,13 @@ CACHE_STORE=redis
 
 For production, run:
 
-- **Web server** — PHP-FPM or `php artisan serve` (dev only)
-- **Queue worker** — `php artisan queue:work --tries=3`
+- **Web server** — Nginx + PHP-FPM, or another equivalent Laravel web runtime
+- **Queue worker (default)** — `php artisan queue:work --queue=default --tries=3`
+- **Queue worker (realtime)** — `php artisan queue:work --queue=realtime --tries=3`
+- **Scheduler** — `* * * * * php artisan schedule:run`
 - **Optional realtime transport** — `php artisan reverb:start` only after installing/configuring Reverb separately
+
+For hosted deployments on Railway, Fly, or similar platforms, run the web process, each worker, the scheduler, and Reverb as separate services.
 
 ## Scaling
 
@@ -82,3 +88,4 @@ For production, run:
 - **Redis**: Shared cache and sessions
 - **PostgreSQL**: Partitioning by `collection_id` (built-in)
 - **Realtime**: The OSS core manages subscriptions; websocket delivery requires a separately operated broadcaster
+- **Hosted deployments**: Prefer separate API, workers, scheduler, Redis, PostgreSQL, object storage, and Reverb services

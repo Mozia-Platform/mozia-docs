@@ -60,6 +60,8 @@ php artisan queue:work
 
 Mozia's OSS core stores subscriptions and emits broadcast events, but it does not bundle a websocket server. If you want LiveQuery delivery over WebSockets, install and operate a compatible broadcaster such as Laravel Reverb separately.
 
+For managed deployments, use the hosted topology described in [Hosted Architecture](/deployment/hosted-architecture): API instances behind a load balancer, Redis, PostgreSQL, object storage, separate workers, and a separate Reverb service.
+
 ```bash
 # Example .env values after installing Reverb separately
 # BROADCAST_CONNECTION=reverb
