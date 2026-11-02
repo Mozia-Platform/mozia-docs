@@ -48,19 +48,27 @@ with `mozia collections permissions --app <id> --collection <id> --public-read`,
 ```ts
 // Signup
 const { data: signupData } = await mozia.auth.signup(appId, {
+  name: 'Ada Lovelace',
   email: 'user@example.com',
-  password: 'secret',
-  username: 'johndoe',
+  password: 'correct-horse-battery',
+  passwordConfirmation: 'correct-horse-battery',
 });
 
 // Login
 const { data } = await mozia.auth.login(appId, {
   email: 'user@example.com',
-  password: 'secret',
+  password: 'correct-horse-battery',
 });
 
 const sessionToken = data.session_token;
 ```
+
+::: tip Every field is required
+`name`, `email`, `password` and `passwordConfirmation` are all required. The server validates the
+password with `confirmed`, so a signup without a matching confirmation is rejected with 422 — the
+SDK does not fill it in for you, and a mismatch is sent as given for the server to refuse.
+Passwords must be at least 8 characters.
+:::
 
 ## Create session client
 
