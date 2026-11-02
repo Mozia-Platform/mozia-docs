@@ -33,7 +33,7 @@ import { Mozia } from '@mozia/js';
 
 const mozia = new Mozia({
   serverURL: 'https://your-mozia-server.com',
-  appKey: 'your-app-key',
+  appKey: 'your-javascript-key', // public key — safe to ship
 });
 
 const appId = 1;
@@ -44,19 +44,33 @@ const { data: records } = await mozia.records.query(appId, collectionId, {
   limit: 10,
 });
 
-// Create record
-await mozia.records.create(appId, collectionId, {
+// Writes require a signed-in app user. A public key alone cannot create,
+// update or delete records, or upload files — the server returns 403.
+const { data } = await mozia.auth.login(appId, {
+  email: 'user@example.com',
+  password: 'secret',
+});
+const client = mozia.withSession(data.session_token);
+
+await client.records.create(appId, collectionId, {
   title: 'Hello Mozia',
 });
 ```
+
+::: danger Never ship a secret key in a client
+`rest_api_key`, `master_key`, `webhook_key` and `file_key` are **server-side** credentials. Anyone
+who opens your bundle, decompiles your app or reads network traffic has them, and they carry write
+access to every record in the app. Client applications use a public key
+(`javascript_key`, `client_key` or `dotnet_key`) plus an app-user session token.
+:::
 
 ## Configuration
 
 | Option | Required | Description |
 |--------|----------|-------------|
 | `serverURL` | Yes | Base URL (e.g. `https://your-mozia-server.com`) |
-| `appKey` | Yes | REST API Key |
-| `sessionToken` | No | App user session for ACL |
+| `appKey` | Yes | Public key for clients (`javascript_key`, `client_key`, `dotnet_key`). Secret keys such as `rest_api_key` are server-side only. |
+| `sessionToken` | No | App-user session token. **Required for any write** — create, update, delete and file upload. |
 | `reverbKey` | No | For LiveQuery (WebSocket) |
 | `reverbHost` | No | WebSocket host |
 | `reverbPort` | No | WebSocket port |

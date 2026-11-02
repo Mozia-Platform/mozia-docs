@@ -24,11 +24,9 @@ const { data: records } = await mozia.records.query(appId, collectionId, {
   limit: 10,
 });
 
-// Create
-await mozia.records.create(appId, collectionId, { title: 'Hello' });
-
-// Patch (partial update)
-await mozia.records.patch(appId, collectionId, recordId, { status: 'archived' });
+// Create and patch need a session client — see "With session" below
+await client.records.create(appId, collectionId, { title: 'Hello' });
+await client.records.patch(appId, collectionId, recordId, { status: 'archived' });
 ```
 
 ## Configuration
@@ -36,8 +34,8 @@ await mozia.records.patch(appId, collectionId, recordId, { status: 'archived' })
 | Option | Type | Description |
 |--------|------|-------------|
 | `serverURL` | string | Base URL of the Mozia API |
-| `appKey` | string | REST API Key |
-| `sessionToken` | string | App user session (optional) |
+| `appKey` | string | Public key for clients (`javascript_key`, `client_key`, `dotnet_key`); never a secret key |
+| `sessionToken` | string | App-user session token — required for every write |
 | `reverbKey` | string | Optional broadcaster key for LiveQuery transport |
 | `reverbHost` | string | WebSocket host |
 | `reverbPort` | number | WebSocket port |
@@ -51,8 +49,21 @@ const { data } = await mozia.auth.login(appId, {
   password: 'secret',
 });
 const client = mozia.withSession(data.session_token);
-// client uses session for ACL-aware requests
+// client uses the session for ACL-aware reads and for all writes
 ```
+
+Reads work with the public key alone **only on collections opened to public keys**
+(`public_key_permissions.read`); anything else returns 404. Writes never work with a public key:
+`records.create`, `records.update`, `records.patch`, `records.delete` and `files.upload` are
+authorized by the app-user session and the record's ACL, and return 403 without one.
+::: warning Nothing is readable by default
+A public key reads a collection only where `public_key_permissions.read` is set on it, and a
+signed-in app user only where `app_user_permissions.read` is set. There is no backfill: after
+upgrading, every existing collection is closed to both until an administrator opens it. Grant it
+with `mozia collections permissions --app <id> --collection <id> --public-read`, or a
+`PUT /api/apps/{app}/collections/{id}` with a server-side key.
+:::
+
 
 ## API overview
 

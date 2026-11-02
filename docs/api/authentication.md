@@ -6,9 +6,20 @@ All API requests require authentication.
 
 | Header | Description |
 |--------|-------------|
-| `X-Mozia-App-Key` | App key (REST API Key or Client Key) |
-| `X-Mozia-Session-Token` | App user session (optional) |
+| `X-Mozia-App-Key` | App key. Public types (`javascript_key`, `client_key`, `dotnet_key`) for clients; secret types (`rest_api_key`, `master_key`) server-side only. |
+| `X-Mozia-Session-Token` | App-user session. Optional for reads, **required for writes** from a client. |
 | `Authorization: Bearer {token}` | Sanctum token (dashboard) |
+
+A public app key authorizes analytics writes, and reads plus realtime subscriptions **on the
+collections that have been opened to public keys**. It does **not** authorize record writes or file
+uploads: those need an app-user session token, and the server then applies the record's ACL.
+
+Access to a collection is granted per collection and per audience — `app_user_permissions` for
+signed-in users, `public_key_permissions` for public keys — and nothing is granted by default.
+A caller that may not reach a collection gets 404, never 403, so a collection it cannot see is
+never confirmed to exist.
+
+Never embed a secret key in a client application — see [SDK Authentication](/sdk/authentication).
 
 ## App Auth (public)
 
