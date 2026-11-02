@@ -35,6 +35,12 @@ keeps access either way — ownership is tracked by `created_by`, not by the ACL
 
 File ACLs are unaffected and still accept `users`: they are only ever matched against
 app user ids.
+
+`field_access.hidden_fields` and `field_access.readonly_fields` are the exception, and
+they go the other way. Those are *restrictions*, not grants: a legacy `users` entry
+there still applies, to **both** id spaces, because ignoring it would expose a field
+that was being redacted. The effect is over-redaction, never over-exposure. Migrate it
+to `app_users` or `dashboard_users` to restrict exactly one principal.
 :::
 
 ## App users

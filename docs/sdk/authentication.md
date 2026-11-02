@@ -86,9 +86,13 @@ await client.records.create(appId, collectionId, { title: 'Hello' });
 
 - A record created through a session is owned by that app user (`created_by`).
 - With no explicit ACL, a new record is readable and writable by its creator only.
-- Another app user can write it only if the ACL lists them in `acl.write.users`.
+- Another app user can write it only if the ACL lists them in `acl.write.app_users`.
+  The bare `acl.write.users` key is ambiguous between app users and dashboard members
+  and grants nobody.
 - Only the creator can change a record's ACL.
 - `acl.field_access.readonly_fields` entries are stripped from an app user's update.
+  Entries under `app_users` apply to that app user; a legacy entry under `users` still
+  applies, to both id spaces — a restriction fails closed by applying, not by lapsing.
 - Expired or revoked sessions are rejected, and a session is valid only for the app that issued it.
 
 To publish a record to every app user, set the ACL explicitly on create:
