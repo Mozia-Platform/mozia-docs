@@ -122,6 +122,38 @@ mozia collections create --app 1 --name products --description "Product catalog"
 
 ---
 
+### collections permissions
+
+Show or change which callers may reach a collection's records.
+
+```bash
+# show current state
+mozia collections permissions --app 1 --collection 1
+
+# signed-in app users
+mozia collections permissions --app 1 --collection 1 --app-user create,read
+
+# anyone holding a public app key (prompts for confirmation; -y to skip)
+mozia collections permissions --app 1 --collection 1 --public-read
+
+# close it again
+mozia collections permissions --app 1 --collection 1 --revoke-app-user --revoke-public
+```
+
+| Option | Description |
+|--------|-------------|
+| `-a, --app <id>` | App ID (required) |
+| `-c, --collection <id>` | Collection ID (required) |
+| `--app-user <actions>` | Grant signed-in users these actions: `create`, `read`, `update`, `delete` |
+| `--public-read` | Let any holder of a public app key read this collection |
+| `--revoke-app-user` | Remove all app-user access |
+| `--revoke-public` | Remove public app-key access |
+| `-y, --yes` | Skip the `--public-read` confirmation |
+
+Nothing is granted by default and there is no backfill, so after upgrading an existing deployment
+every collection is closed until you open it. Public keys can never be granted write access — the
+server rejects it rather than ignoring it.
+
 ## Keys
 
 ### keys list
@@ -157,14 +189,19 @@ mozia keys create --app 1 --type read --expires-at 2026-12-31T23:59:59Z
 | `-e, --expires-at <datetime>` | Optional expiry timestamp |
 | `--scope <scope...>` | Optional scopes |
 
+::: warning The default mints a secret key
+`--type` defaults to `rest_api_key`, which is a **server-side** credential with write access to
+every record in the app. Pass `--type javascript_key` (or `client_key` / `dotnet_key`) for anything
+that will run in a browser or a mobile app. See [SDK Authentication](/sdk/authentication).
+:::
+
 Common key types:
 
-- `rest_api_key`
-- `client_key`
-- `javascript_key`
-- `read`
-- `write`
-- `admin`
+| Type | Where it runs |
+|---|---|
+| `javascript_key`, `client_key`, `dotnet_key` | client applications — safe to ship |
+| `rest_api_key`, `master_key`, `webhook_key`, `file_key` | your own backend only |
+| `read`, `write`, `admin` | dashboard API keys |
 
 ---
 
