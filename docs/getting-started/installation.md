@@ -15,7 +15,7 @@ Install Mozia locally using Docker (Sail) or a manual setup.
 The fastest way to run Mozia:
 
 ```bash
-git clone https://github.com/Mozia-Platform/mozia.git
+git clone https://github.com/Mozia-Platform/mozia-core.git mozia
 cd mozia
 cp .env.example .env
 php artisan key:generate
@@ -30,7 +30,7 @@ Then visit `http://localhost` and log in (or register).
 ## Option 2: Manual install
 
 ```bash
-git clone https://github.com/Mozia-Platform/mozia.git
+git clone https://github.com/Mozia-Platform/mozia-core.git mozia
 cd mozia
 composer install
 cp .env.example .env
