@@ -48,8 +48,10 @@ await client.records.create(appId, collectionId, {'title': 'From Flutter'});
 
 `MoziaConfig` takes `reverbKey`, `reverbHost`, `reverbPort` and `reverbSecure`; set all
 four to your deployment's Reverb values. The Flutter client opens the socket before it
-registers the subscription with Core, so with no transport running the failure arrives as
-a socket error on the stream rather than Core's `503 REALTIME_UNAVAILABLE`.
+registers the subscription with Core, so with no transport running the failure is a
+`MoziaError` with status 0 and code `REALTIME_TRANSPORT_UNAVAILABLE`, not Core's
+`503 REALTIME_UNAVAILABLE`. Missing Reverb settings fail locally with
+`REALTIME_NOT_CONFIGURED`.
 
 ## Push and functions
 
