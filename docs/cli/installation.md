@@ -8,6 +8,10 @@ The Mozia CLI (`mozia-cli`) provides command-line access to your Mozia platform 
 npm install -g mozia-cli
 ```
 
+This installs the published **0.1.0**. The commands documented here are from the
+**0.2.0** source, which is not published yet; 0.1.0 has no `keys` or
+`collections permissions` commands.
+
 Or run without installing:
 
 ```bash
@@ -17,7 +21,7 @@ npx mozia-cli --help
 ## Requirements
 
 - Node.js 18+
-- A Mozia server (self-hosted or cloud)
+- A self-hosted Mozia Core server (there is no hosted Mozia service)
 
 ## First-time setup
 

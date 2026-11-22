@@ -1,5 +1,10 @@
 # CLI Commands
 
+::: info Version
+These commands describe `mozia-cli` **0.2.0**, which is not published yet. npm has 0.1.0,
+which lacks `keys` and `collections permissions`.
+:::
+
 Reference for all `mozia-cli` commands.
 
 ## Authentication
@@ -239,7 +244,7 @@ mozia records query --app 1 --collection 1 --cursor abc123
 | `-l, --limit <n>` | Max records (default: 10) |
 | `-s, --skip <n>` | Pagination offset (default: 0) |
 | `-w, --where <json>` | Where clause (Parse-style JSON) |
-| `-o, --order <order>` | Order string (for example `-createdAt`) |
+| `-o, --order <order>` | Order string (for example `-created_at`) |
 | `--cursor <cursor>` | Cursor for pagination |
 | `--cursor-direction <direction>` | Cursor direction: `after` or `before` |
 | `--include-total <value>` | Include total count: `true` or `false` |
@@ -256,7 +261,13 @@ mozia records query --app 1 --collection 1 --cursor abc123
 
 ### push send
 
-Send a push notification.
+::: danger Not available in Mozia Core 1.0
+Push is excluded from Core 1.0. `mozia push send` reaches the server with your
+developer credentials, and Core answers **`501 PUSH_UNAVAILABLE`**; nothing is queued or
+delivered. The command exits `1` and prints Core's message.
+:::
+
+Send a push notification (for a future Core release that supports it).
 
 ```bash
 mozia push send --app 1 --title "Hello" --body "World"
@@ -272,7 +283,7 @@ mozia push send --app 1 --title "News" --body "Update" --channels news,updates
 | `-u, --users <ids>` | Comma-separated user IDs |
 | `-C, --channels <channels>` | Comma-separated channel names |
 
-If neither `--users` nor `--channels` is provided, the notification is sent to all installations.
+If neither `--users` nor `--channels` is provided, the request targets all installations.
 
 ---
 
@@ -291,6 +302,6 @@ mozia records query --help
 The CLI uses the Mozia API. Your server must expose:
 
 - `POST /api/cli/token` — For `mozia login` (email + password → Sanctum token)
-- Standard app-scoped routes (apps, collections, records, push)
+- Standard app-scoped routes (apps, collections, keys, records). `push` answers `501` in Core 1.0.
 
 See [Self-Hosting](/deployment/self-hosting) for server setup.

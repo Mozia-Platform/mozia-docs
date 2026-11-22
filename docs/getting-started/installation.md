@@ -1,82 +1,83 @@
 # Installation
 
-Install Mozia locally using Docker (Sail) or a manual setup.
+Mozia Core is self-hosted. The tested installation path is Core's own guide,
+[`docs/GETTING_STARTED.md`](https://github.com/Mozia-Platform/mozia-core/blob/main/docs/GETTING_STARTED.md)
+in the Core repository. This page summarises it; follow the guide for the exact steps.
 
 ## Prerequisites
 
-- **PHP 8.2+**
-- **Composer**
-- **Node.js 22+**
-- **PostgreSQL 18**
+- **PostgreSQL 16** — the engine Core 1.0 targets and was qualified on. Other PostgreSQL
+  majors are not qualified; MySQL, MariaDB and SQLite are not supported.
+- **PHP 8.2+** (qualified on 8.2 and 8.4)
 - **Redis**
+- **Docker** and **git** for the image route below (PHP, Composer and Node run inside
+  the image build)
 
-## Option 1: Laravel Sail (Docker)
+## Option 1: Run a release (Docker image built from source)
 
-The fastest way to run Mozia:
+There is **no published Mozia image**; build it from the repository:
 
 ```bash
-git clone https://github.com/Mozia-Platform/mozia-core.git mozia
-cd mozia
+git clone https://github.com/Mozia-Platform/mozia-core.git && cd mozia-core
+docker build --file Dockerfile --tag mozia-core:local .
+```
+
+Then follow `docs/GETTING_STARTED.md` from step 3: start PostgreSQL 16, Redis and object
+storage, generate and keep an `APP_KEY`, run the container, migrate, and run
+`php artisan mozia:deployment-check`.
+
+## Create the first administrator
+
+Public dashboard registration is **off** on a new installation (`/register` answers
+`404`). Create the first account, the platform administrator, from the server's shell:
+
+```bash
+printf '%s\n' "$ADMIN_PASSWORD" | php artisan mozia:bootstrap-admin \
+  --name="Admin" --email="admin@example.com" --password-stdin
+```
+
+(In the Docker setup, run it with `docker exec -i <container> php artisan ...`.)
+
+## Option 2: Work on Mozia itself (Laravel Sail)
+
+For developing Mozia, not for deploying it. Requires Docker plus PHP 8.2+, Composer,
+Node.js and npm on the host:
+
+```bash
+git clone https://github.com/Mozia-Platform/mozia-core.git
+cd mozia-core
 cp .env.example .env
-php artisan key:generate
+composer install
 ./vendor/bin/sail up -d
+./vendor/bin/sail artisan key:generate
 ./vendor/bin/sail artisan migrate
-./vendor/bin/sail npm install && ./vendor/bin/sail npm run build
+npm install && npm run build
 ./vendor/bin/sail artisan queue:work
 ```
 
-Then visit `http://localhost` and log in (or register).
+## Realtime (optional, Beta)
 
-## Option 2: Manual install
-
-```bash
-git clone https://github.com/Mozia-Platform/mozia-core.git mozia
-cd mozia
-composer install
-cp .env.example .env
-```
-
-Edit `.env`:
+Realtime needs a Pusher-protocol transport such as Laravel Reverb, plus a worker on the
+`realtime` queue. Without a transport, subscriptions are refused with
+`503 REALTIME_UNAVAILABLE`, which is a supported configuration.
 
 ```env
-DB_CONNECTION=pgsql
-DB_HOST=127.0.0.1
-DB_DATABASE=mozia
-DB_USERNAME=your_user
-DB_PASSWORD=your_password
-
-REDIS_HOST=127.0.0.1
+BROADCAST_CONNECTION=reverb
+REVERB_APP_ID=<your app id>
+REVERB_APP_KEY=<your key>
+REVERB_APP_SECRET=<your secret>
+REVERB_HOST=<host clients connect to>
+REVERB_PORT=<port>
+REVERB_SCHEME=https
 ```
 
 ```bash
-php artisan key:generate
-php artisan migrate
-npm install && npm run build
-php artisan serve
-php artisan queue:work
-```
-
-## Realtime (optional)
-
-Mozia's OSS core stores subscriptions and emits broadcast events, but it does not bundle a websocket server. If you want LiveQuery delivery over WebSockets, install and operate a compatible broadcaster such as Laravel Reverb separately.
-
-For managed deployments, use the hosted topology described in [Hosted Architecture](/deployment/hosted-architecture): API instances behind a load balancer, Redis, PostgreSQL, object storage, separate workers, and a separate Reverb service.
-
-```bash
-# Example .env values after installing Reverb separately
-# BROADCAST_CONNECTION=reverb
-# REVERB_APP_ID=mozia
-# REVERB_APP_KEY=mozia
-# REVERB_APP_SECRET=your-secret
-# REVERB_HOST=localhost
-# REVERB_PORT=6001
-# REVERB_SCHEME=http
-```
-
-```bash
-# only after installing/configuring Reverb separately
 php artisan reverb:start
+php artisan queue:work --queue=realtime
 ```
+
+Clients must be given the same key, host, port and scheme explicitly. See Core's
+[Realtime guide](https://github.com/Mozia-Platform/mozia-core/blob/main/docs-site/guide/realtime.md).
 
 ## Next step
 

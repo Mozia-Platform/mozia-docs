@@ -2,6 +2,13 @@
 
 Mozia includes built-in debugging tools in the dashboard.
 
+::: warning Off by default
+DevTools are **off** in Core 1.0 unless `MOZIA_DEVTOOLS_ENABLED=true`. While off, every
+DevTools page and API route answers `404` (`DEVTOOLS_DISABLED`). When on, each route still
+needs the app permission `devtools.read` (replay: `devtools.replay`), and
+`mozia:deployment-check` warns if they are on in production.
+:::
+
 ## Tools
 
 | Tool | Purpose |

@@ -1,28 +1,31 @@
 # Self-Hosting
 
-Deploy the Mozia OSS core on your own infrastructure.
-
-For the recommended managed-service topology, see [Hosted Architecture](/deployment/hosted-architecture).
+Mozia Core is self-hosted software; there is no hosted Mozia service. Core's
+[Deployment guide](https://github.com/Mozia-Platform/mozia-core/blob/main/docs-site/guide/deployment.md)
+and [`docs/GETTING_STARTED.md`](https://github.com/Mozia-Platform/mozia-core/blob/main/docs/GETTING_STARTED.md)
+are the reference.
 
 ## Requirements
 
+- **PostgreSQL 16** (the Core 1.0 target; other majors are not qualified, and MySQL,
+  MariaDB and SQLite are not supported)
 - **PHP 8.2+**
-- **PostgreSQL 18** (with JSONB)
 - **Redis**
-- **Node.js 22+** (for build)
+- Local disk or S3-compatible object storage for files (50 MiB per file)
 
-## Docker (recommended)
+## Docker
 
-Use Laravel Sail for a quick production-like setup:
+There is no published image. Build it from source and follow `docs/GETTING_STARTED.md`:
 
 ```bash
-git clone https://github.com/Mozia-Platform/mozia-core.git mozia
-cd mozia
-cp .env.example .env
-php artisan key:generate
+git clone https://github.com/Mozia-Platform/mozia-core.git && cd mozia-core
+docker build --file Dockerfile --tag mozia-core:local .
 ```
 
-Edit `.env`:
+The image runs nginx and PHP-FPM, one queue worker per queue (`default`, `realtime`)
+and the scheduler.
+
+Production settings to review in `.env`:
 
 ```env
 APP_ENV=production
@@ -30,62 +33,42 @@ APP_DEBUG=false
 APP_URL=https://your-domain.com
 
 DB_CONNECTION=pgsql
-DB_HOST=pgsql
+DB_HOST=your-postgres-host
 DB_DATABASE=mozia
 DB_USERNAME=your_user
 DB_PASSWORD=your_password
 
-REDIS_HOST=redis
-REDIS_PASSWORD=null
-
+REDIS_HOST=your-redis-host
 QUEUE_CONNECTION=redis
 CACHE_STORE=redis
 ```
 
-```bash
-./vendor/bin/sail up -d
-./vendor/bin/sail artisan migrate
-./vendor/bin/sail npm install && ./vendor/bin/sail npm run build
-./vendor/bin/sail artisan queue:work
-```
-
-## Manual install
-
-1. Clone the repo
-2. `composer install --no-dev`
-3. Configure `.env` (DB, Redis, queue, storage)
-4. `php artisan migrate`
-5. `npm install && npm run build`
-6. Queue worker: `php artisan queue:work`
-7. Optional websocket transport: install and run Laravel Reverb separately if you need LiveQuery delivery over WebSockets
+Run `php artisan mozia:deployment-check` after every change.
 
 ## Production checklist
 
 | Item | Notes |
 |------|-------|
-| **HTTPS** | Use reverse proxy (Nginx, Caddy) |
-| **Queue** | Run `queue:work` or use Redis/SQS |
-| **Realtime transport** | Optional. Install and run Laravel Reverb separately if you need LiveQuery over WebSockets |
+| **HTTPS** | Terminate TLS in front of Mozia. Proxies and load balancers are untested in Core 1.0 |
+| **Queue** | Workers for `default`, and for `realtime` if you run a transport |
+| **Realtime transport** | Optional (Beta). A Pusher-protocol server such as Laravel Reverb |
 | **Cron** | `* * * * * php artisan schedule:run` |
-| **Sessions** | Use `database` or `redis` driver |
+| **Registration** | Leave `MOZIA_REGISTRATION_ENABLED` off; create the first admin with `mozia:bootstrap-admin` |
+| **Backups** | `mozia:backup` covers PostgreSQL and local files; keep `APP_KEY` separately |
 
 ## Workers
 
-For production, run:
-
-- **Web server** — Nginx + PHP-FPM, or another equivalent Laravel web runtime
-- **Queue worker (default)** — `php artisan queue:work --queue=default --tries=3`
-- **Queue worker (realtime)** — `php artisan queue:work --queue=realtime --tries=3`
+- **Web server** — nginx + PHP-FPM (as in the Docker image)
+- **Queue worker (default)** — `php artisan queue:work --queue=default`
+- **Queue worker (realtime)** — `php artisan queue:work --queue=realtime`
 - **Scheduler** — `* * * * * php artisan schedule:run`
-- **Optional realtime transport** — `php artisan reverb:start` only after installing/configuring Reverb separately
-
-For hosted deployments on Railway, Fly, or similar platforms, run the web process, each worker, the scheduler, and Reverb as separate services.
+- **Optional realtime transport** — `php artisan reverb:start`
 
 ## Scaling
 
-- **Horizontal**: Multiple app servers behind load balancer
-- **Queue**: Redis or database queue
-- **Redis**: Shared cache and sessions
-- **PostgreSQL**: Partitioning by `collection_id` (built-in)
-- **Realtime**: The OSS core manages subscriptions; websocket delivery requires a separately operated broadcaster
-- **Hosted deployments**: Prefer separate API, workers, scheduler, Redis, PostgreSQL, object storage, and Reverb services
+- Records live in a **single table partition**. Core does not create per-collection
+  partitions, and you should not create them by hand.
+- Proxies and load balancers in front of Mozia are untested in Core 1.0.
+- Realtime is Beta: events written while the transport is down are dropped.
+
+See Core's [Known limitations](https://github.com/Mozia-Platform/mozia-core/blob/main/docs-site/guide/limitations.md).
