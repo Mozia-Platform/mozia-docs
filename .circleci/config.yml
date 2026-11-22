@@ -1,0 +1,125 @@
+# mozia-docs on CircleCI (CIRCLECI-ADOPTION-01).
+#
+# A companion to .github/workflows/build.yml while GitHub Actions is unavailable (the
+# organization's included Actions allowance is exhausted): npm ci and the VitePress build,
+# plus the link checks from PR #1's build workflow and a check of the static output.
+# Nothing here deploys: deploy.yml (GitHub Pages) has no equivalent here, on purpose.
+#
+# Cost controls (CircleCI Free plan, Docker medium = 10 credits/min; VitePress with mermaid
+# needs more than the 2 GB of small): one automatic job on the branches in the filter; no
+# orbs, schedules or parallelism. No secrets are needed.
+
+version: 2.1
+
+# Pinned exactly. Verified on Docker Hub (active, amd64) on 2026-11-14.
+executors:
+  node:
+    docker:
+      - image: cimg/node:22.23.4
+    resource_class: medium
+
+jobs:
+  docs-build:
+    executor: node
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - npm-v1-node22.23.4-{{ checksum "package-lock.json" }}
+      - run:
+          name: npm ci (from package-lock.json)
+          command: npm ci --no-audit --no-fund
+      - save_cache:
+          key: npm-v1-node22.23.4-{{ checksum "package-lock.json" }}
+          paths:
+            - ~/.npm
+      - run:
+          name: Record the environment
+          command: |
+            set -euo pipefail
+            mkdir -p test-results
+            {
+              echo "repository: ${CIRCLE_PROJECT_USERNAME:-}/${CIRCLE_PROJECT_REPONAME:-}"
+              echo "commit:     ${CIRCLE_SHA1:-}"
+              echo "branch:     ${CIRCLE_BRANCH:-}"
+              echo "job:        ${CIRCLE_JOB:-} #${CIRCLE_BUILD_NUM:-}"
+              echo "os:         $(uname -srm)"
+              echo "node:       $(node --version)"
+              echo "vitepress:  $(node -p 'require("vitepress/package.json").version')"
+            } | tee test-results/environment.txt
+      # VitePress fails the build on a dead internal link unless ignoreDeadLinks is set.
+      - run:
+          name: Internal link check is actually enabled
+          command: |
+            if grep -rn "ignoreDeadLinks" docs/.vitepress/config.ts; then
+              echo "ignoreDeadLinks is set, so the build no longer validates internal links"; exit 1
+            fi
+            echo "ok: dead internal links fail the build"
+      - run:
+          name: Build the documentation (npm run build)
+          command: npm run build 2>&1 | tee test-results/build.txt
+      - run:
+          name: The static site was produced
+          command: |
+            set -euo pipefail
+            dist=docs/.vitepress/dist
+            test -s "$dist/index.html"
+            pages=$(find "$dist" -name '*.html' | wc -l | tr -d ' ')
+            echo "ok: $pages HTML pages in $dist"
+            [ "$pages" -ge 50 ] || { echo "expected at least 50 pages, got $pages"; exit 1; }
+      # From PR #1's build workflow: markdown that the sidebar never reaches is still shipped,
+      # so check its root-relative links too.
+      - run:
+          name: Relative markdown links resolve
+          command: |
+            node --input-type=module -e '
+              import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
+              import { join, dirname, resolve, extname } from "node:path";
+
+              const root = "docs";
+              const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+                const p = join(dir, e.name);
+                if (e.isDirectory()) return e.name.startsWith(".") ? [] : walk(p);
+                return extname(e.name) === ".md" ? [p] : [];
+              });
+
+              const pages = walk(root);
+              const broken = [];
+
+              for (const page of pages) {
+                const body = readFileSync(page, "utf8").replace(/```[\s\S]*?```/g, "");
+                for (const [, href] of body.matchAll(/\]\((\/[^)#?\s]*)[^)]*\)/g)) {
+                  const base = href.replace(/\/$/, "");
+                  const candidates = [
+                    resolve(root, "." + base + ".md"),
+                    resolve(root, "." + base + "/index.md"),
+                    resolve(root, "." + base),
+                  ];
+                  if (!candidates.some((c) => existsSync(c) && (statSync(c).isFile() || existsSync(join(c, "index.md"))))) {
+                    broken.push(`${page} -> ${href}`);
+                  }
+                }
+              }
+
+              if (broken.length) {
+                console.error("::error::broken internal links:");
+                for (const b of broken) console.error("  " + b);
+                process.exit(1);
+              }
+              console.log(`ok: ${pages.length} pages, no broken internal links`);
+            '
+      - store_artifacts:
+          path: test-results
+          destination: docs-build
+
+workflows:
+  checks:
+    jobs:
+      - docs-build:
+          filters:
+            branches:
+              only:
+                - main
+                - develop
+                - staging
+                - /^(phase-0|fix|feat|chore|ci|security|brand|docs)\/.+/
