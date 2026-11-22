@@ -20,7 +20,8 @@ Every error carries `success: false`, a human-readable `message` and a machine-r
 }
 ```
 
-A `429` also carries a `Retry-After` header.
+A `429` from Core 1.0 carries **no** `Retry-After` header (its JSON renderer drops it), so
+back off on your own schedule. A proxy in front of Core may add one.
 
 ## Status codes and `code` values
 
@@ -32,7 +33,7 @@ A `429` also carries a `Retry-After` header.
 | 404 | `NOT_FOUND` | Missing — **or** no grant on the collection (see below) |
 | 413 | `PAYLOAD_TOO_LARGE` | Request body over 64 MiB (the supported file limit is 50 MiB) |
 | 422 | `VALIDATION_ERROR` | Field missing or malformed; invalid `where` JSON or cursor; `$regex` limits; a file over 50 MiB; a `where`/`order`/cursor on a field that is not readable for you |
-| 429 | `RATE_LIMIT` | Too many requests — wait for `Retry-After` |
+| 429 | `RATE_LIMIT` | Too many requests — back off and retry |
 | 501 | `PUSH_UNAVAILABLE` | Push is not available in Core 1.0; nothing was queued |
 | 503 | `CLOUD_CODE_DISABLED` | Cloud Code is not available in Core 1.0 |
 | 503 | `REALTIME_UNAVAILABLE` | No realtime transport configured |
@@ -63,7 +64,7 @@ try {
     console.log(e.code);       // "VALIDATION_ERROR"
     console.log(e.message);    // "Validation failed."
     console.log(e.errors);     // { title: ["..."] }
-    console.log(e.retryAfter); // seconds, on a 429
+    console.log(e.retryAfter); // seconds, only if a Retry-After header was present
   }
 }
 ```
@@ -79,4 +80,4 @@ type with code `CLIENT_UNSUPPORTED` and no HTTP status; no request is sent.
 | 403 | A public key attempting a write, or the record's ACL denies the session |
 | 404 | Wrong app/collection/record ID, or the collection has no grant for this caller |
 | 422 | Invalid `where` JSON, missing required fields, or a `where`/`order`/`cursor` naming a field that is not readable for you |
-| 429 | Too many requests — back off and retry after `Retry-After` |
+| 429 | Too many requests — back off and retry |

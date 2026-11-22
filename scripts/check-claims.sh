@@ -31,6 +31,7 @@ Sanctum \(app (member|admin)\)	no team membership in Core 1.0; owner or platform
 "my-app"\)|// slug	Core 1.0 does not resolve apps by slug
 -createdAt	the timestamp field is created_at
 password: 'secret'|password: "secret"	signup passwords need at least 8 characters
+429.{1,3}(also carries|with) a .Retry-After	the Core 1.0 JSON 429 has no Retry-After header (bootstrap/app.php throttle renderer)
 RULES
 )
 

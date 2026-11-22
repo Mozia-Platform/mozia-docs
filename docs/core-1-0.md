@@ -62,7 +62,8 @@ Every error uses one envelope, with a machine-readable `code`:
 }
 ```
 
-Validation failures are **`422`**. Rate limiting is `429` with a `Retry-After` header.
+Validation failures are **`422`**. Rate limiting is `429` with code `RATE_LIMIT`; Core 1.0's
+JSON `429` carries **no** `Retry-After` header, so back off on your own schedule.
 See [Errors](/api/errors).
 
 ## SDKs
