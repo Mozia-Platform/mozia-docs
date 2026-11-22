@@ -26,6 +26,7 @@ export default withMermaid(
       logo: "/icon.png",
       nav: [
         { text: "Home", link: "/" },
+        { text: "Core 1.0", link: "/core-1-0" },
         { text: "Getting Started", link: "/getting-started/quick-start" },
         { text: "SDK", link: "/sdk/javascript" },
         { text: "Examples", link: "/examples/blog" },
@@ -41,6 +42,7 @@ export default withMermaid(
           text: "Introduction",
           items: [
             { text: "Introduction", link: "/introduction" },
+            { text: "Core 1.0 at a glance", link: "/core-1-0" },
             { text: "Why Mozia", link: "/introduction/why-mozia" },
             { text: "How Mozia Works", link: "/introduction/how-mozia-works" },
           ],
@@ -98,8 +100,8 @@ export default withMermaid(
                 { text: "Queries", link: "/sdk/queries" },
                 { text: "Realtime", link: "/sdk/realtime" },
                 { text: "Files", link: "/sdk/files" },
-                { text: "Push Notifications", link: "/sdk/push-notifications" },
-                { text: "Cloud Functions", link: "/sdk/cloud-functions" },
+                { text: "Push (not in Core 1.0)", link: "/sdk/push-notifications" },
+                { text: "Cloud Functions (not in Core 1.0)", link: "/sdk/cloud-functions" },
               ],
             },
             {
@@ -112,10 +114,13 @@ export default withMermaid(
                 { text: "Realtime", link: "/sdk/ios/realtime" },
                 { text: "Files", link: "/sdk/ios/files" },
                 {
-                  text: "Push Notifications",
+                  text: "Push (not in Core 1.0)",
                   link: "/sdk/ios/push-notifications",
                 },
-                { text: "Cloud Functions", link: "/sdk/ios/cloud-functions" },
+                {
+                  text: "Cloud Functions (not in Core 1.0)",
+                  link: "/sdk/ios/cloud-functions",
+                },
               ],
             },
             {
@@ -128,15 +133,17 @@ export default withMermaid(
                 { text: "Realtime", link: "/sdk/android/realtime" },
                 { text: "Files", link: "/sdk/android/files" },
                 {
-                  text: "Push Notifications",
+                  text: "Push (not in Core 1.0)",
                   link: "/sdk/android/push-notifications",
                 },
                 {
-                  text: "Cloud Functions",
+                  text: "Cloud Functions (not in Core 1.0)",
                   link: "/sdk/android/cloud-functions",
                 },
               ],
             },
+            { text: "React Native", link: "/sdk/react-native" },
+            { text: "Flutter", link: "/sdk/flutter" },
           ],
         },
         {
@@ -145,14 +152,14 @@ export default withMermaid(
             { text: "Collections", link: "/platform/collections" },
             { text: "Records", link: "/platform/records" },
             { text: "Roles & ACL", link: "/platform/roles-and-acl" },
-            { text: "Realtime System", link: "/platform/realtime-system" },
-            { text: "Cloud Code", link: "/platform/cloud-code" },
+            { text: "Realtime System (Beta)", link: "/platform/realtime-system" },
+            { text: "Cloud Code (not in Core 1.0)", link: "/platform/cloud-code" },
             { text: "File Storage", link: "/platform/file-storage" },
-            { text: "Push System", link: "/platform/push-system" },
+            { text: "Push System (not in Core 1.0)", link: "/platform/push-system" },
           ],
         },
         {
-          text: "DevTools",
+          text: "DevTools (off by default)",
           items: [
             { text: "Overview", link: "/devtools/overview" },
             { text: "Query Playground", link: "/devtools/query-playground" },
@@ -183,6 +190,14 @@ export default withMermaid(
               text: "Production Checklist",
               link: "/deployment/production-checklist",
             },
+            {
+              text: "Monitoring and Backups",
+              link: "/deployment/monitoring-and-backups",
+            },
+            {
+              text: "Hosted (not offered)",
+              link: "/deployment/hosted-architecture",
+            },
           ],
         },
         {
@@ -210,8 +225,8 @@ export default withMermaid(
             { text: "Collections", link: "/api/collections" },
             { text: "Records", link: "/api/records" },
             { text: "Files", link: "/api/files" },
-            { text: "Push", link: "/api/push" },
-            { text: "Functions", link: "/api/functions" },
+            { text: "Push (not in Core 1.0)", link: "/api/push" },
+            { text: "Functions (not in Core 1.0)", link: "/api/functions" },
             { text: "Plugins", link: "/api/plugins" },
           ],
         },
@@ -224,7 +239,8 @@ export default withMermaid(
       },
       footer: {
         message: "Your Backend. Your Database. Your Hosting.",
-        copyright: "Mozia Core is licensed under the Apache License, Version 2.0.",
+        copyright:
+          "Copyright © 2026 Mokhlas Hussein. Released under the Apache License, Version 2.0.",
       },
     },
   }),
