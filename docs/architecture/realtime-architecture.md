@@ -1,14 +1,20 @@
 # Realtime Architecture
 
+::: warning Beta
+Realtime is **Beta** in Core 1.0. Delivery is **best effort and at most once**: an event
+can be lost (for example while the transport is down) and is never delivered twice.
+Reload from the API when a client reconnects.
+:::
+
 ## Flow diagram
 
 ```mermaid
 graph TD
     Client[Client SDK]
-    Subscribe[POST /realtime/subscribe]
+    Subscribe[POST /api/apps/{app}/realtime/subscribe]
     Manager[RealtimeSubscriptionManager]
     Transport[Optional WebSocket Transport]
-    Auth[POST /broadcasting/auth]
+    Auth[POST /api/apps/{app}/broadcasting/auth]
     EventBus[Event Bus]
     Broadcaster[RealtimeEventBroadcaster]
     Matcher[QueryMatcher]
@@ -34,7 +40,7 @@ graph TD
 
 | Component | Role |
 |-----------|------|
-| RealtimeSubscriptionManager | Stores subscriptions (in-memory or Redis) |
+| RealtimeSubscriptionManager | Stores subscriptions (TTL 120 s, renewed by heartbeat) |
 | RealtimeQueryMatcher | Checks if record matches subscription query |
 | RealtimeEventBroadcaster | Listens to RecordCreated/Updated/Deleted, broadcasts |
 | Realtime transport | Optional websocket server such as Laravel Reverb |
@@ -42,17 +48,29 @@ graph TD
 
 ## Flow
 
-1. Client POSTs to `/realtime/subscribe` with collection, where, order
-2. RealtimeController creates RealtimeSubscription, stores in manager
-3. Returns channel name and subscription_id
-4. Client connects to the configured realtime transport and subscribes to the private channel
-5. Client auth: POST `/api/broadcasting/auth` with app key
-6. When record changes: RealtimeEventBroadcaster runs
-7. Finds subscriptions for collection
-8. For each: QueryMatcher.matches(record, query) + ACL check
-9. Broadcasts RealtimeRecordEvent to the configured channel transport
-10. Client receives event
+1. The client picks a connection id and registers the subscription:
+   `POST /api/apps/{app}/realtime/subscribe` with `{collection, where?, order?}` (the
+   collection **name**) and the headers `X-Mozia-App-Key`, `X-Mozia-Session-Token` (for
+   an app user) and `X-Connection-Id`. Core answers `201` with `subscription_id` and a
+   private channel `private-realtime.<token>`. Without a realtime transport configured on
+   the server, Core answers **`503 REALTIME_UNAVAILABLE`** instead.
+2. It connects to the Pusher-protocol transport (Laravel Reverb) at
+   `ws(s)://<host>:<port>/app/<reverb key>?protocol=7` and receives a `socket_id`.
+3. It authorises the channel: `POST /api/apps/{app}/broadcasting/auth` with `socket_id`
+   and `channel_name` and the same headers, including the same `X-Connection-Id`, then
+   sends `pusher:subscribe` with the returned `auth`.
+4. Events arrive on the channel: `record.created`, `record.updated`, `record.deleted`
+   and `record.removed`.
+5. Every ~60 s it calls `POST /api/apps/{app}/realtime/heartbeat`; a subscription not
+   renewed for 120 s expires. After a reconnect it subscribes again.
+6. To stop: `POST /api/apps/{app}/realtime/unsubscribe` `{collection, subscription_id}`
+   and `pusher:unsubscribe`.
+
+On the server, a record write queues one job per event on the `realtime` queue after its
+transaction commits; the job matches each subscription's query, re-checks access for
+every subscriber, and sends to the transport. If the transport is unreachable the event
+is dropped (logged once), never retried.
 
 ## Channel format
 
-`private-apps.{appId}.collections.{collectionId}`
+`private-realtime.<token>` — one private channel per subscription, issued by Core.
