@@ -9,13 +9,20 @@ import { Mozia } from '@mozia/js';
 
 const mozia = new Mozia({
   serverURL: 'http://localhost:8000',
-  appKey: 'your-app-key',
+  appKey: 'your-javascript-key',
 });
 
 const appId = 1;
 const collectionId = 1;
 
-const { data: record } = await mozia.records.create(appId, collectionId, {
+// Writes are authorized by a signed-in app user, never by the app key alone.
+const { data: auth } = await mozia.auth.login(appId, {
+  email: 'user@example.com',
+  password: 'secret',
+});
+const client = mozia.withSession(auth.session_token);
+
+const { data: record } = await client.records.create(appId, collectionId, {
   title: 'Hello World',
   body: 'My first post',
   likes: 0,
@@ -56,3 +63,10 @@ curl -X POST "http://localhost:8000/api/apps/1/collections/1/records" \
 ## Next step
 
 [Query records](/getting-started/querying-records).
+
+::: warning Open the collection first
+Nothing is readable or writable by default. A write needs a signed-in app user *and*
+`app_user_permissions` on the collection; an anonymous read needs `public_key_permissions.read`.
+Grant them with `mozia collections permissions --app <id> --collection <id> --app-user create,read`
+— see [Collection permissions](/cli/commands#collections-permissions).
+:::

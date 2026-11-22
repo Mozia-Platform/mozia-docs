@@ -43,11 +43,44 @@ Note the `posts` collection ID from the output.
 
 ## 5. Create an app key
 
+Pick the key type by where the key will run.
+
 ```bash
+# Client applications — browsers, mobile apps. Safe to ship.
+mozia keys create --app 1 --type javascript_key
+
+# Your own backend, scripts and CI only. Never ship this one.
 mozia keys create --app 1 --type rest_api_key
 ```
 
 Copy the returned raw key.
+
+::: danger Never ship a secret key in a client
+`rest_api_key`, `master_key`, `webhook_key` and `file_key` carry write access to every record in
+the app. A key in a browser bundle or a mobile binary can be read out of it. Client applications
+use a public key — `javascript_key`, `client_key` or `dotnet_key` — plus an app-user session.
+:::
+
+## 5b. Open the collection to your app's users
+
+Nothing is readable or writable by default — not by signed-in users, not by the client key. Open
+each collection your app actually needs, and nothing else:
+
+```bash
+# signed-in users manage their own rows
+mozia collections permissions --app 1 --collection 1 --app-user create,read,update,delete
+
+# ...or make it readable by anyone holding the client key
+mozia collections permissions --app 1 --collection 1 --public-read
+```
+
+Run it with no flags to see where a collection currently stands:
+
+```bash
+mozia collections permissions --app 1 --collection 1
+```
+
+Skipping this step is the single most likely reason a first call returns 404.
 
 ## 6. Install the SDK
 
@@ -70,19 +103,35 @@ import { Mozia } from '@mozia/js';
 
 const mozia = new Mozia({
   serverURL: 'http://localhost:8000',
-  appKey: 'your-app-key',
+  appKey: 'your-javascript-key',
 });
 
 const appId = 1;
 const collectionId = 1; // from dashboard
 
-const { data: record } = await mozia.records.create(appId, collectionId, {
+// Writes need a signed-in app user: a public key alone returns 403.
+const { data: auth } = await mozia.auth.login(appId, {
+  email: 'user@example.com',
+  password: 'secret',
+});
+const client = mozia.withSession(auth.session_token);
+
+const { data: record } = await client.records.create(appId, collectionId, {
   title: 'Hello Mozia',
   body: 'My first post',
   likes: 0,
 });
 
 console.log(record.id); // e.g. 42
+```
+
+The record is owned by that app user and, with no explicit ACL, readable and writable by them
+alone. Pass an ACL to share it:
+
+```ts
+await client.records.create(appId, collectionId, { title: 'Announcement' }, {
+  acl: { read: { public: true } },
+});
 ```
 
 ## 8. Query records

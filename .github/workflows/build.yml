@@ -6,11 +6,8 @@ on:
       - develop
       - staging
       - main
+      - 'phase-0/**'
   pull_request:
-    branches:
-      - develop
-      - staging
-      - main
 
 permissions:
   contents: read
@@ -35,4 +32,59 @@ jobs:
         run: npm ci
 
       - name: Build documentation
+        # VitePress fails the build on a dead internal link unless ignoreDeadLinks is
+        # set, and it is not. So this step is the internal-link check: a `/sdk/...`
+        # reference that does not resolve to a page stops CI here.
         run: npm run build
+
+      - name: Internal link check is actually enabled
+        # The check above is only real while ignoreDeadLinks stays unset. If someone
+        # silences it to get a build through, say so rather than reporting a green
+        # link check that no longer runs.
+        run: |
+          if grep -rn "ignoreDeadLinks" docs/.vitepress/config.ts; then
+            echo "::error::ignoreDeadLinks is set, so the build no longer validates internal links"
+            exit 1
+          fi
+          echo "ok: dead internal links fail the build"
+
+      - name: Relative markdown links resolve
+        # VitePress validates the links it renders. Markdown that is never reached from
+        # the sidebar is still shipped in the repository, so check those too.
+        run: |
+          node --input-type=module -e '
+            import { readdirSync, readFileSync, existsSync, statSync } from "node:fs";
+            import { join, dirname, resolve, extname } from "node:path";
+
+            const root = "docs";
+            const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+              const p = join(dir, e.name);
+              if (e.isDirectory()) return e.name.startsWith(".") ? [] : walk(p);
+              return extname(e.name) === ".md" ? [p] : [];
+            });
+
+            const pages = walk(root);
+            const broken = [];
+
+            for (const page of pages) {
+              const body = readFileSync(page, "utf8").replace(/```[\s\S]*?```/g, "");
+              for (const [, href] of body.matchAll(/\]\((\/[^)#?\s]*)[^)]*\)/g)) {
+                const base = href.replace(/\/$/, "");
+                const candidates = [
+                  resolve(root, "." + base + ".md"),
+                  resolve(root, "." + base + "/index.md"),
+                  resolve(root, "." + base),
+                ];
+                if (!candidates.some((c) => existsSync(c) && (statSync(c).isFile() || existsSync(join(c, "index.md"))))) {
+                  broken.push(`${page} -> ${href}`);
+                }
+              }
+            }
+
+            if (broken.length) {
+              console.error("::error::broken internal links:");
+              for (const b of broken) console.error("  " + b);
+              process.exit(1);
+            }
+            console.log(`ok: ${pages.length} pages, no broken internal links`);
+          '
