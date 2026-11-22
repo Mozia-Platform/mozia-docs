@@ -25,3 +25,6 @@ pnpm-debug.log*
 .vscode/
 *.swp
 *.swo
+
+# VitePress build-time temp files
+docs/.vitepress/.temp/
