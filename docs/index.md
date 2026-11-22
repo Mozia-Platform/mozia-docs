@@ -21,6 +21,9 @@ hero:
     - theme: alt
       text: iOS / Android
       link: /sdk/installation
+    - theme: alt
+      text: Core 1.0 at a glance
+      link: /core-1-0
 
 features:
   - icon: 🗄️
@@ -30,21 +33,15 @@ features:
     title: Parse-style Query Engine
     details: Rich query operators ($gt, $in, $regex), cursor pagination, and JSONB indexing for fast queries.
   - icon: 📡
-    title: Realtime Subscriptions
-    details: LiveQuery subscriptions over WebSockets. Get notified when records match your query.
-  - icon: ☁️
-    title: Cloud Functions & Hooks
-    details: beforeSave, afterSave, beforeDelete, afterDelete. Run custom logic on the server.
-  - icon: 🔔
-    title: Push Notifications
-    details: FCM and APNS support. Send to users, channels, or broadcast.
+    title: Realtime Subscriptions (Beta)
+    details: LiveQuery over a Pusher-protocol transport such as Laravel Reverb. Best effort, at most once.
   - icon: 📁
     title: File Storage
-    details: Upload, list, and serve files. Integrates with your storage backend.
+    details: Upload, download and delete files up to 50 MiB, on local disk or S3-compatible storage.
   - icon: 🔌
-    title: Plugin Marketplace
-    details: Search, rate limit, analytics, payments plugins. Enable and configure per app.
+    title: Plugins
+    details: Search (Beta, substring match), per-app rate limit and analytics export. Enable and configure per app.
   - icon: 🛠️
     title: Developer DevTools
-    details: Query Playground, API Debugger, Realtime Tester, Event Inspector, Time Travel, and more.
+    details: Query Playground, API Debugger, Realtime Tester, Event Inspector, Time Travel, and more. Off by default; opt in with MOZIA_DEVTOOLS_ENABLED.
 ---

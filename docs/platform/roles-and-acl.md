@@ -10,7 +10,7 @@ Define roles per app (e.g. `admin`, `editor`, `viewer`). Each role has scopes:
 - `collections.read`, `collections.create`, etc.
 - `files.read`, `files.upload`, `files.delete`
 - `realtime.subscribe`
-- `functions.invoke`
+- `functions.invoke` (Cloud Code is excluded from Core 1.0; invoking answers `503`)
 
 ## App keys
 

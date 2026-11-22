@@ -17,8 +17,8 @@ graph TD
         Collections[Collections]
         Records[Records]
         Files[Files]
-        Push[Push]
-        CloudFunctions[Cloud Functions]
+        Push["Push (excluded in 1.0: 501)"]
+        CloudFunctions["Cloud Functions (excluded in 1.0: 503)"]
     end
 
     subgraph Storage
@@ -70,8 +70,8 @@ graph TD
 2. **Auth** validates app key / session
 3. **Collections** → **Records** → **PostgreSQL**
 4. **Files** → **File Storage** (local, S3, etc.)
-5. **Push** → **Redis** queue → FCM/APNS
-6. **Cloud Functions** → PHP hooks / logic
+5. **Push** → answers `501 PUSH_UNAVAILABLE` in Core 1.0; nothing is sent to FCM or APNs
+6. **Cloud Functions** → answer `503 CLOUD_CODE_DISABLED` in Core 1.0; no hooks run
 7. **Record events** → **Event Bus** → **Realtime System** → optional websocket transport → subscribed clients
 
 ## Key components
@@ -80,12 +80,12 @@ graph TD
 |-----------|------|
 | **Mozia API** | Laravel REST API, app-scoped |
 | **Auth** | App keys, sessions, ACL |
-| **PostgreSQL** | Collections, records, users, JSONB |
+| **PostgreSQL 16** | Collections, records, users, JSONB |
 | **Redis** | Cache, queue, sessions |
 | **Event Bus** | RecordCreated, RecordUpdated, RecordDeleted |
-| **Realtime** | Subscription manager, query matcher, ACL-aware broadcast |
+| **Realtime (Beta)** | Subscription manager, query matcher, ACL-aware broadcast |
 | **Realtime transport** | Optional websocket server such as Laravel Reverb |
-| **DevTools** | Dashboard debugging tools |
+| **DevTools** | Dashboard debugging tools, off by default |
 
 ## Next
 

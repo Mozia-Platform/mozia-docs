@@ -2,6 +2,13 @@
 
 Manage plugins per app via the REST API.
 
+::: warning Search is Beta, and not full-text
+The catalog labels the `search` plugin "Full-Text Search" (that is what the API returns
+below). In Core 1.0 search is **Beta** and is a substring match over record JSON, not
+full-text search. The Payments plugin is excluded from Core 1.0 and absent from the
+catalog unless `MOZIA_PAYMENTS_ENABLED=true`.
+:::
+
 ## List available plugins
 
 ```http
@@ -40,7 +47,7 @@ GET /api/plugins
 GET /api/apps/{app}/plugins
 ```
 
-**Auth:** API key or Sanctum (app member)
+**Auth:** `X-Mozia-Api-Key` (secret key) or a dashboard session of the app's owner or a platform administrator
 
 **Response:**
 
@@ -75,7 +82,7 @@ Content-Type: application/json
 }
 ```
 
-**Auth:** API key or Sanctum (app admin)
+**Auth:** `X-Mozia-Api-Key` (secret key) or a dashboard session of the app's owner or a platform administrator
 
 **Response:** `201 Created`
 
@@ -102,7 +109,7 @@ Content-Type: application/json
 }
 ```
 
-**Auth:** API key or Sanctum (app admin)
+**Auth:** `X-Mozia-Api-Key` (secret key) or a dashboard session of the app's owner or a platform administrator
 
 ## Disable a plugin
 
@@ -110,6 +117,6 @@ Content-Type: application/json
 DELETE /api/apps/{app}/plugins/{pluginId}
 ```
 
-**Auth:** API key or Sanctum (app admin)
+**Auth:** `X-Mozia-Api-Key` (secret key) or a dashboard session of the app's owner or a platform administrator
 
 **Response:** `200 OK` with `{ "success": true, "message": "Plugin disabled." }`

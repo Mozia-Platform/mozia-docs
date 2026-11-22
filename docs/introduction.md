@@ -8,23 +8,25 @@ Mozia provides:
 
 - **Dynamic databases** — Collections and records with flexible schemas
 - **REST APIs** — Auto-generated, app-scoped endpoints
-- **Realtime subscriptions** — LiveQuery subscription registry and broadcast hooks
+- **Realtime subscriptions (Beta)** — LiveQuery over a Pusher-protocol transport such as Laravel Reverb
 - **Authentication** — App users, sessions, and API keys
-- **Push notifications** — FCM and APNS
-- **Cloud functions** — Server-side logic and hooks
-- **File storage** — Upload and serve files
-- **Plugin marketplace** — Search, rate limit, analytics, payments plugins
-- **DevTools** — Built-in debugging in the dashboard
+- **File storage** — Upload and serve files (50 MiB per file)
+- **Plugins** — Search (Beta, substring match), per-app rate limit, analytics export
+- **DevTools** — Built-in debugging in the dashboard, off by default
+
+**Not in Core 1.0:** push notifications (`501 PUSH_UNAVAILABLE`), cloud functions and
+hooks (`503 CLOUD_CODE_DISABLED`), payments, and any hosted service. See
+[Core 1.0 at a glance](/core-1-0).
 
 ## Who is it for?
 
 - **Indie developers** building apps quickly
-- **Teams** who want a self-hosted backend
+- **Small teams** who want a self-hosted backend (in Core 1.0 each app has one dashboard operator plus platform administrators)
 - **Enterprises** needing data sovereignty and custom logic
 
 ## How it works
 
-1. **Install** Mozia (Laravel + PostgreSQL + Redis)
+1. **Install** Mozia (Laravel + PostgreSQL 16 + Redis), self-hosted
 2. **Create an app** in the dashboard
 3. **Define collections** (or use the API)
 4. **Use the SDK** or REST API to read/write data
@@ -34,7 +36,7 @@ Mozia provides:
 
 - **Backend:** Laravel 12, PostgreSQL, Redis
 - **Realtime:** Subscription manager + broadcast events; websocket delivery requires an optional compatible broadcaster
-- **SDKs:** `@mozia/js` (JavaScript/TypeScript), mozia-ios (Swift), mozia-android (Kotlin)
+- **SDKs (unpublished candidates):** `@mozia/js` 0.3.0 (JavaScript/TypeScript), `@mozia/react-native`, `mozia_flutter`, mozia-ios (Swift), mozia-android (Kotlin), all 0.2.0, and the `mozia-cli` 0.2.0. See [SDK Installation](/sdk/installation).
 
 ## Next steps
 
