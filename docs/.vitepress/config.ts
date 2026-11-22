@@ -34,7 +34,7 @@ export default withMermaid(
         { text: "CLI", link: "/cli/installation" },
         { text: "Architecture", link: "/architecture/overview" },
         { text: "API", link: "/api/authentication" },
-        { text: "GitHub", link: "https://github.com/Mozia-Platform/mozia" },
+        { text: "GitHub", link: "https://github.com/Mozia-Platform/mozia-core" },
       ],
       sidebar: [
         {
@@ -217,7 +217,7 @@ export default withMermaid(
         },
       ],
       socialLinks: [
-        { icon: "github", link: "https://github.com/Mozia-Platform/mozia" },
+        { icon: "github", link: "https://github.com/Mozia-Platform/mozia-core" },
       ],
       search: {
         provider: "local",

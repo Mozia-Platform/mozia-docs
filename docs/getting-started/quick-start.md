@@ -5,7 +5,7 @@ Get Mozia running and querying data in under 15 minutes.
 ## 1. Install Mozia
 
 ```bash
-git clone https://github.com/Mozia-Platform/mozia.git
+git clone https://github.com/Mozia-Platform/mozia-core.git mozia
 cd mozia
 cp .env.example .env
 php artisan key:generate

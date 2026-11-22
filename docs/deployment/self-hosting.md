@@ -16,7 +16,7 @@ For the recommended managed-service topology, see [Hosted Architecture](/deploym
 Use Laravel Sail for a quick production-like setup:
 
 ```bash
-git clone https://github.com/Mozia-Platform/mozia.git
+git clone https://github.com/Mozia-Platform/mozia-core.git mozia
 cd mozia
 cp .env.example .env
 php artisan key:generate

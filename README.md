@@ -15,7 +15,7 @@
 
 > **Availability.** Not deployed. GitHub Pages is disabled for this repository.
 
-Documentation website for [Mozia](https://github.com/Mozia-Platform/mozia), built with [VitePress](https://vitepress.dev).
+Documentation website for [Mozia](https://github.com/Mozia-Platform/mozia-core), built with [VitePress](https://vitepress.dev).
 
 ## Development
 

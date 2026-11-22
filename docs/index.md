@@ -14,7 +14,7 @@ hero:
       link: /getting-started/quick-start
     - theme: alt
       text: GitHub Repository
-      link: https://github.com/Mozia-Platform/mozia
+      link: https://github.com/Mozia-Platform/mozia-core
     - theme: alt
       text: JavaScript SDK
       link: /sdk/javascript
