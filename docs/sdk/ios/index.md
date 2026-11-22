@@ -1,14 +1,17 @@
 # iOS SDK
 
-> **Mozia** — Official Swift SDK for iOS and macOS.
+> **Mozia** — Official Swift SDK for iOS and macOS. Candidate **0.2.0**, not yet released.
 
 ## Installation
 
-Add via Swift Package Manager:
+::: warning Not installable yet
+The repository has **no release tag**, and Swift Package Manager resolves by tag, so there
+is no version to depend on. Once the repository is public and a version is tagged:
+:::
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Mozia-Platform/mozia-ios.git", from: "0.1.0"),
+    .package(url: "https://github.com/Mozia-Platform/mozia-ios.git", from: "<tagged version>"),
 ]
 ```
 
@@ -19,10 +22,10 @@ import Mozia
 
 let mozia = Mozia(config: MoziaConfig(
     serverURL: "https://your-mozia-server.com",
-    appKey: "your-app-key"
+    appKey: "your-public-client-key" // javascript_key / client_key — never a secret key
 ))
 
-let auth = try await mozia.auth.login(appId: 1.asAppId, params: LoginParams(email: "u@x.com", password: "secret"))
+let auth = try await mozia.auth.login(appId: 1.asAppId, params: LoginParams(email: "u@x.com", password: "correct-horse-battery"))
 let client = mozia.withSession(auth.data.sessionToken)
 
 let records = try await client.records.query(appId: 1.asAppId, collectionId: 1)
@@ -34,9 +37,8 @@ try await client.records.create(appId: 1.asAppId, collectionId: 1, data: ["title
 - **auth** — signup, login, logout, me, withSession
 - **records** — query, get, create, update, patch, delete
 - **files** — list, upload, getUrl, delete
-- **push** — send, register
-- **functions** — invoke
-- **livequerySubscribe** — REST subscribe/unsubscribe
+- **live queries** (Beta) — a socket client is implemented in the 0.2.0 candidate, not yet released; see [Realtime](/sdk/ios/realtime)
+- **push**, **functions** — deprecated; fail locally with `CLIENT_UNSUPPORTED` and send no request (Core 1.0 serves them only to a server key)
 
 ## Requirements
 

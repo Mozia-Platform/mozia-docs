@@ -1,15 +1,18 @@
 # Android SDK
 
-> **Mozia** — Official Kotlin SDK for Android.
+> **Mozia** — Official Kotlin SDK for Android. Candidate **0.2.0**, not yet released.
 
 ## Installation
 
-Add to your app's `build.gradle.kts`:
+::: warning Not installable yet
+No artifact is published on Maven Central or any other repository, and the Maven
+coordinates are **provisional** (group `io.mozia`, artifact `mozia-android`) until the
+owner confirms them. Once an artifact is published:
+:::
 
 ```kotlin
 dependencies {
-    implementation("io.mozia:android:0.1.0")  // when published
-    // Or for local: implementation(project(":mozia-android"))
+    implementation("io.mozia:mozia-android:<published version>")
 }
 ```
 
@@ -21,12 +24,12 @@ import kotlinx.coroutines.*
 
 val mozia = Mozia(MoziaConfig(
     serverURL = "https://your-mozia-server.com",
-    appKey = "your-app-key"
+    appKey = "your-public-client-key" // javascript_key / client_key — never a secret key
 ))
 
 // Auth
 GlobalScope.launch {
-    val auth = mozia.auth.login(1, LoginParams(email = "user@example.com", password = "secret"))
+    val auth = mozia.auth.login(1, LoginParams(email = "user@example.com", password = "correct-horse-battery"))
     val client = mozia.withSession(auth.data.sessionToken)
 
     // Records
@@ -36,33 +39,20 @@ GlobalScope.launch {
 
     // Files
     client.files.upload(1, java.io.File("path/to/photo.jpg"), "photo.jpg")
-
-    // Push
-    client.push.send(1, PushPayload(title = "Hi", body = "Hello!"))
-    client.push.register(1, deviceToken = "fcm-token", deviceType = "android")
-
-    // Cloud Functions
-    client.functions.invoke(1, "myFunction", mapOf("foo" to "bar"))
 }
 ```
 
 ## App ID
 
-Use `Int` or `String` as app ID:
-
-```kotlin
-mozia.auth.login(1, params)           // numeric
-mozia.auth.login("my-app", params)    // slug
-```
+Use the app's **numeric id**. Core 1.0 does not resolve apps by slug.
 
 ## API overview
 
 - **auth** — signup, login, logout, me, withSession
 - **records** — query, get, create, update, patch, delete
 - **files** — list, upload, uploadBytes, getUrl, delete
-- **push** — send, register
-- **functions** — invoke
-- **livequery** — subscribe (REST subscription; WebSocket events require custom implementation)
+- **livequery** (Beta) — a socket client is implemented in the 0.2.0 candidate, not yet released; see [Realtime](/sdk/android/realtime)
+- **push**, **functions** — deprecated; fail locally with `CLIENT_UNSUPPORTED` and send no request (Core 1.0 serves them only to a server key)
 
 ## Requirements
 

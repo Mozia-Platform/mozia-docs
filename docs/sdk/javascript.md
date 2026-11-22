@@ -1,12 +1,14 @@
 # JavaScript SDK
 
-> **@mozia/js** `v0.2.0` — Official Mozia SDK for JavaScript and TypeScript.
+> **@mozia/js** `0.3.0` (candidate, not yet published) — Official Mozia SDK for JavaScript and TypeScript.
 
 ## Installation
 
 ```bash
 npm install @mozia/js
 ```
+
+npm has **0.2.0**; this page documents the **0.3.0** source, which is not published yet.
 
 ## Quick start
 
@@ -36,17 +38,17 @@ await client.records.patch(appId, collectionId, recordId, { status: 'archived' }
 | `serverURL` | string | Base URL of the Mozia API |
 | `appKey` | string | Public key for clients (`javascript_key`, `client_key`, `dotnet_key`); never a secret key |
 | `sessionToken` | string | App-user session token — required for every write |
-| `reverbKey` | string | Optional broadcaster key for LiveQuery transport |
-| `reverbHost` | string | WebSocket host |
-| `reverbPort` | number | WebSocket port |
-| `reverbSecure` | boolean | Use wss |
+| `reverbKey` | string | Reverb app key for LiveQuery — required to subscribe, no default |
+| `reverbHost` | string | WebSocket host — required to subscribe |
+| `reverbPort` | number | WebSocket port — required to subscribe |
+| `reverbSecure` | boolean | Use wss — required to subscribe |
 
 ## With session (app user)
 
 ```ts
 const { data } = await mozia.auth.login(appId, {
   email: 'user@example.com',
-  password: 'secret',
+  password: 'correct-horse-battery',
 });
 const client = mozia.withSession(data.session_token);
 // client uses the session for ACL-aware reads and for all writes
@@ -70,14 +72,19 @@ with `mozia collections permissions --app <id> --collection <id> --public-read`,
 - **auth** — signup, login, logout, me, withSession
 - **records** — query, get, create, update, patch, delete
 - **files** — list, upload, getUrl, delete
-- **push** — send, register
-- **functions** — invoke
-- **livequery** — subscribe (realtime)
+- **livequery** — subscribe (realtime, **Beta**)
+- **push**, **functions** — deprecated; fail locally with `CLIENT_UNSUPPORTED` and send no
+  request. Core 1.0 serves them only to a server key, which a client must never hold.
+
+`collectionId` is always the collection's **numeric id**; `livequery.subscribe` takes the
+collection **name**.
 
 ## Next
 
 - [iOS SDK](/sdk/ios/) — Swift for iOS/macOS
 - [Android SDK](/sdk/android/) — Kotlin for Android
+- [React Native](/sdk/react-native)
+- [Flutter](/sdk/flutter)
 - [Authentication](/sdk/authentication)
 - [Queries](/sdk/queries)
 - [Realtime](/sdk/realtime)
