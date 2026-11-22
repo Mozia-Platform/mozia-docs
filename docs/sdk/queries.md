@@ -90,7 +90,7 @@ Sort by field. Prefix `-` for descending:
 
 ```ts
 // Newest first
-order: '-createdAt'
+order: '-created_at'
 
 // Oldest first
 order: 'createdAt'

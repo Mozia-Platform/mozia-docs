@@ -1,5 +1,15 @@
 # Social Network with Mozia
 
+::: info Before you run this
+- `mozia` here is a **session client**: sign the user in and use
+  `mozia.withSession(session_token)`. A public key alone cannot write (403).
+- Open each collection to app users first (`mozia collections permissions … --app-user`),
+  or every call returns 404.
+- `*Id` values are numeric collection ids; `livequery.subscribe` takes the collection
+  name. Realtime is **Beta** and needs `reverbKey`, `reverbHost`, `reverbPort` and
+  `reverbSecure` in the client config.
+:::
+
 Build a social backend: users, posts, likes, comments, follows. Realtime for new posts, likes, and notifications.
 
 ## Collections
@@ -78,7 +88,7 @@ await mozia.records.create(appId, likesId, {
   created_at: new Date().toISOString(),
 });
 
-// Increment likes_count via patch or cloud hook
+// Increment likes_count with a patch (cloud hooks are not available in Core 1.0)
 await mozia.records.patch(appId, postsId, post.id, {
   likes_count: post.data.likes_count + 1,
 });

@@ -18,7 +18,7 @@ const collectionId = 1;
 // Writes are authorized by a signed-in app user, never by the app key alone.
 const { data: auth } = await mozia.auth.login(appId, {
   email: 'user@example.com',
-  password: 'secret',
+  password: 'correct-horse-battery',
 });
 const client = mozia.withSession(auth.session_token);
 
