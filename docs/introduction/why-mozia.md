@@ -46,7 +46,7 @@ Your data, your infrastructure. No vendor lock-in. Deploy on your own servers.
 
 ### Open source
 
-MIT licensed. Full control. Contribute and extend.
+Apache-2.0 licensed. Full control. Contribute and extend.
 
 ## When to use Mozia
 

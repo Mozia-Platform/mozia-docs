@@ -223,8 +223,8 @@ export default withMermaid(
         provider: "local",
       },
       footer: {
-        message: "Released under the MIT License.",
-        copyright: "Copyright © 2024 Mozia Platform",
+        message: "Your Backend. Your Database. Your Hosting.",
+        copyright: "Mozia Core is licensed under the Apache License, Version 2.0.",
       },
     },
   }),
