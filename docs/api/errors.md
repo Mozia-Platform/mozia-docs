@@ -52,5 +52,5 @@ try {
 | 401 | Wrong `X-Mozia-App-Key`, expired session |
 | 403 | App key lacks scope, ACL denies access |
 | 404 | Wrong app/collection/record ID |
-| 422 | Invalid `where` JSON, missing required fields |
+| 422 | Invalid `where` JSON, missing required fields, or a `where`/`order`/`cursor` naming a field that is not readable for you |
 | 429 | Too many requests — back off and retry |

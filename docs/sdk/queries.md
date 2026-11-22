@@ -115,6 +115,26 @@ cursor = meta?.next_cursor ?? undefined;
 
 Cursor pagination is currently supported only when the primary sort field is `createdAt` or `created_at`.
 
+## Fields you cannot query
+
+A field that a record's `acl.field_access.hidden_fields` redacts from you is not just
+removed from the response — it cannot be used in `where`, `order` or a cursor either.
+Such a query is refused with **422**:
+
+```
+This query filters or orders on a field that is not readable for you.
+```
+
+The restriction is per collection: if the field is hidden from you on any record in it,
+it is unqueryable across that collection. That is deliberate. Filtering or sorting by a
+value is a way of reading it — the number of matches, their order and the cursor would
+all answer questions about a field you may not see, even with the field stripped from
+the body.
+
+This affects app-user sessions and dashboard principals. A request authenticated with an
+app key alone is unaffected, as are master and secret keys. The error is thrown, not
+swallowed, so a paging loop stops on the first call rather than part way through.
+
 ## Get single record
 
 ```ts

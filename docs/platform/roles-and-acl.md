@@ -49,6 +49,14 @@ that was being redacted. The effect is over-redaction, never over-exposure. Migr
 to `app_users` or `dashboard_users` to restrict exactly one principal.
 :::
 
+A hidden field is hidden everywhere, not only in the response body. It is also removed
+from `where`, `order` and cursor pagination — a query naming it is refused with 422 —
+and from search matching, so a record whose only match is in a redacted field is not a
+hit. Otherwise the count, the ordering and the cursor would each answer questions about
+a value the caller may not read. An `app_users` relation pulled in with `?include=`
+likewise returns only `name` to an app-user session; `email` goes to dashboard and
+server-side principals.
+
 ## Master key
 
 The master app key bypasses ACL for admin operations.
