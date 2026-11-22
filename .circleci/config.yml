@@ -47,6 +47,10 @@ jobs:
               echo "node:       $(node --version)"
               echo "vitepress:  $(node -p 'require("vitepress/package.json").version')"
             } | tee test-results/environment.txt
+      # Statements already proven false against Mozia Core 1.0.0 (MOZIA-SDK-REMEDIATION-01).
+      - run:
+          name: No known false claims about Core 1.0 (scripts/check-claims.sh)
+          command: bash scripts/check-claims.sh
       # VitePress fails the build on a dead internal link unless ignoreDeadLinks is set.
       - run:
           name: Internal link check is actually enabled
