@@ -42,7 +42,7 @@ try await client.records.create(appId: 1.asAppId, collectionId: 1, data: ["title
 
 ## Requirements
 
-- iOS 15+ / macOS 12+
+- iOS 17+ / macOS 12+ (iOS 17 is the minimum for the first release)
 - Swift 5.9+
 
 ## Repository
