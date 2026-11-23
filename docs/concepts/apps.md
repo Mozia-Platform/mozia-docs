@@ -11,7 +11,6 @@ An **app** is the top-level container in Mozia. Everything belongs to an app.
   - App users
   - Sessions
   - API keys
-  - Cloud functions
 
 ## Use cases
 
@@ -32,7 +31,10 @@ POST /api/apps
 
 Each app has API keys. Use them for:
 
-- REST API: `X-Mozia-App-Key`
-- SDK: `appKey` in config
+- REST API: `X-Mozia-App-Key` on record, file, auth and realtime routes;
+  management routes (`apps`, `keys`, `roles`, `sessions`, `installations`, `plugins`)
+  read `X-Mozia-Api-Key` with a secret key, or a dashboard session
+- SDK: `appKey` in config — a **public** key (`javascript_key`, `client_key`,
+  `dotnet_key`) only
 
 Keys can be restricted (read-only, scopes).

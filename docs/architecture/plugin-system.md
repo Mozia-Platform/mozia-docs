@@ -20,10 +20,13 @@ See [Plugins API](/api/plugins) for full reference.
 
 | Plugin | ID | Description |
 |--------|-----|-------------|
-| Full-Text Search | `search` | `GET /api/apps/{app}/search?q=term` |
+| Search (**Beta**) | `search` | `GET /api/apps/{app}/search?q=term` — a substring match over record JSON, **not** full-text search |
 | Per-App Rate Limit | `rate-limit` | `GET /api/apps/{app}/rate-limit/config` |
 | Analytics Export | `analytics` | `GET /api/apps/{app}/analytics/export` |
-| Payments (Stripe) | `payments` | `POST /api/apps/{app}/payments/create-intent` |
+
+The catalog still names the search plugin "Full-Text Search"; that is its label, not
+its behaviour. **Payments (Stripe)** is **excluded** from Core 1.0: the plugin and its
+routes are absent unless `MOZIA_PAYMENTS_ENABLED=true`, and it is not supported even then.
 
 ## Structure
 

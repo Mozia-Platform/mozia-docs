@@ -15,7 +15,8 @@ Compare Mozia to other backend platforms and see why developers choose it.
 
 ### Built-in DevTools
 
-Mozia ships with 8 debugging tools:
+Mozia ships with 8 debugging tools. They are **off by default** in Core 1.0; enable them with
+`MOZIA_DEVTOOLS_ENABLED=true` (development environments, not production):
 
 - **Query Playground** — Test queries before coding
 - **Query Analyzer** — SQL execution plans
@@ -39,6 +40,7 @@ Parse-style operators:
 ### Realtime debugging
 
 Subscribe to LiveQuery events and see exactly what matches. Debug realtime in the dashboard.
+Realtime is **Beta** in Core 1.0: best effort, at most once.
 
 ### Self-hosted
 
@@ -46,7 +48,7 @@ Your data, your infrastructure. No vendor lock-in. Deploy on your own servers.
 
 ### Open source
 
-MIT licensed. Full control. Contribute and extend.
+Apache-2.0 licensed. Full control. Contribute and extend.
 
 ## When to use Mozia
 

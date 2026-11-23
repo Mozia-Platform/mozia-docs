@@ -7,7 +7,7 @@ Parse-style query engine with JSONB support. Supports logical operators (`$or`, 
 | Param | Description |
 |-------|-------------|
 | where | JSON filter conditions |
-| order | Sort (e.g. `-createdAt`, `title`) |
+| order | Sort (e.g. `-created_at`, `title`) |
 | limit | Max records (default 20) |
 | skip | Offset |
 | cursor | Cursor token |

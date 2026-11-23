@@ -1,35 +1,28 @@
 # Cloud Code
 
-Server-side logic: functions and hooks.
+::: danger Not available in Mozia Core 1.0
+Cloud Code — cloud functions and lifecycle hooks such as `beforeSave` / `afterSave` —
+is **excluded** from Core 1.0. No server-side code runs.
+:::
 
-## Functions
+## What the server does
 
-Named functions you invoke from the client:
+- Creating, activating or invoking a function or hook answers
+  **`503 CLOUD_CODE_DISABLED`**. Listing, deleting and deactivating still work.
+- The `functions` and `hooks` routes accept only a server key (`X-Mozia-Api-Key`) with
+  the matching capability, or a dashboard session. A request carrying only an app key
+  (`X-Mozia-App-Key`) gets **`401 UNAUTHENTICATED`**.
 
-```ts
-await mozia.functions.invoke(appId, 'sendEmail', { email, subject });
-```
+Run server-side logic in your own backend, calling the REST API with a server key.
 
-Define in dashboard. Stored as PHP code in the database.
+See Core's [Supported features](https://github.com/Mozia-Platform/mozia-core/blob/main/docs-site/guide/features.md)
+and [Core 1.0 at a glance](/core-1-0).
 
-## Hooks
+## In the client SDKs
 
-Automatic triggers on record lifecycle:
-
-| Hook | When | Can modify |
-|------|------|------------|
-| beforeSave | Before create/update | Yes |
-| afterSave | After create/update | No |
-| beforeDelete | Before delete | No |
-| afterDelete | After delete | No |
-
-## Use cases
-
-- Validation (beforeSave)
-- Side effects (afterSave: send email, update analytics)
-- Enrichment (beforeSave: set timestamps)
-- Cleanup (afterDelete: remove related data)
-
-## Deployment
-
-Currently: edit in dashboard. Future: `mozia functions deploy` from Git.
+A client app must never hold a server key, so the client SDKs do not offer this
+feature. In the candidates (`@mozia/js` 0.3.0; React Native, Flutter, iOS and Android
+0.2.0) the `functions` methods remain only for source compatibility. They are deprecated and
+fail **locally, without sending a request**, with the SDK's error type, code
+`CLIENT_UNSUPPORTED`, no HTTP status, and a message saying that the feature requires a
+server key.

@@ -14,7 +14,7 @@
 | Param | Example |
 |-------|---------|
 | where | `{"likes":{"$gt":100}}` |
-| order | `-createdAt` |
+| order | `-created_at` |
 | limit | `20` |
 | skip | `0` |
 | cursor | `eyJpZCI6MTIzfQ==` |

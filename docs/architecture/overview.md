@@ -11,10 +11,10 @@ Mozia is built on Laravel with PostgreSQL and Redis.
 | **Record** | Document with `data` (JSON) and optional ACL. |
 | **App User** | End user. Authenticated via signup/login. |
 | **Session** | App user session. Token for API requests. |
-| **Installation** | Push device registration (token, platform). |
-| **Cloud Function** | Server-side logic. Invoked by name. |
-| **Hook** | Lifecycle trigger (beforeSave, afterSave, etc.). |
-| **Realtime Subscription** | Query-scoped LiveQuery subscription. |
+| **Installation** | Device registration (token, platform); server key only. Push delivery is **excluded** from Core 1.0 (`501 PUSH_UNAVAILABLE`). |
+| **Cloud Function** | **Excluded** from Core 1.0: create, activate and invoke answer `503 CLOUD_CODE_DISABLED`. |
+| **Hook** | **Excluded** from Core 1.0 together with cloud functions. |
+| **Realtime Subscription** | Query-scoped LiveQuery subscription (**Beta**). |
 
 ## Data flow
 
@@ -25,7 +25,7 @@ Laravel API (middleware: app key, session)
     ↓
 Controllers → Services → Repositories
     ↓
-PostgreSQL (partitioned by collection_id)
+PostgreSQL 16 (records in a single table partition)
     ↓
 Events (RecordCreated, etc.)
     ↓

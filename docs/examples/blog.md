@@ -41,7 +41,12 @@ import { Mozia } from '@mozia/js';
 
 const mozia = new Mozia({
   serverURL: 'https://your-mozia-server.com',
-  appKey: 'your-app-key',
+  appKey: 'your-javascript-key', // a public key
+  // Realtime (Beta) only — your Reverb settings, no defaults:
+  reverbKey: 'your-reverb-app-key',
+  reverbHost: 'your-mozia-server.com',
+  reverbPort: 443,
+  reverbSecure: true,
 });
 
 const appId = 1;
@@ -49,10 +54,25 @@ const postsId = 1;
 const commentsId = 2;
 ```
 
+## Sign the author in
+
+Record writes need an app-user session; the app key alone cannot write.
+
+```ts
+const { data: auth } = await mozia.auth.login(appId, {
+  email: 'author@example.com',
+  password: 'correct-horse-battery',
+});
+const client = mozia.withSession(auth.session_token);
+```
+
+Both collections below need `app_user_permissions` granted before any of this works — see
+[Collection permissions](/cli/commands#collections-permissions).
+
 ## Create post
 
 ```ts
-const { data: post } = await mozia.records.create(appId, postsId, {
+const { data: post } = await client.records.create(appId, postsId, {
   title: 'Hello World',
   body: 'My first blog post.',
   author_id: 1,
@@ -64,7 +84,7 @@ const { data: post } = await mozia.records.create(appId, postsId, {
 ## Query published posts
 
 ```ts
-const { data: posts } = await mozia.records.query(appId, postsId, {
+const { data: posts } = await client.records.query(appId, postsId, {
   where: { published: true },
   order: '-published_at',
   limit: 20,
@@ -74,7 +94,7 @@ const { data: posts } = await mozia.records.query(appId, postsId, {
 ## Add comment
 
 ```ts
-await mozia.records.create(appId, commentsId, {
+await client.records.create(appId, commentsId, {
   post_id: post.id,
   user_id: 1,
   body: 'Nice post!',
@@ -84,12 +104,13 @@ await mozia.records.create(appId, commentsId, {
 ## Realtime comments
 
 ```ts
-const unsubscribe = await mozia.livequery.subscribe(
+const unsubscribe = await client.livequery.subscribe(
   appId,
   'comments',
   { where: { post_id: post.id } },
   {
     onEnter: (r) => console.log('New comment', r),
+    onError: (e) => console.error('subscription failed', e),
   }
 );
 ```
@@ -97,7 +118,7 @@ const unsubscribe = await mozia.livequery.subscribe(
 ## Publish post (patch)
 
 ```ts
-await mozia.records.patch(appId, postsId, post.id, {
+await client.records.patch(appId, postsId, post.id, {
   published: true,
   published_at: new Date().toISOString(),
 });

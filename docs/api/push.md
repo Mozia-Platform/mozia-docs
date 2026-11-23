@@ -1,32 +1,20 @@
-# API: Push
+# Push API
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/apps/{app}/push/send` | Send notification |
-| POST | `/api/apps/{app}/installations` | Register device |
+::: danger Not available in Mozia Core 1.0
+Push notifications are **excluded** from Core 1.0. Nothing is sent to FCM or APNs.
+:::
 
-## Send
+## What the server does
 
-```bash
-curl -X POST "http://localhost:8000/api/apps/1/push/send" \
-  -H "X-Mozia-App-Key: your-key" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "title": "New message",
-    "body": "You have a new message",
-    "user_ids": [1, 2],
-    "channels": ["news"]
-  }'
-```
+- `POST /api/apps/{app}/push/send` answers **`501 PUSH_UNAVAILABLE`** and queues nothing.
+- `push/send` and the device `installations` routes accept only a server key
+  (`X-Mozia-Api-Key`) or a dashboard session. A request carrying only an app key
+  (`X-Mozia-App-Key`) gets **`401 UNAUTHENTICATED`**.
+- Device installations can still be stored with a server key, but nothing is delivered
+  to them.
 
-## Register device
+See Core's [Supported features](https://github.com/Mozia-Platform/mozia-core/blob/main/docs-site/guide/features.md)
+and [Core 1.0 at a glance](/core-1-0).
 
-```bash
-curl -X POST "http://localhost:8000/api/apps/1/installations" \
-  -H "X-Mozia-App-Key: your-key" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "device_token": "fcm-token",
-    "platform": "android"
-  }'
-```
+The CLI, which runs with your developer credentials, reports these `501` / `503`
+answers as they are.

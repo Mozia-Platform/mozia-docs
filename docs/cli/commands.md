@@ -1,5 +1,10 @@
 # CLI Commands
 
+::: info Version
+These commands describe `mozia-cli` **0.2.0**, which is not published yet. npm has 0.1.0,
+which lacks `keys` and `collections permissions`.
+:::
+
 Reference for all `mozia-cli` commands.
 
 ## Authentication
@@ -122,6 +127,38 @@ mozia collections create --app 1 --name products --description "Product catalog"
 
 ---
 
+### collections permissions
+
+Show or change which callers may reach a collection's records.
+
+```bash
+# show current state
+mozia collections permissions --app 1 --collection 1
+
+# signed-in app users
+mozia collections permissions --app 1 --collection 1 --app-user create,read
+
+# anyone holding a public app key (prompts for confirmation; -y to skip)
+mozia collections permissions --app 1 --collection 1 --public-read
+
+# close it again
+mozia collections permissions --app 1 --collection 1 --revoke-app-user --revoke-public
+```
+
+| Option | Description |
+|--------|-------------|
+| `-a, --app <id>` | App ID (required) |
+| `-c, --collection <id>` | Collection ID (required) |
+| `--app-user <actions>` | Grant signed-in users these actions: `create`, `read`, `update`, `delete` |
+| `--public-read` | Let any holder of a public app key read this collection |
+| `--revoke-app-user` | Remove all app-user access |
+| `--revoke-public` | Remove public app-key access |
+| `-y, --yes` | Skip the `--public-read` confirmation |
+
+Nothing is granted by default and there is no backfill, so after upgrading an existing deployment
+every collection is closed until you open it. Public keys can never be granted write access — the
+server rejects it rather than ignoring it.
+
 ## Keys
 
 ### keys list
@@ -157,14 +194,19 @@ mozia keys create --app 1 --type read --expires-at 2026-12-31T23:59:59Z
 | `-e, --expires-at <datetime>` | Optional expiry timestamp |
 | `--scope <scope...>` | Optional scopes |
 
+::: warning The default mints a secret key
+`--type` defaults to `rest_api_key`, which is a **server-side** credential with write access to
+every record in the app. Pass `--type javascript_key` (or `client_key` / `dotnet_key`) for anything
+that will run in a browser or a mobile app. See [SDK Authentication](/sdk/authentication).
+:::
+
 Common key types:
 
-- `rest_api_key`
-- `client_key`
-- `javascript_key`
-- `read`
-- `write`
-- `admin`
+| Type | Where it runs |
+|---|---|
+| `javascript_key`, `client_key`, `dotnet_key` | client applications — safe to ship |
+| `rest_api_key`, `master_key`, `webhook_key`, `file_key` | your own backend only |
+| `read`, `write`, `admin` | dashboard API keys |
 
 ---
 
@@ -202,7 +244,7 @@ mozia records query --app 1 --collection 1 --cursor abc123
 | `-l, --limit <n>` | Max records (default: 10) |
 | `-s, --skip <n>` | Pagination offset (default: 0) |
 | `-w, --where <json>` | Where clause (Parse-style JSON) |
-| `-o, --order <order>` | Order string (for example `-createdAt`) |
+| `-o, --order <order>` | Order string (for example `-created_at`) |
 | `--cursor <cursor>` | Cursor for pagination |
 | `--cursor-direction <direction>` | Cursor direction: `after` or `before` |
 | `--include-total <value>` | Include total count: `true` or `false` |
@@ -219,7 +261,13 @@ mozia records query --app 1 --collection 1 --cursor abc123
 
 ### push send
 
-Send a push notification.
+::: danger Not available in Mozia Core 1.0
+Push is excluded from Core 1.0. `mozia push send` reaches the server with your
+developer credentials, and Core answers **`501 PUSH_UNAVAILABLE`**; nothing is queued or
+delivered. The command exits `1` and prints Core's message.
+:::
+
+Send a push notification (for a future Core release that supports it).
 
 ```bash
 mozia push send --app 1 --title "Hello" --body "World"
@@ -235,7 +283,7 @@ mozia push send --app 1 --title "News" --body "Update" --channels news,updates
 | `-u, --users <ids>` | Comma-separated user IDs |
 | `-C, --channels <channels>` | Comma-separated channel names |
 
-If neither `--users` nor `--channels` is provided, the notification is sent to all installations.
+If neither `--users` nor `--channels` is provided, the request targets all installations.
 
 ---
 
@@ -254,6 +302,6 @@ mozia records query --help
 The CLI uses the Mozia API. Your server must expose:
 
 - `POST /api/cli/token` — For `mozia login` (email + password → Sanctum token)
-- Standard app-scoped routes (apps, collections, records, push)
+- Standard app-scoped routes (apps, collections, keys, records). `push` answers `501` in Core 1.0.
 
 See [Self-Hosting](/deployment/self-hosting) for server setup.

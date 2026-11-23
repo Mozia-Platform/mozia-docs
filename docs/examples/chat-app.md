@@ -1,5 +1,15 @@
 # Chat App with Mozia
 
+::: info Before you run this
+- `mozia` here is a **session client**: sign the user in and use
+  `mozia.withSession(session_token)`. A public key alone cannot write (403).
+- Open each collection to app users first (`mozia collections permissions … --app-user`),
+  or every call returns 404.
+- `*Id` values are numeric collection ids; `livequery.subscribe` takes the collection
+  name. Realtime is **Beta** and needs `reverbKey`, `reverbHost`, `reverbPort` and
+  `reverbSecure` in the client config.
+:::
+
 Build a chat backend: rooms, messages, realtime.
 
 ## Collections

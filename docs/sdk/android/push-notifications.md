@@ -1,53 +1,26 @@
 # Push Notifications (Android)
 
-Send push notifications via FCM and APNS.
+::: danger Not available in Mozia Core 1.0
+Push notifications are **excluded** from Core 1.0. Nothing is sent to FCM or APNs.
+:::
 
-## Send
+## What the server does
 
-```kotlin
-mozia.push.send(1, PushPayload(
-    title = "New message",
-    body = "You have a new message",
-    data = mapOf("type" to "chat", "id" to "123"),
-    userIds = listOf(1, 2, 3),
-    channels = listOf("news")
-))
-```
+- `POST /api/apps/{app}/push/send` answers **`501 PUSH_UNAVAILABLE`** and queues nothing.
+- `push/send` and the device `installations` routes accept only a server key
+  (`X-Mozia-Api-Key`) or a dashboard session. A request carrying only an app key
+  (`X-Mozia-App-Key`) gets **`401 UNAUTHENTICATED`**.
+- Device installations can still be stored with a server key, but nothing is delivered
+  to them.
 
-## Register device
+See Core's [Supported features](https://github.com/Mozia-Platform/mozia-core/blob/main/docs-site/guide/features.md)
+and [Core 1.0 at a glance](/core-1-0).
 
-```kotlin
-mozia.push.register(
-    appId = 1,
-    deviceToken = "fcm-token",
-    deviceType = "android"
-)
-```
+## In the client SDKs
 
-With optional parameters:
-
-```kotlin
-mozia.push.register(
-    appId = 1,
-    deviceToken = deviceToken,
-    deviceType = "android",
-    appUserId = 123,
-    appVersion = "1.0.0",
-    locale = "en_US",
-    pushType = "fcm"
-)
-```
-
-## Payload
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `title` | string | Notification title |
-| `body` | string | Notification body |
-| `data` | object | Custom payload |
-| `user_ids` | number[] | Target users |
-| `channels` | string[] | Target channels |
-
-## FCM / APNS
-
-Mozia supports both Firebase Cloud Messaging (FCM) and Apple Push Notification Service (APNS). Register device tokens via the `register` method and send to users or channels.
+A client app must never hold a server key, so the client SDKs do not offer this
+feature. In the candidates (`@mozia/js` 0.3.0; React Native, Flutter, iOS and Android
+0.2.0) the `push` methods remain only for source compatibility. They are deprecated and
+fail **locally, without sending a request**, with the SDK's error type, code
+`CLIENT_UNSUPPORTED`, no HTTP status, and a message saying that the feature requires a
+server key.
