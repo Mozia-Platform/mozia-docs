@@ -87,8 +87,8 @@ runtime.
 
 There is no published container image: build it from source as in the
 [Quick Start](/guide/quick-start). `@mozia/js` 0.3.0 and `@mozia/react-native` 0.2.0 are on
-npm at the versions documented. The CLI on npm is the older 0.1.0; 0.2.0, which prints a new
-app's one-time keys, is pending publication. See [SDK status](/sdks/).
+npm at the versions documented. `mozia-cli` 0.2.0, which prints a new
+app's one-time keys, is on npm too. See [SDK status](/sdks/).
 
 ## Versions
 
@@ -97,7 +97,7 @@ Core, the CLI and each SDK have **independent** version numbers.
 | Component | Version for Core 1.1 | Where to get it |
 | --- | --- | --- |
 | Mozia Core | 1.1.0 | source; build the Docker image locally (no published image) |
-| CLI `mozia-cli` | 0.2.0 | **npm publication pending**; npm has 0.1.0, which lacks `keys`, `collections permissions` and one-time keys |
+| CLI `mozia-cli` | 0.2.0 | `npm install -g mozia-cli@0.2.0` |
 | JavaScript `@mozia/js` | 0.3.0 | `npm install @mozia/js@^0.3.0` |
 | React Native `@mozia/react-native` | 0.2.0 | `npm install @mozia/react-native@^0.2.0` (with `@mozia/js` 0.3.0) |
 | Flutter `mozia_flutter` | 0.2.0 | **not published** (not on pub.dev) |
