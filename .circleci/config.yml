@@ -1,4 +1,4 @@
-# mozia-docs on CircleCI (CIRCLECI-ADOPTION-01).
+# mozia-docs on CircleCI: the canonical documentation's checks.
 #
 # A companion to .github/workflows/build.yml while GitHub Actions is unavailable (the
 # organization's included Actions allowance is exhausted): npm ci and the VitePress build,
@@ -47,16 +47,17 @@ jobs:
               echo "node:       $(node --version)"
               echo "vitepress:  $(node -p 'require("vitepress/package.json").version')"
             } | tee test-results/environment.txt
-      # Statements already proven false against Mozia Core 1.0.0 (MOZIA-SDK-REMEDIATION-01).
+      # Claims that are false for Mozia Core 1.1.0, internal project codes and private paths.
       - run:
-          name: No known false claims about Core 1.0 (scripts/check-claims.sh)
+          name: No known false claims (scripts/check-claims.sh)
           command: bash scripts/check-claims.sh
       # VitePress fails the build on a dead internal link unless ignoreDeadLinks is set.
       - run:
           name: Internal link check is actually enabled
           command: |
-            if grep -rn "ignoreDeadLinks" docs/.vitepress/config.ts; then
-              echo "ignoreDeadLinks is set, so the build no longer validates internal links"; exit 1
+            # Absent or explicitly false both mean dead links fail the build; anything else does not.
+            if grep -n "ignoreDeadLinks" docs/.vitepress/config.ts | grep -vE "ignoreDeadLinks:[[:space:]]*false,?[[:space:]]*$"; then
+              echo "ignoreDeadLinks is set to something other than false, so the build no longer validates internal links"; exit 1
             fi
             echo "ok: dead internal links fail the build"
       - run:
@@ -98,6 +99,8 @@ jobs:
                     resolve(root, "." + base + ".md"),
                     resolve(root, "." + base + "/index.md"),
                     resolve(root, "." + base),
+                    // VitePress serves docs/public/ at the site root (images, brand assets).
+                    resolve(root, "public" + base),
                   ];
                   if (!candidates.some((c) => existsSync(c) && (statSync(c).isFile() || existsSync(join(c, "index.md"))))) {
                     broken.push(`${page} -> ${href}`);

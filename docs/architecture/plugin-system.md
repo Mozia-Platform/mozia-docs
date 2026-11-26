@@ -25,7 +25,7 @@ See [Plugins API](/api/plugins) for full reference.
 | Analytics Export | `analytics` | `GET /api/apps/{app}/analytics/export` |
 
 The catalog still names the search plugin "Full-Text Search"; that is its label, not
-its behaviour. **Payments (Stripe)** is **excluded** from Core 1.0: the plugin and its
+its behaviour. **Payments (Stripe)** is **excluded** from Mozia Core: the plugin and its
 routes are absent unless `MOZIA_PAYMENTS_ENABLED=true`, and it is not supported even then.
 
 ## Structure
@@ -36,8 +36,9 @@ Plugins live in `plugins/` and are registered in `config/mozia.php`.
 
 1. Create folder `plugins/YourPlugin/`
 2. Implement `PluginInterface` (extend `BasePlugin`)
-3. Add to `config/mozia.php` under `plugins.enabled`
-4. Add PSR-4 autoload in `composer.json`
+3. Add it to `config/mozia.php` under `plugins.enabled`
+4. Add a PSR-4 autoload entry in `composer.json` (the built-in plugins use `Plugins\\Search\\` →
+   `plugins/search/`, and so on)
 5. Run `composer dump-autoload`
 
 ## Extensibility points

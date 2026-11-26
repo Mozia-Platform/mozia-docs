@@ -1,22 +1,4 @@
 # Event Logs
 
-System event logs for auditing and troubleshooting.
-
-## What it does
-
-- Log of platform events
-- Filter by type, time, app
-- Export for analysis
-
-## When to use
-
-- Audit trail
-- Incident investigation
-- Compliance
-
-## Workflow
-
-1. Open Event Logs
-2. Set time range and filters
-3. Browse log entries
-4. Export if needed
+See platform events as they are dispatched, newest first, to trace what happened while you
+reproduce an issue. For request-level history use the [API Debugger](/devtools/api-debugger).

@@ -2,7 +2,7 @@
   "name": "mozia-docs",
   "private": true,
   "version": "1.0.0",
-  "description": "Documentation site for Mozia Core (VitePress). Core's own docs-site is canonical.",
+  "description": "The canonical developer documentation for Mozia Core, its CLI and its SDKs (VitePress).",
   "main": "index.js",
   "scripts": {
     "docs:dev": "vitepress dev docs",

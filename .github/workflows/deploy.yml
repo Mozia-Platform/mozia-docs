@@ -1,9 +1,16 @@
-name: Deploy to GitHub Pages
+# Manual only. No documentation host has been approved yet, so nothing deploys on a push.
+# When a host is chosen, keep this manual (or switch to a release tag) and set DOCS_BASE to
+# the site's base path: "/" for a custom domain, "/mozia-docs/" for a GitHub Pages project
+# site. GitHub Pages must also be enabled in the repository settings before this can deploy.
+name: Deploy to GitHub Pages (manual)
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
+    inputs:
+      docs_base:
+        description: 'Base path of the site (e.g. / or /mozia-docs/)'
+        required: true
+        default: '/'
 
 permissions:
   contents: read
@@ -28,6 +35,8 @@ jobs:
       - run: npm ci
 
       - run: npm run build
+        env:
+          DOCS_BASE: ${{ inputs.docs_base }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

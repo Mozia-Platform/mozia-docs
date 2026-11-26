@@ -1,28 +1,29 @@
-# Event System
+# Event system
 
-Mozia uses Laravel's event system for decoupled logic.
+Mozia Core uses Laravel's event system to keep side effects out of the request path. The
+wiring lives in `App\Providers\AppServiceProvider`.
 
-## Record events
+## Events and listeners
 
-| Event | When |
-|-------|------|
-| RecordCreated | After record insert |
-| RecordUpdated | After record update |
-| RecordDeleted | After record delete |
+| Event | Listener | Does |
+| --- | --- | --- |
+| `RecordCreated`, `RecordUpdated`, `RecordDeleted` | `RealtimeEventBroadcaster` | Queues realtime delivery to matching subscriptions (after the write commits) |
+| `RecordCreated`, `RecordUpdated`, `RecordDeleted` | `InvalidateRecordCache` | Clears cached record reads |
+| `RecordCreated`, `RecordUpdated`, `RecordDeleted` | `RecordVersionHistory` | Saves a version snapshot (queued) |
+| `CollectionCreated` | `CreateCollectionPartition` | Creates the collection's records partition (queued, retried) |
+| any `MoziaEvent` | `TrackEventAnalytics` | Records analytics events (queued) |
 
-## Listeners
+Cloud Code hooks (`beforeSave`/`afterSave`) are **not** run: Cloud Code is not part of Mozia
+Core 1.1, and creating, activating or invoking functions answers `503 CLOUD_CODE_DISABLED`.
 
-| Listener | Does |
-|----------|------|
-| RealtimeEventBroadcaster | Broadcasts to matching subscriptions |
-| InvalidateRecordCache | Clears cache |
-| RecordVersionHistory | Saves version snapshot |
-| CloudCodeService | Runs beforeSave/afterSave hooks |
+## Dispatch
 
-## Event bus
-
-Domain events (RecordCreated, etc.) are dispatched from services. Listeners run synchronously or via queue.
+Domain events are dispatched from the services. Queued listeners run on the `default`
+queue; realtime delivery runs on the `realtime` queue
+([Operations](/guide/operations#workers-and-scheduler)).
 
 ## Extending
 
-Register listeners in `AppServiceProvider` or use the plugin system.
+Register additional listeners in a service provider, or ship them in a plugin
+([Plugin system](/architecture/plugin-system)). Listeners you add are outside the tested
+contract of a release.

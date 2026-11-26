@@ -1,23 +1,10 @@
 # Query Analyzer
 
-View SQL execution plans for your queries.
+See how PostgreSQL executes a query.
 
-## What it does
+1. Choose a collection and build the query.
+2. Run it: the analyzer calls `POST /api/apps/{app}/devtools/query/explain` and shows the
+   `EXPLAIN` plan (for example a sequential scan versus an index scan).
 
-- Run a query
-- See the generated SQL
-- View EXPLAIN output (index usage, scan type)
-
-## When to use
-
-- Optimize slow queries
-- Verify indexes are used
-- Understand query performance
-
-## Workflow
-
-1. Open Query Analyzer
-2. Enter or build a query
-3. Run EXPLAIN
-4. Review plan (Seq Scan vs Index Scan, etc.)
-5. Add indexes if needed (via migrations)
+Use it to understand a slow query. Mozia Core does not manage custom indexes; any index you add
+yourself is outside the tested release.

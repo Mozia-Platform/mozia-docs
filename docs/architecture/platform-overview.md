@@ -70,8 +70,8 @@ graph TD
 2. **Auth** validates app key / session
 3. **Collections** → **Records** → **PostgreSQL**
 4. **Files** → **File Storage** (local, S3, etc.)
-5. **Push** → answers `501 PUSH_UNAVAILABLE` in Core 1.0; nothing is sent to FCM or APNs
-6. **Cloud Functions** → answer `503 CLOUD_CODE_DISABLED` in Core 1.0; no hooks run
+5. **Push** → answers `501 PUSH_UNAVAILABLE` in Mozia Core; nothing is sent to FCM or APNs
+6. **Cloud Functions** → answer `503 CLOUD_CODE_DISABLED` in Mozia Core; no hooks run
 7. **Record events** → **Event Bus** → **Realtime System** → optional websocket transport → subscribed clients
 
 ## Key components
@@ -90,5 +90,5 @@ graph TD
 ## Next
 
 - [Event System](/architecture/event-system)
-- [Realtime Architecture](/architecture/realtime-architecture)
-- [Query Engine](/architecture/query-engine)
+- [Realtime](/guide/realtime#architecture)
+- [How a query runs](/guide/data#how-a-query-runs)

@@ -1,24 +1,11 @@
 # Realtime Tester
 
-Test LiveQuery subscriptions from the dashboard.
+Open a live subscription from the dashboard and watch its events.
 
-## What it does
+1. Choose a collection and, optionally, `where` conditions (JSON).
+2. Subscribe.
+3. Create, update or delete records (from another tab, the API or an SDK) and watch
+   `record.created`, `record.updated`, `record.deleted` and `record.removed` arrive.
 
-- Subscribe to a collection with optional where/order
-- See incoming events (record.created, record.updated, record.deleted)
-- Unsubscribe when done
-
-## When to use
-
-- Verify realtime is working
-- Debug subscription matching
-- Test before integrating in your app
-
-## Workflow
-
-1. Open Realtime Tester
-2. Select collection
-3. Add where filter (optional)
-4. Subscribe
-5. Create/update/delete records in another tab
-6. See events appear in the stream
+It needs a realtime transport, like any subscription; without one the subscription is refused
+with `503 REALTIME_UNAVAILABLE`. Realtime is **Beta** ([Realtime](/guide/realtime)).
