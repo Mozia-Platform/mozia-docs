@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# Fails when the documentation repeats a claim already proven false against Mozia Core 1.0.0
-# (MOZIA-SDK-REMEDIATION-01). Core's own docs-site is canonical; see docs/core-1-0.md.
+# Fails when the documentation repeats a claim that is false for Mozia Core 1.1.0, its CLI and
+# its SDKs, or leaks internal material (project codes, private paths).
 #
-#   bash scripts/check-claims.sh            # scan this repository
-#   bash scripts/check-claims.sh <dir>...   # scan other directories (used for the self-test)
+#   bash scripts/check-claims.sh            # scan this repository (docs/, README.md, package.json)
+#   bash scripts/check-claims.sh <dir>...   # scan other directories
+#
+# archive/ is not scanned: it holds pages removed from the site, kept unbuilt for reference.
 set -uo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -12,26 +14,37 @@ if [ $# -gt 0 ]; then TARGETS=("$@"); else TARGETS=("$ROOT/docs" "$ROOT/README.m
 
 # pattern<TAB>why it is false
 RULES=$(cat <<'RULES'
-\*\*PostgreSQL 1[5789]\*\*|PostgreSQL 18 (is )?required	Core 1.0 targets PostgreSQL 16 (Core guide/compatibility.md)
-[Pp]artition(ed|ing) by .?collection_id	records use a single table partition (Core guide/limitations.md)
-FCM and APNS support|Send push notifications via FCM|queue delivery to FCM	push is excluded from Core 1.0: 501 PUSH_UNAVAILABLE
-Invoke server-side functions and use hooks|Run custom logic on the server	Cloud Code is excluded from Core 1.0: 503 CLOUD_CODE_DISABLED
+\*\*PostgreSQL 1[5789]\*\*|PostgreSQL 18 (is )?required	PostgreSQL 16 is the supported engine
+single table partition|[Ii]t never succeeds|every record in its single|[Rr]ecords live in a single	since 1.1.0 new collections get their own partition (guide/operations#partitioning)
+FCM and APNS support|Send push notifications via FCM|queue delivery to FCM	push is not available: 501 PUSH_UNAVAILABLE
+Invoke server-side functions and use hooks|Run custom logic on the server	Cloud Code is not available: 503 CLOUD_CODE_DISABLED
+refuses `push` and `functions` \(`501`	client SDKs refuse push/functions locally with CLIENT_UNSUPPORTED
 ^\| Full-Text Search \|	search is Beta and a substring match, not full-text
-^\| Payments \(Stripe\) \|	payments are excluded from Core 1.0
-payments plugins	payments are excluded from Core 1.0
-(Released under|licensed under) (the )?MIT|MIT [Ll]icen[sc]ed?|MIT License|© 2024 Mozia Platform	Apache-2.0, © 2026 Mokhlas Hussein
-"license": "ISC"	Apache-2.0
-self-hosted or cloud|Free cloud tier	there is no hosted Mozia service
+^\| Payments \(Stripe\) \||payments plugins	payments are not part of Mozia Core
+(Released under|licensed under) (the )?MIT|MIT [Ll]icen[sc]ed?|MIT License|© 2024 Mozia Platform|"license": "ISC"	Mozia is Apache-2.0, © 2026 Mokhlas Hussein
+self-hosted or cloud|Free cloud tier|Mozia Cloud is (now )?available|\$[0-9]+ ?/ ?mo(nth)?\b	there is no hosted Mozia service yet: Mozia Cloud is coming soon, with no pricing or dates
 log in \(or register\)|and create an account	dashboard registration is off by default
-from: "0\.1\.0"|io\.mozia:android:	iOS has no tag; Android has no artifact (provisional io.mozia:mozia-android)
+from: "0\.1\.0"|io\.mozia:android:	iOS has no release tag; Android has no artifact (provisional io.mozia:mozia-android)
+^\s*(\$ )?(dart|flutter) pub add mozia_flutter	mozia_flutter is not on pub.dev
 /api/broadcasting/auth|private-apps\.\{appId\}	realtime auth is /api/apps/{app}/broadcasting/auth on channel private-realtime.<token>
-@mozia/js\*\* `v0\.2\.0`	the documented API is the 0.3.0 candidate
+@mozia/js\*\* `v0\.2\.0`	the documented JavaScript SDK is 0.3.0
+0\.3\.0 is not published|0\.3\.0. is not published|[Nn]ot published to npm yet|npm has only \*\*0\.2\.0\*\*|npm has `@mozia/js` 0\.2\.0	@mozia/js 0.3.0 and @mozia/react-native 0.2.0 are on npm
+mozia-cli@?0\.2\.0 is (on|published to) npm	CLI 0.2.0 is pending publication; npm has 0.1.0
 Bad request — Invalid input, validation failed	validation failures are 422 VALIDATION_ERROR
-Sanctum \(app (member|admin)\)	no team membership in Core 1.0; owner or platform admin session
-"my-app"\)|// slug	Core 1.0 does not resolve apps by slug
+Sanctum \(app (member|admin)\)	no team membership; owner or platform administrator session
+"my-app"\)|// slug	apps are not resolved by slug
 -createdAt	the timestamp field is created_at
 password: 'secret'|password: "secret"	signup passwords need at least 8 characters
-429.{1,3}(also carries|with) a .Retry-After	the Core 1.0 JSON 429 has no Retry-After header (bootstrap/app.php throttle renderer)
+carries \*\*no\*\* `Retry-After`|has no Retry-After header	a 429 carries Retry-After
+no test script and no test directory|has \*\*no runtime verification\*\*	stale CLI claim
+\| ✅ \*\*(simulator|emulator)\*\*	device runs against a pre-1.0 Core are not evidence for the current release
+PUT /api/apps/\{app\}/functions([^/]|$)	the function update route is PUT /api/apps/{app}/functions/{name}
+[Ii]nspect and restore|restore (a |record )?versions	Time Travel is read-only; it does not restore
+Core docs are canonical|Core's own docs-site is canonical	this repository is the canonical documentation
+mozia-core/(blob|tree)/[^/ ]+/docs-site	Core's docs-site is retired; link the page on this site
+docker pull |ghcr\.io/mozia|image: mozia/	there is no published Mozia image; build it locally
+MOZIA-[A-Z0-9]+-[A-Z0-9-]+|\bREL-[0-9]{2}\b|\bPROD-[0-9]+\b	internal project codes do not belong in public documentation
+/Users/[A-Za-z]|/private/tmp/|release-readiness-01	private local paths do not belong in public documentation
 RULES
 )
 

@@ -1,4 +1,4 @@
-# mozia-docs on CircleCI (CIRCLECI-ADOPTION-01).
+# mozia-docs on CircleCI: the canonical documentation's checks.
 #
 # A companion to .github/workflows/build.yml while GitHub Actions is unavailable (the
 # organization's included Actions allowance is exhausted): npm ci and the VitePress build,
@@ -47,9 +47,9 @@ jobs:
               echo "node:       $(node --version)"
               echo "vitepress:  $(node -p 'require("vitepress/package.json").version')"
             } | tee test-results/environment.txt
-      # Statements already proven false against Mozia Core 1.0.0 (MOZIA-SDK-REMEDIATION-01).
+      # Claims that are false for Mozia Core 1.1.0, internal project codes and private paths.
       - run:
-          name: No known false claims about Core 1.0 (scripts/check-claims.sh)
+          name: No known false claims (scripts/check-claims.sh)
           command: bash scripts/check-claims.sh
       # VitePress fails the build on a dead internal link unless ignoreDeadLinks is set.
       - run:
