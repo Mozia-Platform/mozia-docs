@@ -99,6 +99,8 @@ jobs:
                     resolve(root, "." + base + ".md"),
                     resolve(root, "." + base + "/index.md"),
                     resolve(root, "." + base),
+                    // VitePress serves docs/public/ at the site root (images, brand assets).
+                    resolve(root, "public" + base),
                   ];
                   if (!candidates.some((c) => existsSync(c) && (statSync(c).isFile() || existsSync(join(c, "index.md"))))) {
                     broken.push(`${page} -> ${href}`);
