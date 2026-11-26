@@ -4,8 +4,8 @@ Manage plugins per app via the REST API.
 
 ::: warning Search is Beta, and not full-text
 The catalog labels the `search` plugin "Full-Text Search" (that is what the API returns
-below). In Core 1.0 search is **Beta** and is a substring match over record JSON, not
-full-text search. The Payments plugin is excluded from Core 1.0 and absent from the
+below). In Mozia Core, search is **Beta** and is a substring match over record JSON, not
+full-text search. The Payments plugin is excluded from Mozia Core and absent from the
 catalog unless `MOZIA_PAYMENTS_ENABLED=true`.
 :::
 

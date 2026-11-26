@@ -5,6 +5,10 @@
   `mozia.withSession(session_token)`. A public key alone cannot write (403).
 - Open each collection to app users first (`mozia collections permissions … --app-user`),
   or every call returns 404.
+- A record an app user creates is readable and writable **only by its creator** unless the
+  create call sets an `acl`. For data others must see, pass
+  `{ acl: { read: { public: true } } }` (or list readers in `acl.read.app_users`) as the
+  fourth argument of `records.create` ([Concepts](/guide/concepts#record-and-field-acls)).
 - `*Id` values are numeric collection ids; `livequery.subscribe` takes the collection
   name. Realtime is **Beta** and needs `reverbKey`, `reverbHost`, `reverbPort` and
   `reverbSecure` in the client config.
@@ -88,7 +92,7 @@ await mozia.records.create(appId, likesId, {
   created_at: new Date().toISOString(),
 });
 
-// Increment likes_count with a patch (cloud hooks are not available in Core 1.0)
+// Increment likes_count with a patch (cloud hooks are not available in Mozia Core)
 await mozia.records.patch(appId, postsId, post.id, {
   likes_count: post.data.likes_count + 1,
 });

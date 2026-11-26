@@ -1,23 +1,8 @@
 # Event Inspector
 
-Monitor platform events in real time.
+Watch events flowing through the event bus as they happen.
 
-## What it does
-
-- Stream of events (RecordCreated, RecordUpdated, etc.)
-- Filter by type, collection
-- Inspect event payloads
-
-## When to use
-
-- Trace record lifecycle
-- Debug hooks and listeners
-- Audit changes
-
-## Workflow
-
-1. Open Event Inspector
-2. Connect (uses Echo/WebSocket)
-3. Perform actions (create, update, delete)
-4. See events flow in
-5. Expand to inspect payload
+Open the inspector, then create, update or delete records: events such as `RecordCreated` and
+`RecordUpdated` appear live with their payloads. It listens over the realtime transport (Laravel
+Echo), so it needs one configured. See [Event system](/architecture/event-system) for the events
+and their listeners.

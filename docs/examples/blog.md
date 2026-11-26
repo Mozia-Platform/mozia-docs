@@ -2,6 +2,17 @@
 
 Build a blog backend: posts, comments, users. Realtime comments, query posts, publish.
 
+::: info Before you run this
+- Open each collection to app users first (`mozia collections permissions … --app-user`),
+  or every call returns 404.
+- A record an app user creates is readable and writable **only by its creator** unless the
+  create call sets an `acl`. For data others must see, pass
+  `{ acl: { read: { public: true } } }` (or list readers in `acl.read.app_users`) as the
+  fourth argument of `records.create` ([Concepts](/guide/concepts#record-and-field-acls)).
+- `*Id` values are numeric collection ids; `livequery.subscribe` takes the collection
+  name. Realtime is **Beta**.
+:::
+
 ## Collections
 
 | Collection | Purpose |
@@ -67,7 +78,7 @@ const client = mozia.withSession(auth.session_token);
 ```
 
 Both collections below need `app_user_permissions` granted before any of this works — see
-[Collection permissions](/cli/commands#collections-permissions).
+[Collection permissions](/sdks/cli-reference#collections-permissions).
 
 ## Create post
 
@@ -78,7 +89,7 @@ const { data: post } = await client.records.create(appId, postsId, {
   author_id: 1,
   published: true,
   published_at: new Date().toISOString(),
-});
+}, { acl: { read: { public: true } } });
 ```
 
 ## Query published posts

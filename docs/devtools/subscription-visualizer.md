@@ -1,23 +1,7 @@
 # Subscription Visualizer
 
-Understand why records match (or don't match) realtime subscriptions.
+Check whether a record would match a subscription.
 
-## What it does
-
-- List active subscriptions
-- Show query conditions per subscription
-- Simulate: "Would record X match subscription Y?"
-
-## When to use
-
-- Debug LiveQuery not firing
-- Understand query matching logic
-- Verify ACL filtering
-
-## Workflow
-
-1. Open Subscription Visualizer
-2. See active subscriptions
-3. Pick a subscription
-4. Enter a record (or use existing)
-5. See match result and reason
+Enter the subscription's `where` conditions (JSON) and a record's `data` (JSON); the visualizer
+shows whether, and why, the record matches. It answers "why did (or didn't) this event reach my
+client?" without changing any data.

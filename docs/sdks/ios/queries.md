@@ -1,5 +1,11 @@
 # Queries (iOS)
 
+::: info Not yet installable
+The iOS SDK **0.2.0** is not published: its repository is private and has no release tag, so
+Swift Package Manager cannot resolve it yet. This page describes the 0.2.0 source; see
+[iOS SDK](/sdks/ios) for its status.
+:::
+
 Query records with Parse-style operators, sorting, and cursor pagination.
 
 ## Basic query

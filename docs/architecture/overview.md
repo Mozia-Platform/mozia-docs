@@ -1,6 +1,6 @@
 # Architecture Overview
 
-Mozia is built on Laravel with PostgreSQL and Redis.
+Mozia Core is a Laravel 12 application on PostgreSQL 16, with Redis for cache, sessions and queues.
 
 ## Core concepts
 
@@ -11,9 +11,9 @@ Mozia is built on Laravel with PostgreSQL and Redis.
 | **Record** | Document with `data` (JSON) and optional ACL. |
 | **App User** | End user. Authenticated via signup/login. |
 | **Session** | App user session. Token for API requests. |
-| **Installation** | Device registration (token, platform); server key only. Push delivery is **excluded** from Core 1.0 (`501 PUSH_UNAVAILABLE`). |
-| **Cloud Function** | **Excluded** from Core 1.0: create, activate and invoke answer `503 CLOUD_CODE_DISABLED`. |
-| **Hook** | **Excluded** from Core 1.0 together with cloud functions. |
+| **Installation** | Device registration (token, platform); server key only. Push delivery is **excluded** from Mozia Core (`501 PUSH_UNAVAILABLE`). |
+| **Cloud Function** | **Excluded** from Mozia Core: create, activate and invoke answer `503 CLOUD_CODE_DISABLED`. |
+| **Hook** | **Excluded** from Mozia Core together with cloud functions. |
 | **Realtime Subscription** | Query-scoped LiveQuery subscription (**Beta**). |
 
 ## Data flow
@@ -25,11 +25,11 @@ Laravel API (middleware: app key, session)
     ↓
 Controllers → Services → Repositories
     ↓
-PostgreSQL 16 (records in a single table partition)
+PostgreSQL 16 (records partitioned by collection; see Operations → Partitioning)
     ↓
-Events (RecordCreated, etc.)
+Events (RecordCreated, RecordUpdated, RecordDeleted, CollectionCreated)
     ↓
-Listeners (Realtime broadcast, Cache invalidation, Version history)
+Listeners (realtime broadcast, cache invalidation, version history, partition creation)
 ```
 
 ## Realtime flow

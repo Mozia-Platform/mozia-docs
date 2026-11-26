@@ -1,22 +1,11 @@
 # API Debugger
 
-View and replay API requests.
+Inspect recent API requests and replay one.
 
-## What it does
+- The list comes from the request log (`GET /api/apps/{app}/devtools/api-logs`).
+- Open a request to see its details.
+- **Replay** sends it again (`POST /api/apps/{app}/devtools/replay`) and shows the new response.
+  Replaying needs the `devtools.replay` permission.
 
-- List recent API requests (from `api_request_logs`)
-- Inspect request/response
-- Replay a request (resend with same headers/body)
-
-## When to use
-
-- Debug 4xx/5xx errors
-- Inspect payloads
-- Reproduce issues
-
-## Workflow
-
-1. Open API Debugger
-2. Filter by status, endpoint, time
-3. Click a request → see details
-4. Replay → resend and see new response
+Use it to reproduce a `4xx` or `5xx` while you develop. Request logs are kept until retention
+prunes them ([Operations](/guide/operations#retention)).

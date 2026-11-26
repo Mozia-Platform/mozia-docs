@@ -1,10 +1,11 @@
-# Mozia Core 1.0 at a glance
+# Mozia Core 1.0 at a glance (historical)
 
-This page summarises what **Mozia Core 1.0.0** supports. The documentation that ships
-with Core, in the [`docs-site/`](https://github.com/Mozia-Platform/mozia-core/tree/main/docs-site)
-and [`docs/`](https://github.com/Mozia-Platform/mozia-core/tree/main/docs) folders of
-the Core repository, is the reference. Where this site and Core's documentation differ,
-follow Core's.
+::: warning Historical page
+This page describes **Mozia Core 1.0.0** as it was at that release, including the package
+versions published at the time. It is kept for reference. The rest of this site describes the
+current release target, **Mozia Core 1.1.0**: see [Supported features](/guide/features),
+[Compatibility](/guide/compatibility) and [SDK status](/sdks/).
+:::
 
 ## What Mozia is today
 
@@ -62,8 +63,8 @@ Every error uses one envelope, with a machine-readable `code`:
 }
 ```
 
-Validation failures are **`422`**. Rate limiting is `429` with code `RATE_LIMIT`; Core 1.0's
-JSON `429` carries **no** `Retry-After` header, so back off on your own schedule.
+Validation failures are **`422`**. Rate limiting is `429` with code `RATE_LIMIT`; in Core 1.0.0
+the JSON `429` carried no `Retry-After` header (1.1.0 sends one).
 See [Errors](/api/errors).
 
 ## SDKs
@@ -86,5 +87,5 @@ mark them deprecated, and fail them **locally, without sending a request**, with
 `CLIENT_UNSUPPORTED` and no HTTP status. The CLI runs with your developer credentials
 and shows Core's `501 PUSH_UNAVAILABLE` / `503 CLOUD_CODE_DISABLED` as they are.
 
-Live verification of every SDK against Core 1.0.0 on PostgreSQL 16 is in progress
-(MOZIA-SDK-REMEDIATION-01).
+At the time of Core 1.0.0, live verification of every SDK against it on PostgreSQL 16 was
+still in progress. For the current state, see [SDK status](/sdks/#verification).

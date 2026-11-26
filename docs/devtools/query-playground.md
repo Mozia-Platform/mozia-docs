@@ -1,26 +1,10 @@
 # Query Playground
 
-Test queries against collections without writing code.
+Run Parse-style queries against a collection without writing code.
 
-## What it does
+1. Choose a collection.
+2. Write the `where` conditions (JSON), and optionally order and limit.
+3. Run it and read the records that come back.
 
-- Select a collection
-- Build a query with where, order, limit
-- Run and see results
-- Copy query as REST URL or SDK snippet
-
-## When to use
-
-- Prototype queries before integrating
-- Verify filter logic
-- Share query examples with your team
-
-## Workflow
-
-1. Open Query Playground
-2. Select collection (e.g. `posts`)
-3. Add where conditions: `{ "likes": { "$gt": 10 } }`
-4. Set order: `-created_at`
-5. Set limit: 20
-6. Run → see results
-7. Copy URL or code
+The query language is the one described in [Data](/guide/data). Use it to check filter logic
+before you put a query in an app.

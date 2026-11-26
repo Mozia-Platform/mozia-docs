@@ -1,5 +1,11 @@
 # Queries (Android)
 
+::: info Not yet installable
+The Android SDK **0.2.0** is not published: nothing is on Maven Central, and the coordinates
+`io.mozia:mozia-android` are provisional. This page describes the 0.2.0 source; see
+[Android SDK](/sdks/android) for its status.
+:::
+
 Query records with Parse-style operators, sorting, and cursor pagination.
 
 ## Basic query

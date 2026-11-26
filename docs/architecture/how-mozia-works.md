@@ -63,7 +63,7 @@ For read operations:
 On create/update/delete:
 
 - `RecordCreated`, `RecordUpdated`, or `RecordDeleted` is dispatched
-- Listeners run (version history, cache invalidation, hooks)
+- Listeners run (version history, cache invalidation, realtime); Cloud Code hooks are not part of Mozia Core
 
 ### 7. Realtime broadcast
 
@@ -94,4 +94,5 @@ On create/update/delete:
 ## Next
 
 - [Platform Overview](/architecture/platform-overview)
-- [Realtime Architecture](/architecture/realtime-architecture)
+- [Realtime](/guide/realtime#architecture)
+- [Event system](/architecture/event-system)

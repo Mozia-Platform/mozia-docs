@@ -1,41 +1,54 @@
-# CLI Commands
+# CLI command reference
 
 ::: info Version
-These commands describe `mozia-cli` **0.2.0**, which is not published yet. npm has 0.1.0,
-which lacks `keys` and `collections permissions`.
+This reference describes `mozia-cli` **0.2.0**. Its npm publication is **pending**: npm
+currently has **0.1.0**, which lacks `keys`, `collections permissions` and the one-time
+keys of a new app. Until 0.2.0 is on npm, build it from source; see [CLI](/sdks/cli).
 :::
 
-Reference for all `mozia-cli` commands.
+Reference for every `mozia` command. For installation and a first walk-through, start with
+[CLI](/sdks/cli).
 
 ## Authentication
 
 ### login
 
-Authenticate with your Mozia server and store the token locally.
+Sign in with a dashboard account and store the token locally.
 
 ```bash
 mozia login
-mozia login --server https://your-mozia-server.com
-mozia login --email user@example.com --password secret
+mozia login --server https://your-mozia-server.com --email you@example.com
+printf '%s\n' "$MOZIA_PASSWORD" | mozia login --server https://your-mozia-server.com \
+  --email ci@example.com --password-stdin
 ```
 
 | Option | Description |
 |--------|-------------|
-| `-s, --server <url>` | Mozia server URL (default: `http://localhost:8000`) |
-| `-e, --email <email>` | Dashboard user email |
-| `-p, --password <password>` | Dashboard user password |
+| `-s, --server <url>` | Server URL. Default: the stored server, otherwise `http://localhost:8000` |
+| `-e, --email <email>` | Email (or `MOZIA_EMAIL`; prompted on a terminal if missing) |
+| `--password-stdin` | Read the password from line 1 of standard input, and a two-factor code from line 2 |
+| `-p, --password <password>` | Password. Visible to other processes; prefer `--password-stdin` or `MOZIA_PASSWORD` |
+| `--recovery-code` | Use a two-factor recovery code instead of a 6-digit code |
 
-Token is stored in `~/.mozia/config.json`. Use `--email` and `--password` for non-interactive (CI/CD) usage.
+- **Two-factor authentication:** on a terminal, mozia asks for the 6-digit code (masked); press
+  Enter to use a recovery code. In scripts, put the code on line 2 of standard input. Codes are
+  never command-line arguments and are never printed.
+- **Expiry:** Mozia Core 1.0.0 and later issue CLI tokens with an expiry (30 days by default).
+  mozia prints it at login and in `config show`. A `401` prints `Your login expired or was
+  revoked. Run: mozia login`.
+- **Storage:** `~/.mozia/config.json` (`%USERPROFILE%\.mozia\config.json` on Windows); the
+  directory is `0700` and the file `0600` on macOS and Linux.
 
 ### logout
-
-Clear stored credentials.
 
 ```bash
 mozia logout
 ```
 
-Removes the token from `~/.mozia/config.json`. Does not revoke the token on the server.
+Asks the server to revoke the token (`DELETE /api/cli/token`), then removes it from this
+machine, and says which happened. If the server cannot be reached, or an older server has no
+revoke endpoint, the token is still removed locally and mozia says it was **not** revoked on the
+server.
 
 ---
 
@@ -75,7 +88,13 @@ mozia apps create --name "Team Chat" --template chat --description "Internal cha
 |--------|-------------|
 | `-n, --name <name>` | App name (required) |
 | `-d, --description <desc>` | Optional app description |
-| `-t, --template <template>` | Template preset: `blank`, `blog`, `chat`, `ecommerce`, `social` |
+| `-t, --template <template>` | Template preset: `blank` (default), `blog`, `chat`, `ecommerce`, `social` |
+| `--with-server-key` | Also issue a secret server key (`rest_api_key`); it is shown once |
+
+A new app comes with one public **client key**, and with a server key only if you pass
+`--with-server-key`. **Each value is printed once**, before any template collection is created:
+values go to stdout, one per line, notes to stderr, so `mozia apps create … > keys.txt` captures
+only the values. A lost key cannot be recovered; rotate it in the Dashboard.
 
 ### apps list
 
@@ -191,13 +210,14 @@ mozia keys create --app 1 --type read --expires-at 2026-12-31T23:59:59Z
 |--------|-------------|
 | `-a, --app <id>` | App ID (required) |
 | `-t, --type <type>` | Key type (default: `rest_api_key`) |
-| `-e, --expires-at <datetime>` | Optional expiry timestamp |
+| `-n, --name <name>` | Key name (older servers name it after the type) |
+| `-e, --expires-at <datetime>` | Optional expiry timestamp, for example `2026-12-31T23:59:59Z` |
 | `--scope <scope...>` | Optional scopes |
 
 ::: warning The default mints a secret key
 `--type` defaults to `rest_api_key`, which is a **server-side** credential with write access to
 every record in the app. Pass `--type javascript_key` (or `client_key` / `dotnet_key`) for anything
-that will run in a browser or a mobile app. See [SDK Authentication](/sdk/authentication).
+that will run in a browser or a mobile app. See [Authentication](/guide/authentication).
 :::
 
 Common key types:
@@ -257,22 +277,18 @@ mozia records query --app 1 --collection 1 --cursor abc123
 
 ---
 
-## Push
+## Not provided by Mozia Core
+
+Push delivery and Cloud Code are not part of Mozia Core 1.1. The commands remain for servers that
+provide them; against Mozia Core they reach the server with your dashboard token, Core refuses,
+and the command exits `1` with Core's message. See [Not included](/guide/not-included).
 
 ### push send
 
-::: danger Not available in Mozia Core 1.0
-Push is excluded from Core 1.0. `mozia push send` reaches the server with your
-developer credentials, and Core answers **`501 PUSH_UNAVAILABLE`**; nothing is queued or
-delivered. The command exits `1` and prints Core's message.
-:::
-
-Send a push notification (for a future Core release that supports it).
+Core answers **`501 PUSH_UNAVAILABLE`**; nothing is queued or delivered.
 
 ```bash
 mozia push send --app 1 --title "Hello" --body "World"
-mozia push send --app 1 --title "Hi" --body "There" --users 1,2,3
-mozia push send --app 1 --title "News" --body "Update" --channels news,updates
 ```
 
 | Option | Description |
@@ -283,7 +299,34 @@ mozia push send --app 1 --title "News" --body "Update" --channels news,updates
 | `-u, --users <ids>` | Comma-separated user IDs |
 | `-C, --channels <channels>` | Comma-separated channel names |
 
-If neither `--users` nor `--channels` is provided, the request targets all installations.
+### functions deploy
+
+Core answers **`503 CLOUD_CODE_DISABLED`**; nothing is stored.
+
+| Option | Description |
+|--------|-------------|
+| `-a, --app <id>` | App ID (required) |
+| `-p, --path <dir>` | Functions folder (default `./functions`) |
+
+---
+
+## Configuration and environment
+
+| Setting | Meaning |
+|---|---|
+| `MOZIA_CONFIG_DIR` | Use this directory instead of `~/.mozia` |
+| `MOZIA_EMAIL`, `MOZIA_PASSWORD` | Credentials for `mozia login` without a terminal |
+| `MOZIA_TIMEOUT_MS` | Request timeout (default `30000`) |
+| `MOZIA_DEBUG` | Print the (redacted) stack of an unexpected error |
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | Done |
+| `1` | Refused by the server (any HTTP error), or invalid input refused before anything was sent |
+| `3` | The server could not be reached |
+| `4` | The token could not be stored or read safely |
 
 ---
 
@@ -301,7 +344,8 @@ mozia records query --help
 
 The CLI uses the Mozia API. Your server must expose:
 
-- `POST /api/cli/token` — For `mozia login` (email + password → Sanctum token)
-- Standard app-scoped routes (apps, collections, keys, records). `push` answers `501` in Core 1.0.
+- `POST /api/cli/token` and `DELETE /api/cli/token`, for `mozia login` and `mozia logout`
+- The app-management and app-scoped routes (apps, collections, keys, records)
 
-See [Self-Hosting](/deployment/self-hosting) for server setup.
+0.2.0 is written for Mozia Core 1.1.0, which returns a new app's one-time keys; an older server
+returns none, and mozia prints how to create one. See [Deployment](/guide/deployment).
