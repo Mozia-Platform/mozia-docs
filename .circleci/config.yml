@@ -55,8 +55,9 @@ jobs:
       - run:
           name: Internal link check is actually enabled
           command: |
-            if grep -rn "ignoreDeadLinks" docs/.vitepress/config.ts; then
-              echo "ignoreDeadLinks is set, so the build no longer validates internal links"; exit 1
+            # Absent or explicitly false both mean dead links fail the build; anything else does not.
+            if grep -n "ignoreDeadLinks" docs/.vitepress/config.ts | grep -vE "ignoreDeadLinks:[[:space:]]*false,?[[:space:]]*$"; then
+              echo "ignoreDeadLinks is set to something other than false, so the build no longer validates internal links"; exit 1
             fi
             echo "ok: dead internal links fail the build"
       - run:
