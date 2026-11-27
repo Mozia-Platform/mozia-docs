@@ -1,9 +1,8 @@
 # CLI command reference
 
 ::: info Version
-This reference describes `mozia-cli` **0.2.0**. Its npm publication is **pending**: npm
-currently has **0.1.0**, which lacks `keys`, `collections permissions` and the one-time
-keys of a new app. Until 0.2.0 is on npm, build it from source; see [CLI](/sdks/cli).
+This reference describes `mozia-cli` **0.2.0** (`npm install -g mozia-cli@0.2.0`). The
+older 0.1.0 lacks `keys`, `collections permissions` and the one-time keys of a new app.
 :::
 
 Reference for every `mozia` command. For installation and a first walk-through, start with

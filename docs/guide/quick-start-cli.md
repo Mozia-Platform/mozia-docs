@@ -4,10 +4,7 @@ The same first steps as the [Quick Start](/guide/quick-start), driven from the c
 the JavaScript SDK instead of `curl`.
 
 ::: info Versions
-This walkthrough uses `mozia-cli` **0.2.0** and `@mozia/js` **0.3.0** (on npm). The CLI's npm
-publication is **pending**: npm has 0.1.0, which has no `keys` or `collections permissions`
-commands and does not print a new app's keys, so install 0.2.0 from source until it is
-published. The tested install contract is Core's
+This walkthrough uses `mozia-cli` **0.2.0** and `@mozia/js` **0.3.0**, both on npm. The tested install contract is Core's
 [`docs/GETTING_STARTED.md`](https://github.com/Mozia-Platform/mozia-core/blob/main/docs/GETTING_STARTED.md).
 :::
 
@@ -21,13 +18,9 @@ registration is off by default.
 ## 2. Install the CLI and log in
 
 ```bash
-git clone https://github.com/Mozia-Platform/mozia-cli.git && cd mozia-cli
-npm ci && npm run build && npm pack
-npm install -g ./mozia-cli-0.2.0.tgz
+npm install -g mozia-cli@0.2.0
 mozia login --server http://localhost:8080
 ```
-
-Once 0.2.0 is on npm, `npm install -g mozia-cli@0.2.0` replaces the first three lines.
 
 Log in with the administrator you created.
 

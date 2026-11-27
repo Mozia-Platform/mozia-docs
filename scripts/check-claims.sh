@@ -29,7 +29,6 @@ from: "0\.1\.0"|io\.mozia:android:	iOS has no release tag; Android has no artifa
 /api/broadcasting/auth|private-apps\.\{appId\}	realtime auth is /api/apps/{app}/broadcasting/auth on channel private-realtime.<token>
 @mozia/js\*\* `v0\.2\.0`	the documented JavaScript SDK is 0.3.0
 0\.3\.0 is not published|0\.3\.0. is not published|[Nn]ot published to npm yet|npm has only \*\*0\.2\.0\*\*|npm has `@mozia/js` 0\.2\.0	@mozia/js 0.3.0 and @mozia/react-native 0.2.0 are on npm
-mozia-cli@?0\.2\.0 is (on|published to) npm	CLI 0.2.0 is pending publication; npm has 0.1.0
 Bad request — Invalid input, validation failed	validation failures are 422 VALIDATION_ERROR
 Sanctum \(app (member|admin)\)	no team membership; owner or platform administrator session
 "my-app"\)|// slug	apps are not resolved by slug

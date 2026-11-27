@@ -2,15 +2,22 @@
 
 `mozia-cli` — a command-line client for apps, collections, records and keys.
 
-::: warning 0.2.0 is not on npm yet
-The npm package `mozia-cli` is the older **0.1.0**: `npm install -g mozia-cli` succeeds
-but installs a client without the `keys` and `collections permissions` commands. This page
-describes **0.2.0**, which is not published. Build it from source until it is.
+::: info Version
+This page describes `mozia-cli` **0.2.0**. The older 0.1.0 lacks the `keys` and
+`collections permissions` commands and does not print a new app's one-time keys; check
+`mozia --version`.
 :::
 
-## Install 0.2.0 from source
+## Install
 
-You need Node.js 20 or newer and git.
+You need Node.js 20 or newer.
+
+```bash
+npm install -g mozia-cli@0.2.0
+mozia --version   # 0.2.0
+```
+
+### From source
 
 ```bash
 git clone https://github.com/Mozia-Platform/mozia-cli.git
@@ -145,7 +152,6 @@ Successful commands exit `0`; failures exit `1`.
 
 ## Known limitations
 
-- 0.2.0 is not published; the registry copy is 0.1.0. Install 0.2.0 [from source](#install-0-2-0-from-source).
-- The 0.2.0 candidate declares Apache-2.0; the previously published 0.1.0 was labelled MIT.
+- 0.2.0 is Apache-2.0; the previously published 0.1.0 was labelled MIT in its metadata (its LICENSE file is Apache-2.0).
 - CLI tokens currently have wildcard API abilities; see [Token abilities](/guide/security#token-abilities).
 - Windows interactive prompts were not independently exercised; Windows command and token tests pass.
