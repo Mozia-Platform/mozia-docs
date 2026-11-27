@@ -1,3 +1,7 @@
+---
+description: Upload, list and manage files with the Mozia Android SDK 0.2.0 (not yet published).
+---
+
 # Files (Android)
 
 ::: info Not yet installable

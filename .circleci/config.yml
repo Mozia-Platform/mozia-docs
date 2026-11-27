@@ -60,9 +60,10 @@ jobs:
               echo "ignoreDeadLinks is set to something other than false, so the build no longer validates internal links"; exit 1
             fi
             echo "ok: dead internal links fail the build"
+      # The production build: served at https://mozia.zossia.com/docs/.
       - run:
-          name: Build the documentation (npm run build)
-          command: npm run build 2>&1 | tee test-results/build.txt
+          name: Build the documentation for /docs/ (DOCS_BASE=/docs/ npm run build)
+          command: DOCS_BASE=/docs/ npm run build 2>&1 | tee test-results/build.txt
       - run:
           name: The static site was produced
           command: |
@@ -72,6 +73,16 @@ jobs:
             pages=$(find "$dist" -name '*.html' | wc -l | tr -d ' ')
             echo "ok: $pages HTML pages in $dist"
             [ "$pages" -ge 50 ] || { echo "expected at least 50 pages, got $pages"; exit 1; }
+            # Assets, sitemap and canonical URLs belong to the /docs/ path on the production origin.
+            grep -q 'src="/docs/assets/' "$dist/index.html" || { echo "assets are not under /docs/"; exit 1; }
+            urls=$(grep -o '<loc>[^<]*</loc>' "$dist/sitemap.xml" | wc -l | tr -d ' ')
+            [ "$urls" -eq $((pages - 1)) ] || { echo "sitemap lists $urls URLs for $pages pages (expected all but 404)"; exit 1; }
+            if grep -o '<loc>[^<]*</loc>' "$dist/sitemap.xml" | grep -v '^<loc>https://mozia.zossia.com/docs/'; then
+              echo "sitemap URLs outside https://mozia.zossia.com/docs/"; exit 1
+            fi
+            grep -q '<link rel="canonical" href="https://mozia.zossia.com/docs/guide/quick-start">' "$dist/guide/quick-start.html" \
+              || { echo "missing canonical URL"; exit 1; }
+            echo "ok: $urls sitemap URLs and canonical URLs under https://mozia.zossia.com/docs/"
       # From PR #1's build workflow: markdown that the sidebar never reaches is still shipped,
       # so check its root-relative links too.
       - run:
