@@ -83,7 +83,13 @@ The Flutter, iOS and Android 1.0.0 runs above used a disposable Core 1.1.0 on Po
 18.3; the SDKs only see Core's REST and realtime API, and Core 1.1.0 itself was qualified on
 PostgreSQL 16. Earlier native runs against a pre-1.0 Core are not counted here.
 
-No SDK is marked stable. Passing unit tests was not treated as sufficient for that.
+The Flutter, iOS and Android SDKs 1.0.0 are **stable** releases: their public API follows
+semantic versioning, so an incompatible change needs a new major version. They were marked
+stable only after qualification against Core 1.1.0 and verified publication; passing unit tests
+alone was not treated as sufficient. The JavaScript and React Native SDKs and the CLI are 0.x
+and are not marked stable. Stable does not lift feature limits: realtime is **Beta** in Core 1.1
+and in every SDK, push and Cloud Code are not available, and device coverage is only what the
+table above lists.
 
 ## Using Mozia today
 
