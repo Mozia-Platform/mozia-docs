@@ -24,8 +24,9 @@ refuses `push` and `functions` \(`501`	client SDKs refuse push/functions locally
 (Released under|licensed under) (the )?MIT|MIT [Ll]icen[sc]ed?|MIT License|© 2024 Mozia Platform|"license": "ISC"	Mozia is Apache-2.0, © 2026 Mokhlas Hussein
 self-hosted or cloud|Free cloud tier|Mozia Cloud is (now )?available|\$[0-9]+ ?/ ?mo(nth)?\b	there is no hosted Mozia service yet: Mozia Cloud is coming soon, with no pricing or dates
 log in \(or register\)|and create an account	dashboard registration is off by default
-from: "0\.1\.0"|io\.mozia:android:	iOS has no release tag; Android has no artifact (provisional io.mozia:mozia-android)
-^\s*(\$ )?(dart|flutter) pub add mozia_flutter	mozia_flutter is not on pub.dev
+from: "0\.[0-9]+\.[0-9]+"|io\.mozia:(android|mozia-android):|<published version>|<tagged version>	the native SDKs are 1.0.0: SwiftPM tag 1.0.0, Maven Central io.github.mozia-platform:mozia-android:1.0.0
+mozia_flutter.{0,3} is \*?\*?not on pub\.dev|[Nn]ot (yet )?(published|released|installable)[^.]*(Flutter|iOS|Android|Swift|Kotlin|native)|(Flutter|iOS|Android|native)[^.|]*(are|is) not (yet )?(published|released)|no published (package|artifact)	mozia_flutter, the iOS package and mozia-android 1.0.0 are published
+YYYY-MM-DD	fill in the date the registries were checked
 /api/broadcasting/auth|private-apps\.\{appId\}	realtime auth is /api/apps/{app}/broadcasting/auth on channel private-realtime.<token>
 @mozia/js\*\* `v0\.2\.0`	the documented JavaScript SDK is 0.3.0
 npm: 0\.1\.0|on npm only at|older\*?\*? 0\.1\.0[;,.]|0\.2\.0 is (pending|not published)|CLI 0\.2\.0\]\(/sdks/cli\) is not	mozia-cli 0.2.0 is on npm (latest)

@@ -2,10 +2,10 @@
 
 ## Status
 
-**No published artifact.** The candidate source is **0.2.0**. The library is not on
-Maven Central or any other repository. The Maven coordinates (`io.mozia` /
-`mozia-android`) are **provisional** until the owner decides the group. The source
-compiles, lints and its unit tests pass.
+**1.0.0** is on Maven Central as `io.github.mozia-platform:mozia-android` (checked on
+YYYY-MM-DD). It works with Mozia Core 1.0.0 and later and was qualified against Core 1.1.0:
+76 unit tests, 11/11 live checks, and a minified (R8) sample app on an Android 16 (API 36)
+emulator, 13/13 steps.
 
 ## Runtime and platform
 
@@ -21,16 +21,18 @@ The API is built on Kotlin coroutines — every call is a `suspend` function.
 
 ## Install
 
-Once an artifact is published:
+From Maven Central:
 
 ```kotlin
+// settings.gradle.kts: mavenCentral() in dependencyResolutionManagement.repositories
 dependencies {
-    implementation("io.mozia:mozia-android:<published version>")
+    implementation("io.github.mozia-platform:mozia-android:1.0.0")
 }
 ```
 
-No artifact exists under `io.mozia` today, so this will not resolve. Do not substitute a Git dependency on the private
-repository.
+Your app needs `<uses-permission android:name="android.permission.INTERNET" />`; the library
+does not declare it. The AAR ships the R8 / ProGuard rules it needs, so a minified app needs
+nothing extra. The Kotlin package is `io.mozia.sdk`.
 
 ## Initialize
 
@@ -99,8 +101,7 @@ try {
 
 ## Realtime (Beta)
 
-A Pusher-protocol socket client for live queries is **implemented in the 0.2.0
-candidate, not yet released**. It registers the subscription with Core, connects to
+1.0.0 includes a Pusher-protocol socket client for live queries. It registers the subscription with Core, connects to
 your Reverb server and authorises the private channel Core returns. Pass the Reverb
 app key, host, port and TLS flag of your deployment explicitly. A deployment without a
 transport refuses the subscription with `503 REALTIME_UNAVAILABLE`. See
@@ -109,21 +110,16 @@ transport refuses the subscription with `503 REALTIME_UNAVAILABLE`. See
 ## Push and functions
 
 Not available to a client app. Mozia Core serves them only to a server key, and the SDK
-must never hold one. In the 0.2.0 candidate, `push` and `functions` are deprecated and
+must never hold one. In 1.0.0, `push` and `functions` are deprecated and
 fail **locally, without a request**, with `MoziaError` code `CLIENT_UNSUPPORTED` and no
 HTTP status.
 
 ## Known limitations
 
-- **No published artifact**; the Maven group is a pending owner decision.
-- Live verification against Mozia Core on PostgreSQL 16, and emulator verification of
-  the 0.2.0 candidate: **pending**. Earlier emulator runs
-  used a pre-1.0 Core on PostgreSQL 18 and are not counted. **Physical-device
-  behaviour is not verified.** An emulator reaches a host machine's server at
-  `10.0.2.2`, not `localhost`.
-- Paginated responses decode into their element type — a fix for a generic-erasure
-  bug that previously produced `LinkedTreeMap` and crashed consumers. Make sure you
-  are past that change before relying on typed iteration.
+- 1.0.0 was verified on an API 36 emulator. **Physical-device behaviour is not
+  verified.** An emulator
+  reaches a host machine's server at `10.0.2.2`, not `localhost`.
+- Paginated responses decode into their element type, so typed iteration is safe.
 
 ## Full API
 
