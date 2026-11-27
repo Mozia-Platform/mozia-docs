@@ -15,7 +15,7 @@ const sameOriginAsWebsite = base === '/docs/';
 
 // Launch switch, like the website's siteConfig.launch.sourcePublic: while the repositories
 // are private, pages carry no "Edit this page on GitHub" link. Flip it at public launch.
-const sourcePublic = false;
+const sourcePublic = true;
 
 const socialImage = `${docsUrl}brand/mozia-social.png`;
 
