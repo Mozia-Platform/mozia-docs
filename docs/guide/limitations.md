@@ -56,6 +56,6 @@ are listed under [Supported features](/guide/features#excluded-from-mozia-core).
 
 ## SDKs
 
-- No SDK is part of the Mozia Core support contract. `@mozia/js` 0.3.0 and
-  `@mozia/react-native` 0.2.0 are on npm; the CLI is on npm only at the older 0.1.0, and
-  the Flutter, iOS and Android SDKs are not published yet. See [SDK status](/sdks/).
+- No SDK is part of the Mozia Core support contract. `@mozia/js` 0.3.0,
+  `@mozia/react-native` 0.2.0 and `mozia-cli` 0.2.0 are on npm; the Flutter, iOS and
+  Android SDKs are not published yet. See [SDK status](/sdks/).

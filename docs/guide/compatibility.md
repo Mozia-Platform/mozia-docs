@@ -59,8 +59,8 @@ is **off** unless `MOZIA_PAYMENTS_ENABLED=true`, and it is not supported in Mozi
 ## Release status
 
 This documentation describes Mozia Core **1.1.0**, which builds on **1.0.0**, the first
-stable release. 1.1.0 is the release these pages target: until it is tagged, its source is the
-`main` branch of the Core repository. Statements about qualification and verification on these pages refer to
+stable release. 1.1.0 is the current release and the one these pages target; its source is the
+`v1.1.0` tag of the Core repository. Statements about qualification and verification on these pages refer to
 1.0.0 unless they name 1.1.0. Core 1.1.0 adds:
 
 - one-time key provisioning: one public key per new app, secret keys only on request,
