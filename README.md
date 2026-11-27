@@ -58,15 +58,27 @@ link resolves.
 
 ## Deployment
 
-Nothing deploys on a push. `.github/workflows/deploy.yml` builds and publishes to GitHub Pages
-only when run by hand, and only once Pages is enabled. Set the base path for the chosen host:
+The documentation is served at **https://mozia.zossia.com/docs/**, on the same origin as the
+website. Build it for that path:
 
 ```bash
-DOCS_BASE=/ npm run build            # custom domain
-DOCS_BASE=/mozia-docs/ npm run build # GitHub Pages project site
+DOCS_BASE=/docs/ npm run build   # production: assets, links and the sitemap under /docs/
+npm run build                    # local preview at /
 ```
 
-The output is static HTML in `docs/.vitepress/dist`.
+The output is static HTML in `docs/.vitepress/dist`. The website repository
+(`Mozia-Platform/mozia-website`, `deploy/`) combines it with the website, adds the server
+rules for clean URLs and the docs 404 page, and deploys both together. Nothing deploys on a
+push; `.github/workflows/deploy.yml` (GitHub Pages, manual only) is not used for production.
+
+Every page gets a canonical URL, Open Graph and X card tags, a description (its frontmatter
+`description`, otherwise its first paragraph) and `TechArticle` and `BreadcrumbList`
+structured data. `sitemap.xml` lists every page except the 404 page. In a `/docs/` build,
+pages load the website's consent and measurement layer (`/mz/measure.js`), which stays
+inactive until a measurement ID is configured.
+
+`sourcePublic` in `docs/.vitepress/config.ts` is the launch switch: while it is `false`, pages
+have no "Edit this page on GitHub" link.
 
 ## Licence
 

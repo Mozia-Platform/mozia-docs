@@ -1,10 +1,59 @@
-import { defineConfig } from 'vitepress';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { defineConfig, type HeadConfig } from 'vitepress';
 import { withMermaid } from 'vitepress-plugin-mermaid';
 
-// The site's base path depends on where it is hosted, which has not been decided: "/" for a
-// custom domain, "/mozia-docs/" for a GitHub Pages project site. Set DOCS_BASE at build time.
-// Nothing here deploys; see .github/workflows/deploy.yml (manual only).
+// Production: the docs are served at https://mozia.zossia.com/docs/, on the same origin as
+// the website (Mozia-Platform/mozia-website), so build them with DOCS_BASE=/docs/. The
+// default "/" is for local previews. Canonical URLs, Open Graph URLs and the sitemap always
+// point at production. Nothing here deploys; see the website repository's deploy/ folder.
 const base = process.env.DOCS_BASE ?? '/';
+const siteUrl = 'https://mozia.zossia.com';
+const docsUrl = `${siteUrl}/docs/`;
+// Served by the website at the site root; loaded only when the docs share its origin.
+const sameOriginAsWebsite = base === '/docs/';
+
+// Launch switch, like the website's siteConfig.launch.sourcePublic: while the repositories
+// are private, pages carry no "Edit this page on GitHub" link. Flip it at public launch.
+const sourcePublic = false;
+
+const socialImage = `${docsUrl}brand/mozia-social.png`;
+
+/** The production URL of a page: guide/quick-start.md -> https://mozia.zossia.com/docs/guide/quick-start */
+function pageUrl(relativePath: string): string {
+  return docsUrl + relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '');
+}
+
+/** The first paragraph of a page's Markdown, as a meta description (155 characters at most). */
+function firstParagraph(srcDir: string, relativePath: string): string | undefined {
+  let text: string;
+  try {
+    text = readFileSync(join(srcDir, relativePath), 'utf8');
+  } catch {
+    return undefined;
+  }
+  const body = text.replace(/^---[\s\S]*?\n---\n/, '').replace(/```[\s\S]*?```/g, '');
+  for (const block of body.split(/\n\s*\n/)) {
+    const line = block.trim();
+    if (!line || /^(#|<|\||:::|!\[|- |\* |\d+\. |>)/.test(line)) continue;
+    const plain = line
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/[`*_]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (plain.length < 40) continue;
+    if (plain.length <= 155) return plain;
+    return plain.slice(0, 154).replace(/\s+\S*$/, '') + '…';
+  }
+  return undefined;
+}
+
+// Breadcrumb section names, for sections that have an index page.
+const sections: Record<string, string> = {
+  api: 'API reference',
+  sdks: 'SDKs',
+  frameworks: 'Frameworks',
+};
 
 export default withMermaid(defineConfig({
   base,
@@ -15,6 +64,7 @@ export default withMermaid(defineConfig({
   description: 'Your Backend. Your Database. Your Hosting. Mozia is an open-source, self-hosted Backend-as-a-Service.',
   cleanUrls: true,
   lastUpdated: true,
+  sitemap: { hostname: docsUrl },
   // A broken internal link fails the build instead of shipping a dead page.
   ignoreDeadLinks: false,
 
@@ -39,25 +89,79 @@ export default withMermaid(defineConfig({
     ['link', { rel: 'apple-touch-icon', href: `${base}apple-touch-icon.png` }],
 
     // Social preview: the approved wordmark on its own light surface, with the
-    // official tagline. Built from Design/LogoWithTextTransparent.png unmodified.
-    ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:image', content: `${base}brand/mozia-social.png` }],
+    // official tagline. Built from Design/LogoWithTextTransparent.png unmodified. Titles,
+    // descriptions and URLs are per page (transformHead below).
+    ['meta', { property: 'og:type', content: 'article' }],
+    ['meta', { property: 'og:image', content: socialImage }],
     ['meta', { property: 'og:image:width', content: '1200' }],
     ['meta', { property: 'og:image:height', content: '630' }],
-    ['meta', { name: 'twitter:image', content: `${base}brand/mozia-social.png` }],
+    ['meta', { property: 'og:image:alt', content: 'Mozia — Your Backend. Your Database. Your Hosting.' }],
     ['meta', { property: 'og:site_name', content: 'Mozia' }],
-    ['meta', { property: 'og:title', content: 'Mozia — Your Backend. Your Database. Your Hosting.' }],
-    ['meta', {
-      property: 'og:description',
-      content: 'Build freely. Deploy on your terms. An open-source, self-hosted Backend-as-a-Service: apps, collections, typed records, auth and file storage on infrastructure you control.',
-    }],
+    ['meta', { property: 'og:locale', content: 'en_GB' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:title', content: 'Mozia — Your Backend. Your Database. Your Hosting.' }],
-    ['meta', {
-      name: 'twitter:description',
-      content: 'Build freely. Deploy on your terms. Open-source, self-hosted Backend-as-a-Service.',
-    }],
+    ['meta', { name: 'twitter:image', content: socialImage }],
+
+    // The consent and measurement layer shared with the website (one choice covers both).
+    // It loads nothing from a third party until a measurement ID is configured and the
+    // visitor allows it.
+    ...(sameOriginAsWebsite ? [['script', { src: '/mz/measure.js', defer: '' }] as HeadConfig] : []),
   ],
+
+  // A description for every page: its frontmatter `description`, otherwise its first paragraph.
+  transformPageData(pageData, { siteConfig }) {
+    if (!pageData.frontmatter.description && !pageData.isNotFound) {
+      const derived = firstParagraph(siteConfig.srcDir, pageData.relativePath);
+      if (derived) pageData.description = derived;
+    }
+  },
+
+  // Per-page canonical URL, social cards and structured data (TechArticle + BreadcrumbList).
+  transformHead({ pageData, title, description }) {
+    if (pageData.isNotFound) return [['meta', { name: 'robots', content: 'noindex' }]];
+    const url = pageUrl(pageData.relativePath);
+    const head: HeadConfig[] = [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { name: 'twitter:title', content: title }],
+      ['meta', { name: 'twitter:description', content: description }],
+    ];
+    if (pageData.relativePath === 'index.md') return head;
+
+    const crumbs = [
+      { name: 'Mozia', item: `${siteUrl}/` },
+      { name: 'Documentation', item: docsUrl },
+    ];
+    const section = pageData.relativePath.split('/')[0];
+    if (sections[section] && pageData.relativePath !== `${section}/index.md`) {
+      crumbs.push({ name: sections[section], item: `${docsUrl}${section}/` });
+    }
+    crumbs.push({ name: pageData.title, item: url });
+
+    const article = {
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: pageData.title,
+      description,
+      url,
+      inLanguage: 'en-GB',
+      image: socialImage,
+      ...(pageData.lastUpdated ? { dateModified: new Date(pageData.lastUpdated).toISOString() } : {}),
+      author: { '@type': 'Person', name: 'Mokhlas Hussein' },
+      publisher: { '@id': `${siteUrl}/#organization` },
+      isPartOf: { '@id': `${siteUrl}/#website` },
+    };
+    const breadcrumbs = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.item })),
+    };
+    const json = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
+    head.push(['script', { type: 'application/ld+json' }, json(article)]);
+    head.push(['script', { type: 'application/ld+json' }, json(breadcrumbs)]);
+    return head;
+  },
 
   themeConfig: {
     // Local index: no hosted search service, no external request, works offline.
@@ -68,10 +172,14 @@ export default withMermaid(defineConfig({
     // off-white half disappears into a light navigation bar.
     logo: { src: '/brand/mozia-icon-bg.png', alt: '' },
 
-    editLink: {
-      pattern: 'https://github.com/Mozia-Platform/mozia-docs/edit/main/docs/:path',
-      text: 'Edit this page on GitHub',
-    },
+    ...(sourcePublic
+      ? {
+          editLink: {
+            pattern: 'https://github.com/Mozia-Platform/mozia-docs/edit/main/docs/:path',
+            text: 'Edit this page on GitHub',
+          },
+        }
+      : {}),
 
     nav: [
       { text: 'Get Started', link: '/guide/quick-start' },
@@ -89,6 +197,7 @@ export default withMermaid(defineConfig({
           { text: 'Core 1.0 (historical)', link: '/history/core-1-0' },
         ],
       },
+      { text: 'Website', link: `${siteUrl}/`, target: '_self', rel: '' },
     ],
 
     sidebar: {
@@ -266,7 +375,13 @@ export default withMermaid(defineConfig({
     outline: { level: [2, 3], label: 'On this page' },
 
     footer: {
-      message: 'Your Backend. Your Database. Your Hosting.',
+      // v-html: links back to the website's pages on the same origin. The preferences button
+      // stays hidden unless /mz/measure.js has an optional tracker to offer.
+      message:
+        'Your Backend. Your Database. Your Hosting.<br>' +
+        `<a href="${siteUrl}/">Website</a> · <a href="${siteUrl}/privacy/">Privacy</a> · ` +
+        `<a href="${siteUrl}/sponsor/">Sponsor</a>` +
+        '<button type="button" data-mz-consent-open hidden> · Cookie preferences</button>',
       copyright: '© 2026 Mokhlas Hussein. Mozia is licensed under the Apache License, Version 2.0.',
     },
 

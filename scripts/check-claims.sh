@@ -44,6 +44,7 @@ mozia-core/(blob|tree)/[^/ ]+/docs-site	Core's docs-site is retired; link the pa
 docker pull |ghcr\.io/mozia|image: mozia/	there is no published Mozia image; build it locally
 MOZIA-[A-Z0-9]+-[A-Z0-9-]+|\bREL-[0-9]{2}\b|\bPROD-[0-9]+\b	internal project codes do not belong in public documentation
 /Users/[A-Za-z]|/private/tmp/|release-readiness-01	private local paths do not belong in public documentation
+mozia\.imokhles\.com|docs\.mozia\.|mozia-platform\.github\.io	the documentation is served at https://mozia.zossia.com/docs/
 RULES
 )
 
