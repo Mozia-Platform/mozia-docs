@@ -35,6 +35,7 @@ Bad request — Invalid input, validation failed	validation failures are 422 VAL
 Sanctum \(app (member|admin)\)	no team membership; owner or platform administrator session
 "my-app"\)|// slug	apps are not resolved by slug
 -createdAt	the timestamp field is created_at
+Mozia 1\.[0-9]	say Mozia Platform 1.x (the release set) or Mozia Core 1.x (the server); never "Mozia 1.x"
 password: 'secret'|password: "secret"	signup passwords need at least 8 characters
 carries \*\*no\*\* `Retry-After`|has no Retry-After header	a 429 carries Retry-After
 no test script and no test directory|has \*\*no runtime verification\*\*	stale CLI claim

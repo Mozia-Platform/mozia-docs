@@ -113,9 +113,10 @@ the next and previous page; see [Data](/guide/data#pagination).
 - **[CLI](/sdks/cli)** and the **[CLI command reference](/sdks/cli-reference)**
 
 ::: warning Current status
-These pages describe **Mozia Core 1.1.0**, the current release (tag `v1.1.0`), which builds
-on **1.0.0**, the first stable release. Both were qualified on PostgreSQL 16 with PHP 8.2 and
-8.4 — see [Release status](/guide/compatibility#release-status). The REST API is usable
+These pages describe [Mozia Platform 1.0.0](/guide/compatibility#mozia-platform-releases), the
+first public release: **Mozia Core 1.1.0** (tag `v1.1.0`) with the CLI and SDKs below. Core
+1.1.0 builds on Core **1.0.0**, the first stable Core release. Both were qualified on
+PostgreSQL 16 with PHP 8.2 and 8.4 — see [Release status](/guide/compatibility#release-status). The REST API is usable
 with any HTTP client. `@mozia/js` **0.3.0**, `@mozia/react-native` **0.2.0** and
 [`mozia-cli`](/sdks/cli) **0.2.0** are on npm. The Flutter, iOS and Android SDKs are not
 published yet — see [SDK status](/sdks/) before you install.

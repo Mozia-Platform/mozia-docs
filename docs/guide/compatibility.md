@@ -90,6 +90,29 @@ There is no published container image: build it from source as in the
 npm at the versions documented. `mozia-cli` 0.2.0, which prints a new
 app's one-time keys, is on npm too. See [SDK status](/sdks/).
 
+## Mozia Platform releases
+
+A Mozia Platform release names a set of component versions that were released and tested
+together. It is not a version of Core or of any package: each component keeps its own version
+number, and a number changes only when that component ships an update.
+
+**Mozia Platform 1.0.0**, the first public release:
+
+| Component | Version |
+| --- | --- |
+| Mozia Core | **1.1.0** (tag `v1.1.0`) |
+| CLI `mozia-cli` | **0.2.0** |
+| JavaScript `@mozia/js` | **0.3.0** |
+| React Native `@mozia/react-native` | **0.2.0** |
+| Flutter, iOS and Android SDKs | not released yet; they join a later platform release once they are qualified against Core 1.1.0 and published |
+| Mozia Cloud | coming soon; not part of a platform release |
+
+Mozia Core **1.0.0** is an earlier Core release; it is not Mozia Platform 1.0.0.
+
+A new platform release is curated: it is made when a set of component updates has been tested
+together, not for every package patch. Component releases between platform releases are listed
+in each component's changelog.
+
 ## Versions
 
 Core, the CLI and each SDK have **independent** version numbers.
