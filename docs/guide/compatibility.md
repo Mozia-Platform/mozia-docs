@@ -104,7 +104,9 @@ number, and a number changes only when that component ships an update.
 | CLI `mozia-cli` | **0.2.0** |
 | JavaScript `@mozia/js` | **0.3.0** |
 | React Native `@mozia/react-native` | **0.2.0** |
-| Flutter, iOS and Android SDKs | not released yet; they join a later platform release once they are qualified against Core 1.1.0 and published |
+| Flutter `mozia_flutter` | **1.0.0** |
+| iOS Swift package `Mozia` | **1.0.0** (tag `1.0.0`) |
+| Android `io.github.mozia-platform:mozia-android` | **1.0.0** |
 | Mozia Cloud | coming soon; not part of a platform release |
 
 Mozia Core **1.0.0** is an earlier Core release; it is not Mozia Platform 1.0.0.
@@ -123,10 +125,12 @@ Core, the CLI and each SDK have **independent** version numbers.
 | CLI `mozia-cli` | 0.2.0 | `npm install -g mozia-cli@0.2.0` |
 | JavaScript `@mozia/js` | 0.3.0 | `npm install @mozia/js@^0.3.0` |
 | React Native `@mozia/react-native` | 0.2.0 | `npm install @mozia/react-native@^0.2.0` (with `@mozia/js` 0.3.0) |
-| Flutter `mozia_flutter` | 0.2.0 | **not published** (not on pub.dev) |
-| iOS (Swift Package) | 0.2.0 | **not published** (no public release tag) |
-| Android `io.mozia:mozia-android` | 0.2.0 | **not published** (not on Maven Central; coordinates provisional) |
+| Flutter `mozia_flutter` | 1.0.0 | pub.dev: `flutter pub add mozia_flutter` (`dart pub add mozia_flutter` in a Dart package) |
+| iOS (Swift package `Mozia`) | 1.0.0 | Swift Package Manager: `.package(url: "https://github.com/Mozia-Platform/mozia-ios.git", from: "1.0.0")` |
+| Android `io.github.mozia-platform:mozia-android` | 1.0.0 | Maven Central: `implementation("io.github.mozia-platform:mozia-android:1.0.0")` |
 | Mozia Cloud | — | coming soon; not available |
 
 The JavaScript and React Native SDKs work with Core 1.0.0 and 1.1.0: 1.1.0 changed no route,
-header or response they use. Earlier releases: [Core 1.0 at a glance](/history/core-1-0).
+header or response they use. The Flutter, iOS and Android SDKs 1.0.0 work with Core 1.0.0 and
+later and were qualified against Core 1.1.0 ([SDK status](/sdks/#verification)). Earlier
+releases: [Core 1.0 at a glance](/history/core-1-0).

@@ -10,7 +10,7 @@ image build, so you do not install them.
 This walkthrough describes **Mozia Core 1.1.0**. There is no published image:
 `docker pull` will not work; the image is built from source below. `@mozia/js` and
 `@mozia/react-native` are on npm at the documented versions, and so is `mozia-cli` 0.2.0;
-Flutter, iOS and Android are not published. See
+the Flutter, iOS and Android SDKs are at 1.0.0. See
 [SDK status](/sdks/) and [Supported features](/guide/features).
 :::
 
