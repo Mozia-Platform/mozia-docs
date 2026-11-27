@@ -28,6 +28,8 @@ from: "0\.1\.0"|io\.mozia:android:	iOS has no release tag; Android has no artifa
 ^\s*(\$ )?(dart|flutter) pub add mozia_flutter	mozia_flutter is not on pub.dev
 /api/broadcasting/auth|private-apps\.\{appId\}	realtime auth is /api/apps/{app}/broadcasting/auth on channel private-realtime.<token>
 @mozia/js\*\* `v0\.2\.0`	the documented JavaScript SDK is 0.3.0
+npm: 0\.1\.0|on npm only at|older\*?\*? 0\.1\.0[;,.]|0\.2\.0 is (pending|not published)|CLI 0\.2\.0\]\(/sdks/cli\) is not	mozia-cli 0.2.0 is on npm (latest)
+the upcoming release|until it is tagged	Core 1.1.0 is released (tag v1.1.0)
 0\.3\.0 is not published|0\.3\.0. is not published|[Nn]ot published to npm yet|npm has only \*\*0\.2\.0\*\*|npm has `@mozia/js` 0\.2\.0	@mozia/js 0.3.0 and @mozia/react-native 0.2.0 are on npm
 Bad request — Invalid input, validation failed	validation failures are 422 VALIDATION_ERROR
 Sanctum \(app (member|admin)\)	no team membership; owner or platform administrator session

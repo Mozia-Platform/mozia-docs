@@ -123,9 +123,9 @@ These are release blockers, not usage problems. They do not affect the code abov
 | | |
 |---|---|
 | pub.dev | not published — `pub.dev/api/packages/mozia_flutter` returns 404 |
-| Declared version | 0.1.0 on `main`; the candidate is 0.2.0 |
-| Licence | Apache-2.0. `main` has **no LICENSE file**, and pub.dev derives the licence from that file, so a publish from `main` today would carry none. The 0.2.0 candidate carries the Apache-2.0 LICENSE. |
-| Metadata URLs | `homepage`, `repository` and `issue_tracker` on `main` point at a repository that does not exist; the candidate points them at `Mozia-Platform/mozia-flutter` |
+| Declared version | 0.2.0 on `main` (unreleased) |
+| Licence | Apache-2.0, with the LICENSE file pub.dev reads |
+| Metadata URLs | `homepage`, `repository` and `issue_tracker` point at `Mozia-Platform/mozia-flutter` |
 
 ## Full API
 
