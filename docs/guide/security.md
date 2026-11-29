@@ -36,7 +36,7 @@ Defaults Core ships with, and the checks that stay your responsibility.
 
 `master_key` **bypasses access rules**: it reads every record regardless of record ACL and
 manages keys, roles, settings and sessions. Create one only for a backend that needs it.
-Every other key reads only records with no `read` grant, which in Core 1.1.1 excludes every
+Every other key reads only records with no `read` grant, which since Core 1.1.1 excludes every
 record an app user created; a backend that must read those needs the master key
 ([What a key reads](/api/keys#what-a-key-reads)).
 What each type may do is listed under [Keys](/api/keys#types).
@@ -103,7 +103,7 @@ keys you do not use; Core 1.0.x created eight with every app.
 
 Core enforces who the caller is, the collection grants, record ACLs, hidden fields and rate
 limits. It does not run your business rules: Cloud Code is disabled, there are no outbound
-webhooks, and in Core 1.1.1:
+webhooks, and in Core 1.1.2:
 
 - **Signup is open.** Anyone who knows the app id can create an app user; there is no
   switch or allow-list, and email verification is not required to sign in or act. A grant
@@ -143,7 +143,7 @@ Limits to plan for:
   writable by its creator.
 - A key write leaves `created_by` empty, so readers trust the author field only because no
   client can write the collection.
-- In Core 1.1.1 a key other than `master_key` reads only records with no `read` grant
+- Since Core 1.1.1 a key other than `master_key` reads only records with no `read` grant
   ([What a key reads](/api/keys#what-a-key-reads)). A backend that must read or list the
   records it wrote with read grants needs the master key, which also manages keys and can
   delete the app: keep it on your server only.

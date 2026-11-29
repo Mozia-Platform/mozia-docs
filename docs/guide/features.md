@@ -24,7 +24,7 @@ the API and still be excluded here; this page, not the route table, is the contr
 | Feature | Limitation |
 | --- | --- |
 | [Realtime](/guide/realtime) | Best effort, at most once; events during a transport outage are lost |
-| Search (`/api/apps/{app}/search`) | Substring match over a record's JSON data, not full-text search; scans the app's records. On for every app, no per-app switch, no SDK rate limit in 1.1.1 |
+| Search (`/api/apps/{app}/search`) | Substring match over a record's JSON data, not full-text search; scans the app's records. On for every app, no per-app switch. Since 1.1.2 it shares the records routes' SDK rate limit and returns full pages with an exact `meta.total` |
 
 ## Excluded from Mozia Core
 
@@ -53,6 +53,6 @@ is reached. The client SDKs therefore do not offer these features: their `push` 
 
 ## Platform support
 
-PostgreSQL 16 is the Core 1.0 and 1.1 target; Core 1.0.0, 1.1.0 and 1.1.1 were qualified
-on it with PHP 8.2 and 8.4. See
+PostgreSQL 16 is the Core 1.0 and 1.1 target; Core 1.0.0, 1.1.0, 1.1.1 and 1.1.2 were
+qualified on it with PHP 8.2 and 8.4. See
 [Compatibility](/guide/compatibility).

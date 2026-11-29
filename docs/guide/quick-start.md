@@ -6,8 +6,8 @@ uploaded file and a deployment check.
 You need **Docker**, **git**, `curl` and `python3`. PHP, Composer and Node run inside the
 image build, so you do not install them.
 
-::: info Core 1.1.1
-This walkthrough describes **Mozia Core 1.1.1**. There is no published image:
+::: info Core 1.1.2
+This walkthrough describes **Mozia Core 1.1.2**. There is no published image:
 `docker pull` will not work; the image is built from source below. `@mozia/js` and
 `@mozia/react-native` are on npm at the documented versions, and so is `mozia-cli` 0.2.0;
 Flutter, iOS and Android are not published. See
@@ -22,7 +22,7 @@ client were not — see [Compatibility](/guide/compatibility).
 ## 1. Build the image
 
 ```bash
-git clone --branch v1.1.1 https://github.com/Mozia-Platform/mozia-core.git mozia-core
+git clone --branch v1.1.2 https://github.com/Mozia-Platform/mozia-core.git mozia-core
 cd mozia-core
 
 docker build --file Dockerfile --tag mozia-core:local .

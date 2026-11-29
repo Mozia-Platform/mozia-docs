@@ -1,12 +1,11 @@
 # Known limitations
 
-Limits of Core 1.1.1 that you should plan around. Excluded features
+Limits of Core 1.1.2 that you should plan around. Excluded features
 are listed under [Supported features](/guide/features#excluded-from-mozia-core).
 
 ## Platform
 
-- **PostgreSQL 16 is the only supported engine**, in Core 1.1.1 and in Core 1.1.2 (not yet
-  released). MySQL and MariaDB are not yet supported; support is planned for Core 1.2.0.
+- **PostgreSQL 16 is the only supported engine** in Core 1.1.2. MySQL and MariaDB are not yet supported; support is planned for Core 1.2.0.
   Core 1.0.0 was qualified on PostgreSQL 16 with PHP 8.2 and 8.4. Other PostgreSQL majors work but are not qualified;
   `mozia:deployment-check` warns on them. PHP 8.3 (the Docker image's version) is not
   separately tested.
@@ -26,26 +25,27 @@ are listed under [Supported features](/guide/features#excluded-from-mozia-core).
   2-second limit per query.
 - **Cursors are not signed** and do not record the filter. Reuse a cursor only with the same
   `where` and `order`. A misused cursor never reveals records the caller may not read.
-- **Search** is a substring match over record JSON (keys included), not full-text. It is on
-  for every app, with no per-app switch, and in 1.1.1 it has no SDK rate limit: put an edge
-  limit in front of `GET /api/apps/{app}/search`.
+- **Search** is a substring match over record JSON (keys included), not full-text, with no
+  ranking or index. It is on for every app, with no per-app switch. Since 1.1.2 it shares the
+  records routes' SDK rate limit. Records with hidden fields cost more to match, and a
+  dotted or malformed hidden-field entry can hide more from search than from the record
+  body.
 - **No concurrency control.** No record version, ETag or `If-Match`, no atomic increment, no
   batch API, no multi-record transaction and no unique constraint on `data` fields. Two
-  concurrent updates to one record can lose one of them. In Core 1.1.2 (not yet released)
-  concurrent updates of different keys both survive; two updates of the same key, or of
-  the ACL, still end with the later one.
+  concurrent updates of the same key, or of the ACL (which is replaced whole), end with the
+  later one. Since 1.1.2 concurrent updates of different keys both survive.
 - **No server-only or immutable fields.** Core sets only `created_by`, `created_at` and
   `updated_at`; every value in `data` is what the writing client sent.
-- **Relations are not enforced on delete.** Deleting a record leaves relation ids that point
-  to it in place. An `on_delete` value in a schema is accepted and stored but has no effect.
-  In Core 1.1.2 (not yet released) every stored rule is enforced as restrict (`409
-  RELATION_DELETE_RESTRICTED`), new rules are refused, and nothing is cascaded or cleared.
-- **Objects with numeric keys come back as lists over REST.** In Core 1.1.1 a record `data`
-  object whose keys are all numeric, at any depth, reaches REST clients as a renumbered
-  list, and `data` is `[]` when every field is hidden from the caller. In Core 1.1.2 (not
-  yet released) only objects whose keys are exactly `"0"` … `"n-1"`, and `{}`, are still
-  lists ([Response shapes](/api/records#response-shapes)). Use non-numeric keys (for
-  example `"k0"`).
+- **Relations are never cascaded or cleared.** Since 1.1.2 every stored `on_delete` rule is
+  enforced as restrict (`409 RELATION_DELETE_RESTRICTED`) and new or changed rules are
+  refused with `422`; a relation field without a rule leaves dangling ids when its target
+  is deleted. Relations to `app_users` are not enforced, and the reference check is not
+  indexed.
+- **Objects with keys `"0"` … `"n-1"`, and `{}`, come back as lists.** In record `data`, at
+  any depth, such an object is stored and returned as the list of its values, and `data`
+  is `[]` when every field is hidden from the caller
+  ([Response shapes](/api/records#response-shapes)). Other numeric keys are kept since
+  1.1.2. Use non-numeric keys (for example `"k0"`).
 
 ## Files
 

@@ -9,7 +9,7 @@ API route answers `404` (`DEVTOOLS_DISABLED`). When on, each route still needs t
 DevTools are on in production. Leave them off on a production installation.
 :::
 
-::: info Core 1.1.2 (not yet released)
+::: info Access to DevTools data (since Core 1.1.2)
 No key type reaches DevTools; they are for Dashboard members only. Record diagnostics also
 need `records.read`, and the event log also needs `analytics.read`. The request log, the API
 Debugger and replay show method, endpoint, status, duration, client address and redacted

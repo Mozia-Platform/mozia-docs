@@ -8,7 +8,7 @@
 | PHP | **8.2 or newer** (`composer.json`: `^8.2`). The Docker image ships 8.3. The Core 1.0.0 test suite passes on 8.2 and 8.4. |
 | PHP extensions | `pdo_pgsql`, `pgsql`, `mbstring`, `zip`, `intl`, `bcmath`, `pcntl`, `opcache`; `redis` when Redis is the cache or queue |
 | Build tools | Composer 2; Node.js and npm to build the dashboard assets |
-| Installation | **Fresh installations** are the qualified path. Upgrading an earlier build is possible but not certified, and upgrading to 1.1.1 requires a legacy ACL audit first; see [Operations](/guide/operations#upgrades). |
+| Installation | **Fresh installations** are the qualified path. Upgrading an earlier build is possible but not certified; upgrading from 1.1.0 or earlier requires a legacy ACL audit first, and 1.1.2 enforces stored relation delete rules; see [Operations](/guide/operations#upgrades). |
 
 ## Docker
 

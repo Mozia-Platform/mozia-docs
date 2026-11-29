@@ -92,6 +92,34 @@ To end the older CLI sessions sooner, run
 `--days=0` expires them all immediately. You might do this because those tokens could have
 been obtained with a password alone.
 
+### Upgrading to 1.1.2
+
+Core 1.1.2 adds no migrations, no dependencies and no settings, but some answers change on
+purpose ([Compatibility](/guide/compatibility#core-1-1-2)). Before upgrading:
+
+- **From 1.1.0 or earlier**, run the legacy ACL audit first
+  ([below](#upgrading-to-1-1-1-legacy-acl-audit)).
+- **Review relation delete rules.** The Dashboard saved `restrict` on every relation it
+  created, and 1.1.2 enforces every stored `on_delete` rule as restrict: a delete that
+  succeeded on 1.1.1 can answer `409 RELATION_DELETE_RESTRICTED`. Remove the rules you do
+  not want (removing a rule removes the protection).
+- **Check your client SDKs.** The Android and Flutter SDK 1.0.0 do not handle responses
+  1.1.2 sends; fixed releases are pending release ([SDK status](/sdks/#core-1-1-2)).
+- **Do not run `php artisan cache:clear`.** No cache action is needed. If you cache
+  configuration or routes, run `php artisan config:cache` and `php artisan route:cache`
+  again after deploying.
+- **Rotate `APP_KEY` only with the old key in `APP_PREVIOUS_KEYS`.** Since 1.1.2 an app
+  whose enabled rate-limit plugin setting no longer decrypts answers `500` to every
+  authenticated SDK request, rather than run without its configured limit. To recover,
+  put the old key back, or delete the app's rate-limit setting
+  (`DELETE /api/apps/{app}/plugins/rate-limit`) and enable it again with a new value.
+- **Custom Dashboard roles** need `analytics.read` for analytics and `records.read` and
+  `analytics.read` for DevTools diagnostics and the event log. Master keys, and DevTools
+  logged bodies, are now limited to the owner, the system Admin role (slug `admin`) and
+  super admins.
+
+The full list of changes is the repository's `docs/operations/RELEASE_NOTES_1.1.2.md`.
+
 ### Upgrading to 1.1.1: legacy ACL audit
 
 From 1.1.0, Core 1.1.1 adds no migrations and changes no dependencies, but it changes

@@ -113,12 +113,12 @@ other way. They are *restrictions*, not grants: a legacy `users` entry there sti
 is over-redaction, never over-exposure.
 :::
 
-A hidden field is also removed from search matching, and an `app_users` relation pulled in with
-`?include=` returns only `name` to app-user sessions and public keys; `email` goes only to
-secret and master keys and to dashboard members allowed to read the app's users. In Core 1.1.2
-(not yet released) app-user sessions and public keys get no name either: every included app
-user other than the caller's own entry is `{id, app_id, data: {}, created_at: null,
-updated_at: null}`, whether the id exists or not
+A hidden field is also removed from search matching. An `app_users` relation pulled in with
+`?include=` gives app-user sessions and public keys only
+`{id, app_id, data: {}, created_at: null, updated_at: null}` for every app user other than
+the caller's own entry, whether the id exists or not (since Core 1.1.2; 1.1.1 returned the
+`name`). `name` goes to secret and master keys and to dashboard members, and `email` only to
+secret and master keys and to dashboard members allowed to read the app's users
 ([Response shapes](/api/records#response-shapes)).
 
 **Roles** are defined per app (for example `admin`, `editor`, `viewer`) and are **dashboard

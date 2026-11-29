@@ -86,12 +86,11 @@ No SDK is marked stable. Passing unit tests was not treated as sufficient for th
 
 ## Core 1.1.2
 
-Core 1.1.2 is **not yet released**. It sends two response shapes that not every SDK
-handles:
+Core 1.1.2, the current release, sends two response shapes that not every SDK handles:
 
 - **The write receipt:** a create or update of a record the caller may not read afterwards
   returns `{id, app_id, collection_id, readable: false, created_at, updated_at}` with no
-  `data` ([Write responses](/api/records#write-responses-core-1-1-2)).
+  `data` ([Write responses](/api/records#write-responses)).
 - **List-shaped `data`:** `[]` when every field is hidden from the caller, and a list for an
   object whose keys are exactly `"0"` … `"n-1"` ([Response shapes](/api/records#response-shapes)).
   This is not new, but 1.1.2 makes it documented behaviour.
@@ -103,10 +102,10 @@ candidates and are being updated. Against Core 1.1.2:
 
 | SDK | Status | Fix |
 | --- | --- | --- |
-| Android 1.0.0 | **Crashes** on a receipt (`NullPointerException` on `record.data`); a non-empty list `data` fails the call and a whole query page | **Must be fixed before the public launch.** A fixed Android release is **pending**; its version number is announced with the release |
-| Flutter 1.0.0 | **Throws** a Dart `TypeError` on any list `data`, failing a whole query page; a receipt decodes as an empty record | **Must be fixed before the public launch.** A fixed Flutter release is **pending**; its version number is announced with the release |
-| `@mozia/js` 0.3.0, `@mozia/react-native` 0.2.0 | pass the receipt and list `data` through, but the types declare `data` as always present | the next `@mozia/js` and `@mozia/react-native` releases, **pending** (breaking type change) |
-| iOS 1.0.0 | decodes the receipt as an empty record; a non-empty list `data` is silently lost | lower priority; the next iOS release, **pending** |
+| Android 1.0.0 | **Crashes** on a receipt (`NullPointerException` on `record.data`); a non-empty list `data` fails the call and a whole query page | **Must be fixed before the public launch.** A fixed Android release is **pending release**; its version number is announced with the release |
+| Flutter 1.0.0 | **Throws** a Dart `TypeError` on any list `data`, failing a whole query page; a receipt decodes as an empty record | **Must be fixed before the public launch.** A fixed Flutter release is **pending release**; its version number is announced with the release |
+| `@mozia/js` 0.3.0, `@mozia/react-native` 0.2.0 | pass the receipt and list `data` through, but the types declare `data` as always present | the next `@mozia/js` and `@mozia/react-native` releases, **pending release** (breaking type change) |
+| iOS 1.0.0 | decodes the receipt as an empty record; a non-empty list `data` is silently lost | lower priority; the next iOS release, **pending release** |
 | CLI 0.2.0 | prints responses as received | none needed |
 
 None of the fixed releases has been published or verified against Core 1.1.2. Until they

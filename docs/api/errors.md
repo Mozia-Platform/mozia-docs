@@ -23,7 +23,7 @@ These are the codes the application emits.
 | `403` | `FORBIDDEN` | Authenticated, but not permitted |
 | `404` | `NOT_FOUND` | Missing — **or** no grant; see below |
 | `409` | `CONFLICT` | The request conflicts with the current state, for example rotating a key that is already revoked or rotated |
-| `409` | `RELATION_DELETE_RESTRICTED` | Core 1.1.2 (not yet released): a record or collection delete refused because live records still reference it through a relation with a stored `on_delete` rule ([Records](/api/records#delete)) |
+| `409` | `RELATION_DELETE_RESTRICTED` | Since Core 1.1.2: a record or collection delete refused because live records still reference it through a relation with a stored `on_delete` rule ([Records](/api/records#delete)) |
 | `413` | `PAYLOAD_TOO_LARGE` | Request body over 64 MiB (the supported file limit is 50 MiB) |
 | `422` | `VALIDATION_ERROR` | Field missing or malformed; also invalid cursors, `$regex` limits, and a file over 50 MiB |
 | `429` | `RATE_LIMIT` | Too many requests |

@@ -17,12 +17,12 @@ All four routes, the listing included, require the **`keys.manage`** permission 
 dashboard user: the app owner and the Admin role have it. Other members get `403` and do
 not see key names or hints.
 
-## Managing keys (Core 1.1.2)
+## Managing keys
 
-::: info Core 1.1.2 (not yet released)
-Core 1.1.x does not include team membership management; an app is managed by its owner and
-platform super admins. The role rules below apply to member records if they exist (for
-example, created directly in the database), and are enforced as described.
+These rules apply since Core 1.1.2. Core 1.1.x does not include team membership
+management; an app is managed by its owner and platform super admins. The role rules below
+apply to member records if they exist (for example, created directly in the database), and
+are enforced as described.
 
 **Master keys.** A Dashboard member (the Dashboard, a Dashboard session or Sanctum token,
 the CLI) needs `keys.manage` for every key route, and to create, rotate or revoke a
@@ -46,7 +46,6 @@ the owner keeps them.
   that never expires and is refused. Rotation copies the old key's type, scopes and expiry.
 
 Each refusal is `403 FORBIDDEN`. Listing keys is unchanged.
-:::
 
 ## Keys a new app gets
 
@@ -129,20 +128,19 @@ A key first passes the **collection gate**, then the **record ACL**.
 "No `read` grant" means the record has no ACL, or an ACL without a `read` entry.
 `read.public: true` **is** a grant, so a record marked public is not returned to public or
 other non-master keys by show, listing, search or `?include=`. Their realtime
-subscriptions do receive such records, a known inconsistency in Core 1.1.1.
+subscriptions do receive such records, a known inconsistency in Core 1.1.2.
 
 Since Core 1.1.1, every record an app user creates is stored with a `read` grant
 (owner-only when the client sends no ACL). Non-master keys therefore get `404` for **every
-record an app user created**, and their listings leave such records out. In 1.1.1 only the
+record an app user created**, and their listings leave such records out. Only the
 master key reads them. Records your backend writes with a key keep the ACL it sends; with
 no `read` grant they are readable by every key and by every app user the collection lets
 read.
 
 **Writes are not limited the same way.** A key holding `records.update` or
-`records.delete` may update or delete **any** record of the app, whatever its ACL. In Core
-1.1.1 the update response returns the full record; Core 1.1.2 (not yet released) returns a
-receipt instead when the key may not read the record
-([Write responses](/api/records#write-responses-core-1-1-2)). A record written with a key
+`records.delete` may update or delete **any** record of the app, whatever its ACL. Since Core
+1.1.2 the write response is a receipt when the key may not read the record
+([Write responses](/api/records#write-responses)). A record written with a key
 has no app-user owner (`created_by` is empty), and a key cannot act on behalf of an app
 user.
 

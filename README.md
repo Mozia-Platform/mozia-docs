@@ -15,7 +15,7 @@
 
 This repository is the **single source** of Mozia's public documentation: guides, the API
 reference, SDK and CLI pages, DevTools, architecture and examples. It describes **Mozia Core
-1.1.1**, the current release.
+1.1.2**, the current release.
 
 Mozia Core keeps only its operator runbooks and the documentation its tests read (for example
 the tested install guide, [`docs/GETTING_STARTED.md`](https://github.com/Mozia-Platform/mozia-core/blob/main/docs/GETTING_STARTED.md));
