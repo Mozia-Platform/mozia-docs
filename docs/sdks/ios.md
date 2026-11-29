@@ -104,8 +104,9 @@ transport refuses the subscription with `503 REALTIME_UNAVAILABLE`. See
 
 ## Push and functions
 
-Not available to a client app. Mozia Core serves them only to a server key, and the SDK
-must never hold one. In the 0.2.0 candidate, `push` and `functions` are deprecated and
+Not available to a client app. Mozia Core serves push only to a server key (where it
+answers `501`) and functions only to a dashboard session, and the SDK must never hold
+either. In the 0.2.0 candidate, `push` and `functions` are deprecated and
 fail **locally, without a request**, with `MoziaError` code `CLIENT_UNSUPPORTED` and no
 HTTP status.
 

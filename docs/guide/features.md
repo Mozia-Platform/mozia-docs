@@ -33,7 +33,9 @@ Details, including what the SDKs and the CLI do: [Not included in Mozia Core 1.1
 | Feature | What the API does |
 | --- | --- |
 | Push notifications | `push/send` answers `501 PUSH_UNAVAILABLE`; nothing is queued. Device installations still register, with a server key. |
-| Cloud Code (functions, hooks) | Creating, activating or invoking answers `503 CLOUD_CODE_DISABLED`. Listing, deleting and deactivating still work. |
+| Cloud Code (functions, hooks) | Creating, activating or invoking answers `503 CLOUD_CODE_DISABLED`. Listing, deleting and deactivating still work, from a dashboard session. A hook left active by an earlier release makes writes to its collection fail with `503 CLOUD_CODE_DISABLED` until it is deactivated. |
+| Outbound webhooks | Not included. The `webhook_key` key type authorizes nothing. |
+| App-user roles or groups | Not included. ACL `roles` entries name dashboard roles; for app users they grant nothing ([ACL](/guide/concepts#acl-and-roles)). |
 | Payments (Stripe plugin) | Off unless `MOZIA_PAYMENTS_ENABLED=true`. Not supported even when enabled. |
 | Billing, quotas, hosted mode | Not part of Core; inert unless a hosted deployment enables them |
 | Moving existing records into per-collection partitions | Collections created before 1.1.0 keep their records in the default partition; see [Operations](/guide/operations#partitioning) |
@@ -41,8 +43,10 @@ Details, including what the SDKs and the CLI do: [Not included in Mozia Core 1.1
 | MySQL, MariaDB, SQLite | Not supported in production ([Compatibility](/guide/compatibility)) |
 | Upgrades from pre-1.0 builds | Possible but not certified ([Operations](/guide/operations#upgrades)) |
 
-Push, cloud functions, hooks and device installations are served only to a server key
-(`X-Mozia-Api-Key`) or a dashboard session. A request carrying only an app key
+Push and device installations are served only to a server key (`X-Mozia-Api-Key`) whose
+type allows the route, or to a dashboard session. Cloud functions and hooks are served to a
+dashboard session only: no key type holds the Cloud Code capabilities, so every key, the
+master key included, is refused with `403 FORBIDDEN`. A request carrying only an app key
 (`X-Mozia-App-Key`) is refused with `401 UNAUTHENTICATED` before the `501`/`503` above
 is reached. The client SDKs therefore do not offer these features: their `push` and
 `functions` methods fail locally with `CLIENT_UNSUPPORTED` ([SDK status](/sdks/)).

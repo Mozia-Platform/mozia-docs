@@ -27,7 +27,7 @@ These are the codes the application emits.
 | `429` | `RATE_LIMIT` | Too many requests |
 | `429` | `QUOTA_EXCEEDED` | A quota ceiling was hit (hosted deployments only) |
 | `501` | `PUSH_UNAVAILABLE` | Push is not available in Mozia Core; nothing was queued |
-| `503` | `CLOUD_CODE_DISABLED` | Cloud Code is not available in Mozia Core |
+| `503` | `CLOUD_CODE_DISABLED` | Cloud Code is not available in Mozia Core; also returned for a record write to a collection that still has an active hook from an earlier release |
 | `503` | `REALTIME_UNAVAILABLE` | No realtime transport configured |
 | `503` | `SERVICE_UNAVAILABLE` | A dependency is unavailable |
 | `404` | `DEVTOOLS_DISABLED` | Developer tooling is off in this environment |

@@ -35,10 +35,11 @@ the REST API is the supported interface.
 
 ### Push, functions and installations
 
-Mozia Core serves push, cloud functions, hooks and device installations **only** to a
-caller holding a server key (`X-Mozia-Api-Key`) or a dashboard session — never to an
-app key. Even then, `push/send` answers `501 PUSH_UNAVAILABLE` and creating, activating
-or invoking a function answers `503 CLOUD_CODE_DISABLED`
+Mozia Core serves push and device installations **only** to a caller holding a server
+key (`X-Mozia-Api-Key`) or a dashboard session, and cloud functions and hooks only to a
+dashboard session (no key type, not even the master key, may manage or invoke them) —
+never to an app key. Even then, `push/send` answers `501 PUSH_UNAVAILABLE` and creating,
+activating or invoking a function answers `503 CLOUD_CODE_DISABLED`
 ([Supported features](/guide/features)).
 
 A client app must never hold a server key, so the client SDKs (JavaScript, React
