@@ -2,8 +2,9 @@
 
 ::: warning Beta
 Realtime is **Beta** in Mozia Core 1.1. Delivery is **best effort and at most once**: an event
-can be lost, and is never delivered twice. Build on it for live updates, not as a source of
-truth — reload from the API when a client reconnects.
+can be lost, and is never delivered twice, and events carry no ordering guarantee. Build on it
+for live updates, not as a source of truth — query the API when a subscription becomes ready
+and again whenever a client reconnects, and apply events idempotently by record id.
 :::
 
 ## Architecture
