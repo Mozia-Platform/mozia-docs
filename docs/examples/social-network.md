@@ -6,12 +6,25 @@
 - Open each collection to app users first (`mozia collections permissions … --app-user`),
   or every call returns 404.
 - A record an app user creates is readable and writable **only by its creator** unless the
-  create call sets an `acl`. For data others must see, pass
-  `{ acl: { read: { public: true } } }` (or list readers in `acl.read.app_users`) as the
-  fourth argument of `records.create` ([Concepts](/guide/concepts#record-and-field-acls)).
+  create call sets an `acl`; the calls below send none, so as written nobody else sees
+  these records, in queries or in realtime. For data others must see, pass
+  `{ acl: { read: { public: true } } }` (every signed-in app user the collection lets read,
+  which with open signup means anyone who signs up; not public keys) or list readers in
+  `acl.read.app_users`, as the fourth argument of `records.create`
+  ([Concepts](/guide/concepts#record-and-field-acls)).
 - `*Id` values are numeric collection ids; `livequery.subscribe` takes the collection
   name. Realtime is **Beta** and needs `reverbKey`, `reverbHost`, `reverbPort` and
   `reverbSecure` in the client config.
+:::
+
+::: warning Not enforced by Core
+This example is a sketch, not a secure design. Fields such as `user_id`, `author_id` and
+`created_at` inside `data` are **whatever the client sends**: any app user can claim to be
+someone else. Core sets only `created_by`, `created_at` and `updated_at` itself, and does
+not show `created_by` to other readers. Do not name a `data` field `created_by`. Core has no
+atomic increments or transactions, so concurrent updates to one record can lose writes.
+Where authorship, totals or counts must be trusted, write those records from your own
+backend ([Trusted backend pattern](/guide/security#trusted-backend-pattern)).
 :::
 
 Build a social backend: users, posts, likes, comments, follows. Realtime for new posts, likes, and notifications.
@@ -91,12 +104,13 @@ await mozia.records.create(appId, likesId, {
   user_id: userId,
   created_at: new Date().toISOString(),
 });
-
-// Increment likes_count with a patch (cloud hooks are not available in Mozia Core)
-await mozia.records.patch(appId, postsId, post.id, {
-  likes_count: post.data.likes_count + 1,
-});
 ```
+
+Do not keep `likes_count` up to date from the client. Core has no atomic increment, so two
+likes at the same moment can overwrite each other, and a post the liker did not create is
+not writable by them (`404`) unless its ACL lists them in `acl.write.app_users`. Count the
+`likes` records for the post instead (`records.query` with `where: { post_id: post.id }`),
+or maintain the counter from your own backend.
 
 ## Add comment
 
