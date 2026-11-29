@@ -185,3 +185,22 @@ header or response they use. 1.1.1 includes no SDK change; each of its changes r
 client as a status code and error body that already existed in 1.1.0, but the SDKs were not
 re-verified against 1.1.1. Core 1.1.2 **does** need SDK changes: see
 [SDK status](/sdks/#core-1-1-2). Earlier releases: [Core 1.0 at a glance](/history/core-1-0).
+
+## Versioning policy
+
+<!-- DRAFT: owner decision of 2026-11-29 (the multi-database release stays 1.2.0). Review the wording before this page is published. -->
+
+Mozia Core is versioned `major.minor.patch`. Core, the CLI and each SDK have independent
+version numbers.
+
+- **Patch releases** fix defects and security issues. Core 1.1.1 and 1.1.2 were patch
+  releases that changed some answers on purpose to close security and correctness issues;
+  their release notes list each change, with how to keep the old behaviour where that is
+  possible.
+- **Minor releases before the public launch may change query and search semantics:** what
+  search matches, which `$regex` patterns are accepted and what they match, and how strings
+  sort and compare. Each such change is listed first in that release's notes, under
+  "Breaking behaviour changes", with a before and after example and what to do. The planned
+  Core 1.2.0 (not yet released) is such a release.
+- **After the public launch,** a change to query or search semantics requires a major
+  version.
