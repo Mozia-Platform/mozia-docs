@@ -10,7 +10,8 @@ Defaults Core ships with, and the checks that stay your responsibility.
   `MOZIA_REGISTRATION_ENABLED=true`.
 - **Collections closed.** A new collection grants nothing to app users or public keys, and
   a refused request answers `404` so the collection's existence is not disclosed.
-- **Public keys are read-only,** and only where a collection grants public read.
+- **Public keys are read-only,** and only where a collection grants public read. There they
+  read only records with no `read` grant, so never a record an app user created.
 - **Keys are stored as hashes and shown once.** A new app gets one public key and no
   secret key unless you ask for one ([App keys](#app-keys)).
 - **CLI login is held to the Dashboard's rules.** An account with two-factor authentication
@@ -31,10 +32,13 @@ Defaults Core ships with, and the checks that stay your responsibility.
 | Kind | Types | Where it belongs |
 | --- | --- | --- |
 | **Public** | `client_key`, `javascript_key`, `dotnet_key` | In browsers and mobile apps. Anyone can read it out of the app, so it is not a secret: it identifies the app, and collection grants decide what it may read. It never writes. |
-| **Secret** | `rest_api_key`, `file_key`, `webhook_key`, `master_key` | On your servers only: a secret store or environment variables, never client code. |
+| **Secret** | `rest_api_key`, `write`, `read`, `admin`, `file_key`, `webhook_key`, `master_key` | On your servers only: a secret store or environment variables, never client code. |
 
 `master_key` **bypasses access rules**: it reads every record regardless of record ACL and
 manages keys, roles, settings and sessions. Create one only for a backend that needs it.
+Every other key reads only records with no `read` grant, which in Core 1.1.1 excludes every
+record an app user created; a backend that must read those needs the master key
+([What a key reads](/api/keys#what-a-key-reads)).
 What each type may do is listed under [Keys](/api/keys#types).
 
 ### How keys are issued (Core 1.1.0)

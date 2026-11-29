@@ -160,8 +160,9 @@ manage keys. See [Keys](/api/keys).
 
 ::: danger Never ship a secret key
 `rest_api_key`, `master_key`, `webhook_key` and `file_key` are **server-side only**.
-Anything shipped in a browser bundle or a mobile binary can be read out of it, and these
-types carry write access to every record. See [Keys](/api/keys).
+Anything shipped in a browser bundle or a mobile binary can be read out of it, and
+`rest_api_key` and `master_key` can overwrite or delete every record (`webhook_key`
+authorizes nothing; `file_key` reaches files only). See [Keys](/api/keys).
 :::
 
 ## 8. Create a collection and a record
@@ -190,8 +191,9 @@ A collection is a named schema; each field has a name, a type and whether it is 
 
 ## 9. Create an app user
 
-App users are your application's own users, separate from dashboard accounts. They sign up
-through a **public** key. The field is **`name`** (not `username`), and
+App users are your application's own users, separate from dashboard accounts. Signup and
+login need no key (Core ignores the public key the commands below send); signup is
+open to anyone who knows the app id. The field is **`name`** (not `username`), and
 `password_confirmation` must match `password`:
 
 ```bash

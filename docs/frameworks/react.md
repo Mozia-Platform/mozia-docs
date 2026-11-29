@@ -60,9 +60,10 @@ export default function App() {
     let active = true;
 
     (async () => {
-      // Sign in first. A public key on its own reads only records whose ACL
-      // grants the public; records an app user created are owner-scoped, so
-      // without a session this list comes back empty rather than failing.
+      // Sign in first. A public key on its own reads only records with no
+      // `read` grant (not even `read.public: true`); records an app user created
+      // always carry one, so without a session this list comes back empty
+      // rather than failing.
       const { data } = await mozia.auth.login(APP_ID, {
         email: 'ada@example.test',
         password: 'correct horse battery staple',

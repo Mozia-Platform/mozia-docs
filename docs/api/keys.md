@@ -10,7 +10,8 @@
 Key management is performed with a signed-in dashboard session (**Settings → Security &
 Keys**) or with a `master_key` sent as **`X-Mozia-Api-Key`**. These routes do not read
 `X-Mozia-App-Key`: a request carrying only that header answers `401 UNAUTHENTICATED`, and
-a key type without the `keys.manage` capability (anything but `master_key`) is refused.
+a key type without the `keys.manage` capability (anything but `master_key` and `admin`) is
+refused.
 
 All four routes, the listing included, require the **`keys.manage`** permission for a
 dashboard user: the app owner and the Admin role have it. Other members get `403` and do
@@ -64,17 +65,52 @@ key.
 
 | Type | Secret? | May |
 | --- | --- | --- |
-| `client_key`, `javascript_key`, `dotnet_key` | no | Read collections and records **where the collection grants public read**; app-user signup and login; realtime subscribe. Never write. |
-| `rest_api_key` | **yes** | Read and write collections, records and files; installations; realtime. Reads only records that carry **no read ACL** (an app user's owner-scoped records are not visible to it). Not keys, roles or app settings. |
-| `master_key` | **yes** | Everything `rest_api_key` may, plus app settings, roles, keys and app-user sessions. Reads every record regardless of record ACL: it **bypasses access rules**. |
-| `file_key` | **yes** | Files only |
-| `webhook_key` | **yes** | No API route in Mozia Core |
+| `client_key`, `javascript_key`, `dotnet_key` | no | Read collections and records, only in collections that grant public-key read; realtime subscribe; analytics events. Never write. The three types are identical; the name is a label. |
+| `rest_api_key` | **yes** | Create, read, update and delete collections, records and files; analytics; installations; realtime; `push/send` (which answers `501`). Not keys, roles or app settings. |
+| `write` | **yes** | As `rest_api_key`, without deleting collections or sending push |
+| `read` | **yes** | Read only: app, collections, records, files, analytics, installations; realtime |
+| `admin` | **yes** | Everything `rest_api_key` may, plus app settings and deletion, roles, keys and app-user sessions. Bound by record ACLs on read, like `rest_api_key`. |
+| `master_key` | **yes** | The same routes as `admin`, and it reads every record regardless of record ACL: it **bypasses access rules**. |
+| `file_key` | **yes** | Files only (read, upload, delete) |
+| `webhook_key` | **yes** | Nothing. Core has no outbound webhooks, so this type authorizes no route. |
+
+No key type may manage or invoke Cloud Code, use DevTools, or act as an app user
+(`auth/me` and `auth/logout` need a session token). App-user signup and login need no key.
+A key created with `scopes` holds only the capabilities that are both in its type and in
+its scopes.
 
 Public keys are built into every client and can be read out of it; they identify the app,
 and the collection grants decide what they may read. Secret keys are **server-side only**.
 
-Never ship a secret type in a client binary — it can be read out and carries write access
-to every record in the app.
+Never ship a secret type in a client binary — it can be read out, and `rest_api_key`,
+`write`, `admin` and `master_key` may update or delete any record in the app.
+
+## What a key reads
+
+A key first passes the **collection gate**, then the **record ACL**.
+
+| Key | Collections | Records it reads |
+| --- | --- | --- |
+| Public key (`client_key`, `javascript_key`, `dotnet_key`) | only collections whose `public_key_permissions.read` is `true` | only records whose ACL has **no `read` grant** |
+| Any other non-master key (`rest_api_key`, `write`, `read`, `admin`) | every collection of the app | only records whose ACL has **no `read` grant** |
+| `master_key` | every collection | **every record**, whatever its ACL |
+
+"No `read` grant" means the record has no ACL, or an ACL without a `read` entry.
+`read.public: true` **is** a grant, so a record marked public is not returned to public or
+other non-master keys by show, listing, search or `?include=`. Their realtime
+subscriptions do receive such records, a known inconsistency in Core 1.1.1.
+
+Since Core 1.1.1, every record an app user creates is stored with a `read` grant
+(owner-only when the client sends no ACL). Non-master keys therefore get `404` for **every
+record an app user created**, and their listings leave such records out. In 1.1.1 only the
+master key reads them. Records your backend writes with a key keep the ACL it sends; with
+no `read` grant they are readable by every key and by every app user the collection lets
+read.
+
+**Writes are not limited the same way.** A key holding `records.update` or
+`records.delete` may update or delete **any** record of the app, whatever its ACL, and the
+update response returns the full record. A record written with a key has no app-user owner
+(`created_by` is empty), and a key cannot act on behalf of an app user.
 
 An `application_id` entry, which apps created before Core 1.1.0 have, is an identifier,
 not a credential. It cannot be revoked or rotated (`422`).
