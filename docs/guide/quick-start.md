@@ -6,8 +6,8 @@ uploaded file and a deployment check.
 You need **Docker**, **git**, `curl` and `python3`. PHP, Composer and Node run inside the
 image build, so you do not install them.
 
-::: info Core 1.1.0
-This walkthrough describes **Mozia Core 1.1.0**. There is no published image:
+::: info Core 1.1.1
+This walkthrough describes **Mozia Core 1.1.1**. There is no published image:
 `docker pull` will not work; the image is built from source below. `@mozia/js` and
 `@mozia/react-native` are on npm at the documented versions, and so is `mozia-cli` 0.2.0;
 Flutter, iOS and Android are not published. See
@@ -22,7 +22,7 @@ client were not — see [Compatibility](/guide/compatibility).
 ## 1. Build the image
 
 ```bash
-git clone --branch v1.1.0 https://github.com/Mozia-Platform/mozia-core.git mozia-core
+git clone --branch v1.1.1 https://github.com/Mozia-Platform/mozia-core.git mozia-core
 cd mozia-core
 
 docker build --file Dockerfile --tag mozia-core:local .
@@ -34,7 +34,7 @@ one queue worker per queue (`default`, `realtime`) and the scheduler.
 
 ## 2. Start PostgreSQL 16
 
-PostgreSQL 16 is the engine Core 1.0 targets and the one Core 1.0.0 was qualified on.
+PostgreSQL 16 is the engine Core 1.0 and 1.1 target and the one each release was qualified on.
 
 ```bash
 docker network create mozia-net

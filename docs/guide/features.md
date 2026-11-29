@@ -53,6 +53,6 @@ is reached. The client SDKs therefore do not offer these features: their `push` 
 
 ## Platform support
 
-PostgreSQL 16 is the Core 1.0 target; Core 1.0.0 was qualified on it with PHP 8.2
-and 8.4. See
+PostgreSQL 16 is the Core 1.0 and 1.1 target; Core 1.0.0, 1.1.0 and 1.1.1 were qualified
+on it with PHP 8.2 and 8.4. See
 [Compatibility](/guide/compatibility).

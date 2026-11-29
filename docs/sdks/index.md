@@ -76,7 +76,7 @@ app key, host, port and TLS flag of your deployment; there is no safe default.
 | Flutter (0.2.0, not published) | ✅ 50 tests | not yet verified against 1.1 | not verified |
 | iOS (0.2.0, not published) | ✅ in CI | pending | simulator and device pending |
 | Android (0.2.0, not published) | ✅ in CI | pending | emulator and device pending |
-| CLI (0.2.0, npm publication pending) | ✅ 213 tests, Node 20/22/24 and Windows | ✅ live suite against Core 1.0.0 | n/a |
+| CLI (npm 0.2.0) | ✅ 213 tests, Node 20/22/24 and Windows | ✅ live suite against Core 1.0.0 | n/a |
 
 Earlier live, simulator and emulator runs were made against a pre-1.0 Core on
 PostgreSQL 18.3. They showed transport and decoding at the time, but they are not

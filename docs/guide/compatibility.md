@@ -1,6 +1,6 @@
 # Compatibility
 
-What Mozia Core targets (the current release is 1.1.0), what has actually been verified, and what is not implemented.
+What Mozia Core targets (the current release is 1.1.1), what has actually been verified, and what is not implemented.
 
 ## Database engines
 
@@ -58,10 +58,33 @@ is **off** unless `MOZIA_PAYMENTS_ENABLED=true`, and it is not supported in Mozi
 
 ## Release status
 
-This documentation describes Mozia Core **1.1.0**, which builds on **1.0.0**, the first
-stable release. 1.1.0 is the current release and the one these pages target; its source is the
-`v1.1.0` tag of the Core repository. Statements about qualification and verification on these pages refer to
-1.0.0 unless they name 1.1.0. Core 1.1.0 adds:
+This documentation describes Mozia Core **1.1.1**, a security and correctness release on top
+of **1.1.0**, which builds on **1.0.0**, the first stable release. 1.1.1 is the current release
+and the one these pages target; its source is the `v1.1.1` tag of the Core repository.
+Statements about qualification and verification on these pages refer to 1.0.0 unless they
+name 1.1.0 or 1.1.1.
+
+Core 1.1.1 has no database migrations and no dependency changes. Some answers change on
+purpose:
+
+- a record an app user creates with an ACL that names no reader gets the owner-only read
+  grant, and an app-user update that sends `acl: null` or an ACL without `read` gets `422`
+  (F4);
+- SDK rate limits count per app user or key, with an app-wide ceiling, and requests that
+  fail authentication are counted per client address (F5);
+- app-user writes are authorized before they are validated, and a relation to a record the
+  app user cannot read gets the same `422` as a missing one (F6);
+- public keys no longer receive `created_by`, `acl` or `is_owner` (N1), nor any field that a
+  record's ACL hides from anyone (N4);
+- realtime no longer drops a second write to a record in the same second (N3);
+- a field with `"required": true` refuses `null`, `""` and whitespace (#26).
+
+Upgrading from 1.1.0 needs a legacy ACL audit first ([Operations](/guide/operations#upgrading-to-1-1-1-legacy-acl-audit)).
+Core 1.1.1 was qualified on CircleCI: the backend suite on PHP 8.2 and 8.4 with PostgreSQL 16,
+the extended release gates (installation, upgrade, backup and restore, queue, realtime, Docker
+and end-to-end) and the Mozia Examples security suite.
+
+Core 1.1.0 added:
 
 - one-time key provisioning: one public key per new app, secret keys only on request,
   values stored as hashes and shown once ([Keys](/api/keys));
@@ -96,7 +119,7 @@ Core, the CLI and each SDK have **independent** version numbers.
 
 | Component | Version for Core 1.1 | Where to get it |
 | --- | --- | --- |
-| Mozia Core | 1.1.0 | source; build the Docker image locally (no published image) |
+| Mozia Core | 1.1.1 | source; build the Docker image locally (no published image) |
 | CLI `mozia-cli` | 0.2.0 | `npm install -g mozia-cli@0.2.0` |
 | JavaScript `@mozia/js` | 0.3.0 | `npm install @mozia/js@^0.3.0` |
 | React Native `@mozia/react-native` | 0.2.0 | `npm install @mozia/react-native@^0.2.0` (with `@mozia/js` 0.3.0) |
@@ -106,4 +129,6 @@ Core, the CLI and each SDK have **independent** version numbers.
 | Mozia Cloud | — | coming soon; not available |
 
 The JavaScript and React Native SDKs work with Core 1.0.0 and 1.1.0: 1.1.0 changed no route,
-header or response they use. Earlier releases: [Core 1.0 at a glance](/history/core-1-0).
+header or response they use. 1.1.1 includes no SDK change; each of its changes reaches a
+client as a status code and error body that already existed in 1.1.0, but the SDKs were not
+re-verified against 1.1.1. Earlier releases: [Core 1.0 at a glance](/history/core-1-0).

@@ -92,6 +92,16 @@ To end the older CLI sessions sooner, run
 `--days=0` expires them all immediately. You might do this because those tokens could have
 been obtained with a password alone.
 
+### Upgrading to 1.1.1: legacy ACL audit
+
+From 1.1.0, Core 1.1.1 adds no migrations and changes no dependencies, but it changes
+behaviour and rate-limit settings. **Before upgrading, run the read-only legacy ACL audit**
+in the Core repository's `docs/operations/UPGRADES.md` (section "Upgrading to 1.1.1") and
+record its result. It finds records an app user wrote before 1.1.1 whose ACL names no
+reader: they stay readable by every app user of the collection, and Core does not change
+them. Review any rows with each app's owner and apply only the remediation they approve.
+The full list of changes is the repository's `docs/operations/RELEASE_NOTES_1.1.1.md`.
+
 ### Upgrading to 1.1.0: app keys
 
 Core 1.1.0 stores the keys it issues as a hash only. Its migration is additive: keys created
