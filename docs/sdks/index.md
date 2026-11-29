@@ -103,13 +103,13 @@ candidates and are being updated. Against Core 1.1.2:
 
 | SDK | Status | Fix |
 | --- | --- | --- |
-| Android 1.0.0 | **Crashes** on a receipt (`NullPointerException` on `record.data`); a non-empty list `data` fails the call and a whole query page | **Must be fixed before the public launch.** First fixed version planned as 1.0.1, **pending release**; 1.1.0 adds `readable` |
-| Flutter 1.0.0 | **Throws** a Dart `TypeError` on any list `data`, failing a whole query page; a receipt decodes as an empty record | **Must be fixed before the public launch.** First fixed version planned as 1.0.1, **pending release**; 1.1.0 adds `readable` |
-| `@mozia/js` 0.3.0, `@mozia/react-native` 0.2.0 | pass the receipt and list `data` through, but the types declare `data` as always present | `@mozia/js` 0.4.0 and `@mozia/react-native` 0.3.0, **pending release** (breaking type change in `0.x`) |
-| iOS 1.0.0 | decodes the receipt as an empty record; a non-empty list `data` is silently lost | lower priority; iOS 1.1.0, **pending release** |
+| Android 1.0.0 | **Crashes** on a receipt (`NullPointerException` on `record.data`); a non-empty list `data` fails the call and a whole query page | **Must be fixed before the public launch.** A fixed Android release is **pending**; its version number is announced with the release |
+| Flutter 1.0.0 | **Throws** a Dart `TypeError` on any list `data`, failing a whole query page; a receipt decodes as an empty record | **Must be fixed before the public launch.** A fixed Flutter release is **pending**; its version number is announced with the release |
+| `@mozia/js` 0.3.0, `@mozia/react-native` 0.2.0 | pass the receipt and list `data` through, but the types declare `data` as always present | the next `@mozia/js` and `@mozia/react-native` releases, **pending** (breaking type change) |
+| iOS 1.0.0 | decodes the receipt as an empty record; a non-empty list `data` is silently lost | lower priority; the next iOS release, **pending** |
 | CLI 0.2.0 | prints responses as received | none needed |
 
-None of the fixed versions has been published or verified against Core 1.1.2. Until they
+None of the fixed releases has been published or verified against Core 1.1.2. Until they
 are: check `readable === false` before reading fields from a write result, do not give
 `data` the top-level keys `"0"` … `"n-1"`, and with the Android SDK avoid writes that can
 return a receipt.

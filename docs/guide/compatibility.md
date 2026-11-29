@@ -31,8 +31,8 @@ proposed. It is the authority; this page summarises it.
 
 | Clause | Status |
 | --- | --- |
-| **C1** — missing field vs JSON null vs a value | **Implemented**, enforced on all four engines |
-| **C2** — type-sensitive equality | **Implemented**, enforced on all four engines |
+| **C1** — missing field vs JSON null vs a value | **Implemented**; last verified on all four engines on 2026-11-06 |
+| **C2** — type-sensitive equality | **Implemented**; last verified on all four engines on 2026-11-06 |
 | C5.1 / C5.2 — case sensitivity, trailing space | Implemented |
 | **C5.3** — collation does not vary results between deployments | **NOT implemented.** Pin collation explicitly if you need it. |
 | C4 — ordering and cursor pagination | **Implemented**: stable default order, previous and next cursors, `422` for unusable cursors |
@@ -79,7 +79,8 @@ and their support is planned for Core 1.2.0. Changes a client or operator sees:
 - **Master keys.** Only the app owner, a member of the system Admin role that still grants
   `keys.manage`, and super admins create, rotate or revoke a master key from the Dashboard,
   a Dashboard session or the CLI; with an API key, only a master key does
-  ([Keys](/api/keys#managing-keys-core-1-1-2)).
+  ([Keys](/api/keys#managing-keys-core-1-1-2)). Core 1.1.x has no team membership
+  management, so the member rules apply only to member records that exist outside it.
 - **Keys never outlive or outrank their issuer.** A key creates, rotates or revokes only keys
   whose capabilities it holds, and a key with an expiry creates or rotates only keys that
   expire no later than it does.
@@ -99,7 +100,7 @@ and their support is planned for Core 1.2.0. Changes a client or operator sees:
 - **Search** is rate-limited and returns full pages with an exact `meta.total`; `%` and `_`
   match literally.
 - **SDKs.** The Android and Flutter SDK 1.0.0 do not handle receipts (Android) or list-shaped
-  `data` (both). Fixed versions are pending release ([SDK status](/sdks/#core-1-1-2)).
+  `data` (both). Fixed releases are pending ([SDK status](/sdks/#core-1-1-2)).
 
 ## Release status
 

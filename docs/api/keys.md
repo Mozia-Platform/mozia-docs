@@ -20,6 +20,10 @@ not see key names or hints.
 ## Managing keys (Core 1.1.2)
 
 ::: info Core 1.1.2 (not yet released)
+Core 1.1.x does not include team membership management; an app is managed by its owner and
+platform super admins. The role rules below apply to member records if they exist (for
+example, created directly in the database), and are enforced as described.
+
 **Master keys.** A Dashboard member (the Dashboard, a Dashboard session or Sanctum token,
 the CLI) needs `keys.manage` for every key route, and to create, rotate or revoke a
 `master_key` must also be the app's **owner**, a member of the app's **system Admin role**
@@ -27,6 +31,9 @@ the CLI) needs `keys.manage` for every key route, and to create, rotate or revok
 **super admin**. A custom role is never the system Admin role, whatever its name or
 permissions. Anyone else gets `403 FORBIDDEN`, "Only the app owner or a member of the
 system Admin role can create a master key." (`rotate` or `revoke` for those routes).
+The system Admin role is recognised by its slug `admin`: renaming that slug removes
+master-key management and DevTools bodies from its members (the check fails closed), while
+the owner keeps them.
 
 **With an API key:**
 

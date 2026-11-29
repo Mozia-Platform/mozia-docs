@@ -19,6 +19,12 @@ Admin role that still grants `keys.manage`, and super admins. Everyone else, a m
 custom role with `keys.manage` included, gets `null` bodies and `bodies_withheld: true`.
 `keys.manage` without `devtools.read` gets `403`. The `api-logs` `limit` is clamped to
 1–200 (default 100).
+
+Core 1.1.x does not include team membership management; an app is managed by its owner and
+platform super admins. These role rules apply to member records if they exist (for example,
+created directly in the database), and are enforced as described. The system Admin role is
+recognised by its slug `admin`: renaming that slug removes these rights from its members
+(the check fails closed), while the owner keeps them.
 :::
 
 ## Tools
