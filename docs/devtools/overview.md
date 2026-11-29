@@ -20,7 +20,7 @@ DevTools are on in production. Leave them off on a production installation.
 | [Subscription Visualizer](/devtools/subscription-visualizer) | Check whether a record would match a subscription's `where` |
 | [Event Inspector](/devtools/event-inspector) | Watch events flowing through the event bus, live |
 | [Event Logs](/devtools/event-logs) | See events as they are dispatched |
-| [Time Travel](/devtools/time-travel) | Browse a record's version history and what changed |
+| [Time Travel](/devtools/time-travel) | Browse a record's version history and what changed; a debugging aid, not an audit trail |
 
 ## Access
 

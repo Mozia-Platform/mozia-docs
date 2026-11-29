@@ -38,11 +38,16 @@ A **record** is one row in a collection. Its payload lives under `data`:
 ```
 
 Writes send the same shape: `{"data": { ... }}`. A record also carries its optional `acl`,
-`created_by`, `created_at` and `updated_at`.
+`created_by`, `created_at` and `updated_at`. Core sets `created_by`, `created_at` and
+`updated_at` itself; everything in `data` is whatever the writing client sent. `acl` and
+`created_by` are returned only to the record's creator, to secret and master keys, and to
+dashboard members who may change the ACL; public keys and other app users never see them.
 
-Every write keeps the previous state in the record's **version history**. With DevTools enabled,
-[Time Travel](/devtools/time-travel) shows the versions of a record and the difference between
-them.
+Core also queues a **version history** row for each create, update and delete. It is
+readable only through [Time Travel](/devtools/time-travel), with DevTools enabled (they are
+off by default), and it is **not an audit trail**: a row names the record's creator as the
+actor, not whoever made the change, and because a queued worker writes it later it can hold
+a later state than the write it describes (nothing is written until a queue worker runs).
 
 ## App users
 
@@ -68,8 +73,10 @@ users, not to public keys. Each is granted independently:
 
 App-user grants are per operation. **Granting read and create does not imply delete.**
 Public keys can only ever be granted read; a request to grant them `create`, `update` or
-`delete` is refused with `422`. Server-side secret keys (`rest_api_key`, `master_key`) are
-not subject to these grants.
+`delete` is refused with `422`. Server-side secret keys (`rest_api_key`, `master_key` and the
+other secret types) are not subject to these collection grants and reach every collection,
+but every key except `master_key` still reads only records with no `read` grant
+([What a key reads](/api/keys#what-a-key-reads)).
 
 ### Record and field ACLs
 
@@ -90,8 +97,8 @@ Inside a granted collection, each record may carry an `acl`:
   so it is not inferable through queries, counts or cursors.
 - Only a record's creator can change its `acl`.
 - `read.public`, `read.app_users` / `write.app_users` (app user ids), `read.dashboard_users` /
-  `write.dashboard_users` (dashboard account ids) and `read.roles` / `write.roles` (app roles)
-  are the grant keys.
+  `write.dashboard_users` (dashboard account ids) and `read.roles` / `write.roles` (dashboard
+  roles) are the grant keys.
 
 ::: warning The bare `users` key grants nobody
 Dashboard accounts and app users have separate id sequences that overlap, so a bare number in
@@ -107,13 +114,15 @@ is over-redaction, never over-exposure.
 :::
 
 A hidden field is also removed from search matching, and an `app_users` relation pulled in with
-`?include=` returns only `name` to an app-user session; `email` goes to dashboard and
-server-side principals.
+`?include=` returns only `name` to app-user sessions and public keys; `email` goes only to
+secret and master keys and to dashboard members allowed to read the app's users.
 
-**Roles** are defined per app (for example `admin`, `editor`, `viewer`). Each role carries scopes
-such as `records.read`, `records.create`, `records.update`, `records.delete`, `files.read`,
-`files.upload`, `files.delete` and `realtime.subscribe`; assign roles to app users and grant
-them on records with `read.roles` / `write.roles`.
+**Roles** are defined per app (for example `admin`, `editor`, `viewer`) and are **dashboard
+roles**: each carries scopes such as `records.read`, `records.create` or `files.upload` for the
+dashboard accounts that hold it. **App users have no roles or groups.** In a record ACL,
+`read.roles`, `write.roles` and `field_access.*.roles` are evaluated for dashboard accounts
+only; for an app user they grant nothing. To share a record with several app users, list each
+id under `read.app_users` / `write.app_users`.
 
 A request that is not permitted answers **`404`**, not `403`, so that the existence of a
 collection is not disclosed to a principal with no access to it. If an operation you
@@ -126,7 +135,7 @@ Keys are typed, and the type decides what the key may do.
 | Type | Secret? | Use |
 | --- | --- | --- |
 | `client_key`, `javascript_key`, `dotnet_key` | no | In browsers and mobile apps. Public by design. |
-| `rest_api_key`, `master_key`, `webhook_key`, `file_key` | **yes** | **Server-side only.** |
+| `rest_api_key`, `write`, `read`, `admin`, `master_key`, `webhook_key`, `file_key` | **yes** | **Server-side only.** |
 
 A public key is never authorised to write a record. Client writes need an app-user session
 token in addition to the public key; server-side writes use a secret key.
