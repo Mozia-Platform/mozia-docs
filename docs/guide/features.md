@@ -40,7 +40,7 @@ Details, including what the SDKs and the CLI do: [Not included in Mozia Core 1.1
 | Billing, quotas, hosted mode | Not part of Core; inert unless a hosted deployment enables them |
 | Moving existing records into per-collection partitions | Collections created before 1.1.0 keep their records in the default partition; see [Operations](/guide/operations#partitioning) |
 | Adding another dashboard account to an app (team membership) | Not available; an app is operated by its owner and platform administrators |
-| MySQL, MariaDB, SQLite | Not supported in production ([Compatibility](/guide/compatibility)) |
+| MySQL, MariaDB, SQLite | Not supported in production. MySQL and MariaDB support is planned for Core 1.2.0 ([Compatibility](/guide/compatibility)) |
 | Upgrades from pre-1.0 builds | Possible but not certified ([Operations](/guide/operations#upgrades)) |
 
 Push and device installations are served only to a server key (`X-Mozia-Api-Key`) whose

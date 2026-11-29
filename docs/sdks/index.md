@@ -84,6 +84,36 @@ evidence for Core 1.0.0 on PostgreSQL 16 and are not counted here.
 
 No SDK is marked stable. Passing unit tests was not treated as sufficient for that.
 
+## Core 1.1.2
+
+Core 1.1.2 is **not yet released**. It sends two response shapes that not every SDK
+handles:
+
+- **The write receipt:** a create or update of a record the caller may not read afterwards
+  returns `{id, app_id, collection_id, readable: false, created_at, updated_at}` with no
+  `data` ([Write responses](/api/records#write-responses-core-1-1-2)).
+- **List-shaped `data`:** `[]` when every field is hidden from the caller, and a list for an
+  object whose keys are exactly `"0"` … `"n-1"` ([Response shapes](/api/records#response-shapes)).
+  This is not new, but 1.1.2 makes it documented behaviour.
+
+The native SDK releases 1.0.0 (Flutter on pub.dev, iOS tag `1.0.0`, Android on Maven
+Central as `io.github.mozia-platform:mozia-android`) were published on 2026-11-28, after the
+registry check above; the rest of this page and the per-SDK pages still describe the 0.2.0
+candidates and are being updated. Against Core 1.1.2:
+
+| SDK | Status | Fix |
+| --- | --- | --- |
+| Android 1.0.0 | **Crashes** on a receipt (`NullPointerException` on `record.data`); a non-empty list `data` fails the call and a whole query page | **Must be fixed before the public launch.** First fixed version planned as 1.0.1, **pending release**; 1.1.0 adds `readable` |
+| Flutter 1.0.0 | **Throws** a Dart `TypeError` on any list `data`, failing a whole query page; a receipt decodes as an empty record | **Must be fixed before the public launch.** First fixed version planned as 1.0.1, **pending release**; 1.1.0 adds `readable` |
+| `@mozia/js` 0.3.0, `@mozia/react-native` 0.2.0 | pass the receipt and list `data` through, but the types declare `data` as always present | `@mozia/js` 0.4.0 and `@mozia/react-native` 0.3.0, **pending release** (breaking type change in `0.x`) |
+| iOS 1.0.0 | decodes the receipt as an empty record; a non-empty list `data` is silently lost | lower priority; iOS 1.1.0, **pending release** |
+| CLI 0.2.0 | prints responses as received | none needed |
+
+None of the fixed versions has been published or verified against Core 1.1.2. Until they
+are: check `readable === false` before reading fields from a write result, do not give
+`data` the top-level keys `"0"` … `"n-1"`, and with the Android SDK avoid writes that can
+return a receipt.
+
 ## Using Mozia today
 
 Call the REST API directly. Every example in this documentation uses `curl`, and the

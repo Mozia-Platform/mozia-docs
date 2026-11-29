@@ -5,8 +5,9 @@ are listed under [Supported features](/guide/features#excluded-from-mozia-core).
 
 ## Platform
 
-- **PostgreSQL 16 is the only supported engine.** Core 1.0.0 was qualified on
-  PostgreSQL 16 with PHP 8.2 and 8.4. Other PostgreSQL majors work but are not qualified;
+- **PostgreSQL 16 is the only supported engine**, in Core 1.1.1 and in Core 1.1.2 (not yet
+  released). MySQL and MariaDB are not yet supported; support is planned for Core 1.2.0.
+  Core 1.0.0 was qualified on PostgreSQL 16 with PHP 8.2 and 8.4. Other PostgreSQL majors work but are not qualified;
   `mozia:deployment-check` warns on them. PHP 8.3 (the Docker image's version) is not
   separately tested.
 - **Fresh installations only.** Upgrading an earlier build is possible but not certified.
@@ -30,11 +31,21 @@ are listed under [Supported features](/guide/features#excluded-from-mozia-core).
   limit in front of `GET /api/apps/{app}/search`.
 - **No concurrency control.** No record version, ETag or `If-Match`, no atomic increment, no
   batch API, no multi-record transaction and no unique constraint on `data` fields. Two
-  concurrent updates to one record can lose one of them.
+  concurrent updates to one record can lose one of them. In Core 1.1.2 (not yet released)
+  concurrent updates of different keys both survive; two updates of the same key, or of
+  the ACL, still end with the later one.
 - **No server-only or immutable fields.** Core sets only `created_by`, `created_at` and
   `updated_at`; every value in `data` is what the writing client sent.
 - **Relations are not enforced on delete.** Deleting a record leaves relation ids that point
   to it in place. An `on_delete` value in a schema is accepted and stored but has no effect.
+  In Core 1.1.2 (not yet released) every stored rule is enforced as restrict (`409
+  RELATION_DELETE_RESTRICTED`), new rules are refused, and nothing is cascaded or cleared.
+- **Objects with numeric keys come back as lists over REST.** In Core 1.1.1 a record `data`
+  object whose keys are all numeric, at any depth, reaches REST clients as a renumbered
+  list, and `data` is `[]` when every field is hidden from the caller. In Core 1.1.2 (not
+  yet released) only objects whose keys are exactly `"0"` … `"n-1"`, and `{}`, are still
+  lists ([Response shapes](/api/records#response-shapes)). Use non-numeric keys (for
+  example `"k0"`).
 
 ## Files
 

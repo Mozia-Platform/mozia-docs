@@ -9,6 +9,18 @@ API route answers `404` (`DEVTOOLS_DISABLED`). When on, each route still needs t
 DevTools are on in production. Leave them off on a production installation.
 :::
 
+::: info Core 1.1.2 (not yet released)
+No key type reaches DevTools; they are for Dashboard members only. Record diagnostics also
+need `records.read`, and the event log also needs `analytics.read`. The request log, the API
+Debugger and replay show method, endpoint, status, duration, client address and redacted
+headers to every `devtools.read` holder, but the stored **request and response bodies only
+to a reader who may manage the app's master keys**: the app's owner, a member of the system
+Admin role that still grants `keys.manage`, and super admins. Everyone else, a member of a
+custom role with `keys.manage` included, gets `null` bodies and `bodies_withheld: true`.
+`keys.manage` without `devtools.read` gets `403`. The `api-logs` `limit` is clamped to
+1–200 (default 100).
+:::
+
 ## Tools
 
 | Tool | What it does |

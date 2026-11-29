@@ -17,6 +17,30 @@ All four routes, the listing included, require the **`keys.manage`** permission 
 dashboard user: the app owner and the Admin role have it. Other members get `403` and do
 not see key names or hints.
 
+## Managing keys (Core 1.1.2)
+
+::: info Core 1.1.2 (not yet released)
+**Master keys.** A Dashboard member (the Dashboard, a Dashboard session or Sanctum token,
+the CLI) needs `keys.manage` for every key route, and to create, rotate or revoke a
+`master_key` must also be the app's **owner**, a member of the app's **system Admin role**
+(the role Mozia creates with every app, slug `admin`) that still grants `keys.manage`, or a
+**super admin**. A custom role is never the system Admin role, whatever its name or
+permissions. Anyone else gets `403 FORBIDDEN`, "Only the app owner or a member of the
+system Admin role can create a master key." (`rotate` or `revoke` for those routes).
+
+**With an API key:**
+
+- only a master key creates, rotates or revokes a master key;
+- any other key a key creates or rotates must have capabilities that are a **subset of the
+  caller's own** (its type narrowed by its `scopes`), and a key revokes only keys whose
+  every capability it holds;
+- a key with an expiry, the master key included, creates or rotates only keys that
+  **expire no later than it does**; omitting `expires_at` or sending `null` asks for a key
+  that never expires and is refused. Rotation copies the old key's type, scopes and expiry.
+
+Each refusal is `403 FORBIDDEN`. Listing keys is unchanged.
+:::
+
 ## Keys a new app gets
 
 Creating an app issues **one** public key, named **Default client key** (`client_key`),
@@ -108,9 +132,12 @@ no `read` grant they are readable by every key and by every app user the collect
 read.
 
 **Writes are not limited the same way.** A key holding `records.update` or
-`records.delete` may update or delete **any** record of the app, whatever its ACL, and the
-update response returns the full record. A record written with a key has no app-user owner
-(`created_by` is empty), and a key cannot act on behalf of an app user.
+`records.delete` may update or delete **any** record of the app, whatever its ACL. In Core
+1.1.1 the update response returns the full record; Core 1.1.2 (not yet released) returns a
+receipt instead when the key may not read the record
+([Write responses](/api/records#write-responses-core-1-1-2)). A record written with a key
+has no app-user owner (`created_by` is empty), and a key cannot act on behalf of an app
+user.
 
 An `application_id` entry, which apps created before Core 1.1.0 have, is an identifier,
 not a credential. It cannot be revoked or rotated (`422`).
