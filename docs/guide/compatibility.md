@@ -197,10 +197,11 @@ version numbers.
   releases that changed some answers on purpose to close security and correctness issues;
   their release notes list each change, with how to keep the old behaviour where that is
   possible.
-- **Minor releases before the public launch may change query and search semantics:** what
-  search matches, which `$regex` patterns are accepted and what they match, and how strings
-  sort and compare. Each such change is listed first in that release's notes, under
-  "Breaking behaviour changes", with a before and after example and what to do. The planned
-  Core 1.2.0 (not yet released) is such a release.
-- **After the public launch,** a change to query or search semantics requires a major
-  version.
+- **Minor releases before the public launch may change query, search and response-shape
+  semantics:** what search matches, which `$regex` patterns are accepted and what they
+  match, how strings sort and compare, and the JSON shape of response fields. Each such
+  change is listed first in that release's notes, under "Breaking behaviour changes", with a
+  before and after example and what to do. The planned Core 1.2.0 (not yet released) is such
+  a release.
+- **After the public launch,** any breaking change to the REST API, including query and
+  search semantics, requires a major version.
