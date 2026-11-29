@@ -1,6 +1,6 @@
 # Known limitations
 
-Limits of Core 1.0.0 that you should plan around. Excluded features
+Limits of Core 1.1.1 that you should plan around. Excluded features
 are listed under [Supported features](/guide/features#excluded-from-mozia-core).
 
 ## Platform
@@ -25,7 +25,16 @@ are listed under [Supported features](/guide/features#excluded-from-mozia-core).
   2-second limit per query.
 - **Cursors are not signed** and do not record the filter. Reuse a cursor only with the same
   `where` and `order`. A misused cursor never reveals records the caller may not read.
-- **Search** is a substring match over record JSON (keys included), not full-text.
+- **Search** is a substring match over record JSON (keys included), not full-text. It is on
+  for every app, with no per-app switch, and in 1.1.1 it has no SDK rate limit: put an edge
+  limit in front of `GET /api/apps/{app}/search`.
+- **No concurrency control.** No record version, ETag or `If-Match`, no atomic increment, no
+  batch API, no multi-record transaction and no unique constraint on `data` fields. Two
+  concurrent updates to one record can lose one of them.
+- **No server-only or immutable fields.** Core sets only `created_by`, `created_at` and
+  `updated_at`; every value in `data` is what the writing client sent.
+- **Relations are not enforced on delete.** Deleting a record leaves relation ids that point
+  to it in place. An `on_delete` value in a schema is accepted and stored but has no effect.
 
 ## Files
 
@@ -36,14 +45,19 @@ are listed under [Supported features](/guide/features#excluded-from-mozia-core).
 ## Realtime
 
 - **Beta.** Best effort, at most once. Events during a transport outage are dropped, not
-  buffered.
+  buffered, and there is no ordering guarantee. Query again when a subscription starts and
+  after reconnecting, and treat events as hints.
+- Public and non-master keys receive records with `read.public: true` over realtime,
+  although REST does not return those records to them.
 
 ## Operations
 
 - **Nothing is pruned by default.** Request logs, expired sessions and tokens, failed jobs
   and record version history grow until you configure retention.
 - Record version history is written by a queued job and stays empty without a queue worker
-  (unless `QUEUE_CONNECTION=sync`). Core has no command to prune it.
+  (unless `QUEUE_CONNECTION=sync`). Core has no command to prune it. It is **not an audit
+  trail**: it names the record's creator as the actor and can hold a later state than the
+  write it describes ([Time Travel](/devtools/time-travel)).
 - Backups and restores are PostgreSQL-only, and the original `APP_KEY` is required to
   restore.
 
@@ -53,6 +67,13 @@ are listed under [Supported features](/guide/features#excluded-from-mozia-core).
   there is no way yet to add another dashboard account to an app.
 - **API key headers differ by route.** Management routes read `X-Mozia-Api-Key` only. See
   [Authentication](/guide/authentication#headers).
+- **Non-master keys do not read app-user records.** Every key except `master_key` reads only
+  records with no `read` grant, and every record an app user creates has one
+  ([What a key reads](/api/keys#what-a-key-reads)).
+- **Open signup.** Anyone who knows the app id can create an app user; there is no switch,
+  and email verification is not required to act.
+- **No app-user disable, ban or delete**, and **no app-user roles or groups**
+  ([What stays your application's job](/guide/security#what-stays-your-application-s-job)).
 
 ## SDKs
 

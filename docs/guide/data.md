@@ -123,8 +123,9 @@ numeric fields sort numerically (`9` before `10`). Without `order`, the default 
 
 ## Pagination
 
-Two styles. Both apply the record ACL **before** counting and paging, so `total`, pages
-and cursors only ever reflect records the caller may read.
+Two styles. On the records routes, both apply the record ACL **before** counting and
+paging, so `total`, pages and cursors only ever reflect records the caller may read. This
+describes the records routes only, not search (Beta).
 
 **Offset** — `limit` (1–1000, default 20) and `skip`:
 

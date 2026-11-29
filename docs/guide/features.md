@@ -24,7 +24,7 @@ the API and still be excluded here; this page, not the route table, is the contr
 | Feature | Limitation |
 | --- | --- |
 | [Realtime](/guide/realtime) | Best effort, at most once; events during a transport outage are lost |
-| Search (`/api/apps/{app}/search`) | Substring match over a record's JSON data, not full-text search; scans the app's records |
+| Search (`/api/apps/{app}/search`) | Substring match over a record's JSON data, not full-text search; scans the app's records. On for every app, no per-app switch, no SDK rate limit in 1.1.1 |
 
 ## Excluded from Mozia Core
 
