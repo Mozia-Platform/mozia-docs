@@ -46,9 +46,9 @@ ACL shown on every row.
 | **Next.js** | [Guide](/frameworks/nextjs) | <span class="mz-ok">Executed</span> — server-rendered |
 | **Vue** | [Guide](/frameworks/vue) | <span class="mz-ok">Executed</span> — rendered in a browser |
 | **React Native** | [Guide](/sdks/react-native) | <span class="mz-warn">Compiles</span> · <span class="mz-ok">npm 0.2.0</span> |
-| **Flutter** | [Guide](/sdks/flutter) | <span class="mz-warn">Analyses</span> · <span class="mz-no">not published</span> |
-| **Swift / iOS** | [Guide](/sdks/ios) | <span class="mz-warn">Compiles</span> · <span class="mz-no">no release tag</span> |
-| **Kotlin / Android** | [Guide](/sdks/android) | <span class="mz-warn">Compiles</span> · <span class="mz-no">not published</span> |
+| **Flutter** | [Guide](/sdks/flutter) | <span class="mz-warn">Analyses</span> · <span class="mz-ok">pub.dev 1.0.0</span> |
+| **Swift / iOS** | [Guide](/sdks/ios) | <span class="mz-warn">Compiles</span> · <span class="mz-ok">tag 1.0.0</span> |
+| **Kotlin / Android** | [Guide](/sdks/android) | <span class="mz-warn">Compiles</span> · <span class="mz-ok">Maven Central 1.0.0</span> |
 | **REST** | [Reference](/api/) | <span class="mz-ok">Executed</span> — any HTTP client |
 
 </div>
@@ -118,8 +118,9 @@ and correctness release on top of **1.1.1** and **1.1.0**, which build on **1.0.
 first stable release. Each was qualified on PostgreSQL 16 with PHP 8.2 and 8.4 — see
 [Release status](/guide/compatibility#release-status). The REST API is usable
 with any HTTP client. `@mozia/js` **0.3.0**, `@mozia/react-native` **0.2.0** and
-[`mozia-cli`](/sdks/cli) **0.2.0** are on npm. The Flutter, iOS and Android SDKs are not
-published yet — see [SDK status](/sdks/) before you install.
+[`mozia-cli`](/sdks/cli) **0.2.0** are on npm, and the Flutter, iOS and Android SDKs
+**1.0.0** are on pub.dev, as a Swift package tag and on Maven Central — see
+[SDK status](/sdks/) before you install.
 :::
 
 ## Scope

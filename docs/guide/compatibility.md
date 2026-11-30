@@ -165,6 +165,31 @@ There is no published container image: build it from source as in the
 npm at the versions documented. `mozia-cli` 0.2.0, which prints a new
 app's one-time keys, is on npm too. See [SDK status](/sdks/).
 
+## Mozia Platform releases
+
+A Mozia Platform release names a set of component versions that were released and tested
+together. It is not a version of Core or of any package: each component keeps its own version
+number, and a number changes only when that component ships an update.
+
+**Mozia Platform 1.0.0**, the first public release:
+
+| Component | Version |
+| --- | --- |
+| Mozia Core | **1.1.0** (tag `v1.1.0`) |
+| CLI `mozia-cli` | **0.2.0** |
+| JavaScript `@mozia/js` | **0.3.0** |
+| React Native `@mozia/react-native` | **0.2.0** |
+| Flutter `mozia_flutter` | **1.0.0** |
+| iOS Swift package `Mozia` | **1.0.0** (tag `1.0.0`) |
+| Android `io.github.mozia-platform:mozia-android` | **1.0.0** |
+| Mozia Cloud | coming soon; not part of a platform release |
+
+Mozia Core **1.0.0** is an earlier Core release; it is not Mozia Platform 1.0.0.
+
+A new platform release is curated: it is made when a set of component updates has been tested
+together, not for every package patch. Component releases between platform releases are listed
+in each component's changelog.
+
 ## Versions
 
 Core, the CLI and each SDK have **independent** version numbers.
@@ -175,9 +200,9 @@ Core, the CLI and each SDK have **independent** version numbers.
 | CLI `mozia-cli` | 0.2.0 | `npm install -g mozia-cli@0.2.0` |
 | JavaScript `@mozia/js` | 0.3.0 | `npm install @mozia/js@^0.3.0` |
 | React Native `@mozia/react-native` | 0.2.0 | `npm install @mozia/react-native@^0.2.0` (with `@mozia/js` 0.3.0) |
-| Flutter `mozia_flutter` | 0.2.0 | **not published** (not on pub.dev) |
-| iOS (Swift Package) | 0.2.0 | **not published** (no public release tag) |
-| Android `io.mozia:mozia-android` | 0.2.0 | **not published** (not on Maven Central; coordinates provisional) |
+| Flutter `mozia_flutter` | 1.0.0 | pub.dev: `flutter pub add mozia_flutter` (`dart pub add mozia_flutter` in a Dart package) |
+| iOS (Swift package `Mozia`) | 1.0.0 | Swift Package Manager: `.package(url: "https://github.com/Mozia-Platform/mozia-ios.git", from: "1.0.0")` |
+| Android `io.github.mozia-platform:mozia-android` | 1.0.0 | Maven Central: `implementation("io.github.mozia-platform:mozia-android:1.0.0")` |
 | Mozia Cloud | — | coming soon; not available |
 
 The JavaScript and React Native SDKs work with Core 1.0.0 and 1.1.0: 1.1.0 changed no route,

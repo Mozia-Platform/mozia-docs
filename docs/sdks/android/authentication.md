@@ -1,10 +1,6 @@
 # Authentication (Android)
 
-::: info Not yet installable
-The Android SDK **0.2.0** is not published: nothing is on Maven Central, and the coordinates
-`io.mozia:mozia-android` are provisional. This page describes the 0.2.0 source; see
-[Android SDK](/sdks/android) for its status.
-:::
+This page describes the Android SDK **1.0.0**. To install it, see [Android SDK](/sdks/android#install).
 
 Mozia supports app users (end users) and API keys (server/client).
 

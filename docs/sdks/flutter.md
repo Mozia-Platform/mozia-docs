@@ -2,25 +2,24 @@
 
 The Dart client for Mozia: auth, records, files and live queries.
 
-::: warning Not installable yet
-`mozia_flutter` is **not on pub.dev** — `flutter pub add mozia_flutter` will not work.
-The source exists and its tests pass in CI, and the examples below are checked against
-it with `dart analyze`, but there is no release to install. See
-[packaging status](#packaging-status) for the detail.
-:::
+`mozia_flutter` **1.0.0** is on pub.dev. It works with Mozia Core 1.0.0 and later and was
+qualified against Core 1.1.0. See [packaging status](#packaging-status).
 
-**Requires Dart `>=3.3.0 <4.0.0`.**
+**Requires Dart `>=3.5.0 <4.0.0`.** Pure Dart: no platform channels or native code.
 
 ## Install
 
-Once a version is published to pub.dev (none is today; the source is 0.2.0):
+```bash
+flutter pub add mozia_flutter   # in a Flutter app
+dart pub add mozia_flutter      # in a Dart package
+```
+
+or in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  mozia_flutter: ^<published version>
+  mozia_flutter: ^1.0.0
 ```
-
-Do not treat the private Git repository as an installation channel.
 
 ## Initialize
 
@@ -108,23 +107,22 @@ HTTP status.
 
 - **Realtime (Beta) requires a Reverb-compatible broadcaster.** The Flutter client
   opens the socket **before** it registers the subscription with Core. So when no
-  transport is running, the failure is a transport error — in the 0.2.0 candidate a
+  transport is running, the failure is a transport error — a
   `MoziaError` with status 0 and code `REALTIME_TRANSPORT_UNAVAILABLE` — not Core's
   `503 REALTIME_UNAVAILABLE`; the `503` is only seen when a socket connects but Core
   itself has no transport configured. Missing Reverb settings fail locally with
   `REALTIME_NOT_CONFIGURED`. See
   [Realtime](../guide/realtime#what-happens-without-a-transport).
-- Live verification against Mozia Core on PostgreSQL 16, and any device run: **pending**.
-- The package is not installable — see below.
+- Not run on a device or simulator: the package is pure Dart, and its live suite ran on the
+  Dart VM.
 
 ## Packaging status
 
-These are release blockers, not usage problems. They do not affect the code above.
-
 | | |
 |---|---|
-| pub.dev | not published — `pub.dev/api/packages/mozia_flutter` returns 404 |
-| Declared version | 0.2.0 on `main` (unreleased) |
+| pub.dev | **1.0.0** (`mozia_flutter`), checked on YYYY-MM-DD |
+| Source | tag `1.0.0` of `Mozia-Platform/mozia-flutter` |
+| Verification | 88 tests pass, 1 skipped (the live file); 34/34 live checks against Core 1.1.0 |
 | Licence | Apache-2.0, with the LICENSE file pub.dev reads |
 | Metadata URLs | `homepage`, `repository` and `issue_tracker` point at `Mozia-Platform/mozia-flutter` |
 
