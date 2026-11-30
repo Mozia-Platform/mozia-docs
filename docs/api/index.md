@@ -67,16 +67,17 @@ available in Mozia Core** even though the route exists — see
 | Route | Status |
 | --- | --- |
 | `push/send` | **Excluded.** Answers `501 PUSH_UNAVAILABLE`; nothing is queued. Device installations still register, with a server key. |
-| `functions`, `hooks` (create, activate, invoke) | **Excluded.** Answers `503 CLOUD_CODE_DISABLED`. Listing, deleting and deactivating still work. |
+| `functions`, `hooks` (create, activate, invoke) | **Excluded.** Answers `503 CLOUD_CODE_DISABLED` to a dashboard session; every key gets `403`. Listing, deleting and deactivating still work from a dashboard session. An active hook left from an earlier release makes writes to its collection fail with `503`. |
 | `payments` (config, create-intent) | **Excluded.** Off unless `MOZIA_PAYMENTS_ENABLED=true`; otherwise `404`. Not supported in 1.0. |
 | `devtools` (api-logs, query explain, record versions, replay) | Off unless `MOZIA_DEVTOOLS_ENABLED=true` |
 | `realtime/*`, `broadcasting/auth` | **Beta** — see [Realtime](/guide/realtime) |
 | `search` | **Beta** — substring match over record data, not full-text |
 | `analytics`, `installations`, `plugins`, `rate-limit/config`, `roles`, `sessions`, collection `migrations` | Routable; not covered by this reference |
 
-`push`, `functions`, `hooks`, `installations`, `keys`, `roles` and `sessions` accept a
-server key (`X-Mozia-Api-Key`) or a dashboard session only; an app key
-(`X-Mozia-App-Key`) is refused with `401`. Never put a server key in a client app.
+`push`, `installations`, `keys`, `roles` and `sessions` accept a server key
+(`X-Mozia-Api-Key`) whose type allows the route, or a dashboard session only; an app key
+(`X-Mozia-App-Key`) is refused with `401`. `functions`, `hooks` and `devtools` accept a
+dashboard session only: no key type holds their capabilities, so a server key gets `403`. Never put a server key in a client app.
 
 Platform-level: `GET /api/user`, `GET /api/plugins`, `POST /api/cli/token` (email and
 password, plus a two-factor `code` or `recovery_code` when the account has 2FA → a `mozia-cli`

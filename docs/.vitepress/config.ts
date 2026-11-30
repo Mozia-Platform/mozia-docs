@@ -289,7 +289,7 @@ export default withMermaid(defineConfig({
           ],
         },
         {
-          text: 'iOS (not yet published)',
+          text: 'iOS',
           collapsed: true,
           items: [
             { text: 'Overview', link: '/sdks/ios' },
@@ -299,7 +299,7 @@ export default withMermaid(defineConfig({
           ],
         },
         {
-          text: 'Android (not yet published)',
+          text: 'Android',
           collapsed: true,
           items: [
             { text: 'Overview', link: '/sdks/android' },

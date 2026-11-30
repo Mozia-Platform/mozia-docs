@@ -21,10 +21,23 @@ No server-side code runs: cloud functions and lifecycle hooks such as `beforeSav
 
 - Creating, activating or invoking a function or hook answers **`503 CLOUD_CODE_DISABLED`**.
   Listing, deleting and deactivating still work.
-- The `functions` and `hooks` routes accept only a server key with the matching capability, or
-  a dashboard session; an app key alone gets **`401 UNAUTHENTICATED`**.
+- The `functions` and `hooks` routes are served to a **dashboard session only**. No key type
+  holds the Cloud Code capabilities, so every server key, the master key included, gets
+  **`403 FORBIDDEN`**; an app key alone gets **`401 UNAUTHENTICATED`**.
+- A hook that an earlier release left **active** makes every write to its collection fail with
+  **`503 CLOUD_CODE_DISABLED`**, because Core will not let a write through without the logic
+  the hook was meant to run. Deactivate or delete the hook from the dashboard to restore
+  writes.
 
-Run server-side logic in your own backend, calling the REST API with a server key.
+Run server-side logic in your own backend, calling the REST API with a server key. In Core 1.1
+a key cannot act as an app user, a record written with a key has no app-user owner
+(`created_by` is empty), and a key other than the master key reads only records whose ACL
+has no `read` grant, which excludes every record an app user created
+([Keys](/api/keys#what-a-key-reads)).
+
+## Outbound webhooks
+
+Core sends no outbound webhooks. The `webhook_key` key type exists but authorizes nothing.
 
 ## In the SDKs and the CLI
 

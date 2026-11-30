@@ -9,6 +9,15 @@ full-text search. The Payments plugin is excluded from Mozia Core and absent fro
 catalog unless `MOZIA_PAYMENTS_ENABLED=true`.
 :::
 
+::: warning Per-app settings do not switch routes
+Enabling, disabling or configuring a plugin for an app stores the setting; it does not add
+or remove the plugin's routes. `GET /api/apps/{app}/search` answers whether or not `search`
+is enabled for the app, and the `rate-limit` plugin's `requests_per_minute` is stored and
+returned by `GET /api/apps/{app}/rate-limit/config` but **not enforced**: SDK rate limits
+come from the server configuration (`MOZIA_RATE_LIMIT_SDK_REQUESTS`,
+`MOZIA_RATE_LIMIT_APP_REQUESTS`).
+:::
+
 ## List available plugins
 
 ```http

@@ -1,8 +1,9 @@
 # CLI command reference
 
 ::: info Version
-This reference describes `mozia-cli` **0.2.0** (`npm install -g mozia-cli@0.2.0`). The
-older 0.1.0 lacks `keys`, `collections permissions` and the one-time keys of a new app.
+This reference describes `mozia-cli` **0.2.0** (`npm install -g mozia-cli@0.2.0`, publishing
+with Core 1.2.0; on npm). The older 0.1.0 lacks `keys`,
+`collections permissions` and the one-time keys of a new app.
 :::
 
 Reference for every `mozia` command. For installation and a first walk-through, start with
@@ -168,7 +169,7 @@ mozia collections permissions --app 1 --collection 1 --revoke-app-user --revoke-
 | `-a, --app <id>` | App ID (required) |
 | `-c, --collection <id>` | Collection ID (required) |
 | `--app-user <actions>` | Grant signed-in users these actions: `create`, `read`, `update`, `delete` |
-| `--public-read` | Let any holder of a public app key read this collection |
+| `--public-read` | Let any holder of a public app key read this collection's records that have no `read` grant (never a record an app user created) |
 | `--revoke-app-user` | Remove all app-user access |
 | `--revoke-public` | Remove public app-key access |
 | `-y, --yes` | Skip the `--public-read` confirmation |

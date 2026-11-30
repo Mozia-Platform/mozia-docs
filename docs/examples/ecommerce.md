@@ -6,12 +6,25 @@
 - Open each collection to app users first (`mozia collections permissions … --app-user`),
   or every call returns 404.
 - A record an app user creates is readable and writable **only by its creator** unless the
-  create call sets an `acl`. For data others must see, pass
-  `{ acl: { read: { public: true } } }` (or list readers in `acl.read.app_users`) as the
-  fourth argument of `records.create` ([Concepts](/guide/concepts#record-and-field-acls)).
+  create call sets an `acl`; the calls below send none, so as written nobody else sees
+  these records, in queries or in realtime. For data others must see, pass
+  `{ acl: { read: { public: true } } }` (every signed-in app user the collection lets read,
+  which with open signup means anyone who signs up; not public keys) or list readers in
+  `acl.read.app_users`, as the fourth argument of `records.create`
+  ([Concepts](/guide/concepts#record-and-field-acls)).
 - `*Id` values are numeric collection ids; `livequery.subscribe` takes the collection
   name. Realtime is **Beta** and needs `reverbKey`, `reverbHost`, `reverbPort` and
   `reverbSecure` in the client config.
+:::
+
+::: warning Not enforced by Core
+This example is a sketch, not a secure design. Fields such as `user_id`, `author_id` and
+`created_at` inside `data` are **whatever the client sends**: any app user can claim to be
+someone else. Core sets only `created_by`, `created_at` and `updated_at` itself, and does
+not show `created_by` to other readers. Do not name a `data` field `created_by`. Core has no
+atomic increments or transactions, so concurrent updates to one record can lose writes.
+Where authorship, totals or counts must be trusted, write those records from your own
+backend ([Trusted backend pattern](/guide/security#trusted-backend-pattern)).
 :::
 
 Build an e-commerce backend: products, orders, cart.
@@ -89,6 +102,12 @@ await mozia.records.create(appId, orderItemsId, {
   price: product.data.price,
 });
 ```
+
+Written from a client like this, the customer chooses `total`, `price` and `status`, and
+the order and its items are separate writes with no transaction and no stock reservation.
+Core has no server-only fields or atomic stock updates. Price, total, stock and order status
+belong in your own backend, which writes them with a server key
+([Trusted backend pattern](/guide/security#trusted-backend-pattern)).
 
 ## Update order status
 

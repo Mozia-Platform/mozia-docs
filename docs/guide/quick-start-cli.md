@@ -4,7 +4,8 @@ The same first steps as the [Quick Start](/guide/quick-start), driven from the c
 the JavaScript SDK instead of `curl`.
 
 ::: info Versions
-This walkthrough uses `mozia-cli` **0.2.0** and `@mozia/js` **0.3.0**, both on npm. The tested install contract is Core's
+This walkthrough uses `mozia-cli` **0.2.0** and `@mozia/js` **0.4.0**, the versions that ship
+with Core 1.2.0 and are **published** on npm. The tested install contract is Core's
 [`docs/GETTING_STARTED.md`](https://github.com/Mozia-Platform/mozia-core/blob/main/docs/GETTING_STARTED.md).
 :::
 
@@ -56,8 +57,8 @@ mozia keys create --app 1 --type rest_api_key --name backend
 The value is printed once (`Raw key: …`); `mozia keys list --app 1` later shows fingerprints only.
 
 ::: danger Never ship a secret key in a client
-`rest_api_key`, `master_key`, `webhook_key` and `file_key` carry write access to every record in
-the app. A key in a browser bundle or a mobile binary can be read out of it. Client applications
+`rest_api_key`, `write`, `admin` and `master_key` can write every record in the app, and
+`webhook_key`, `read` and `file_key` are secret too. A key in a browser bundle or a mobile binary can be read out of it. Client applications
 use a public key — `javascript_key`, `client_key` or `dotnet_key` — plus an app-user session.
 :::
 
@@ -74,6 +75,10 @@ mozia collections permissions --app 1 --collection 1 --app-user create,read,upda
 mozia collections permissions --app 1 --collection 1 --public-read
 ```
 
+`--public-read` opens the collection to public keys, which then read only its records that
+have no `read` grant: rows your backend writes without an ACL, never a record an app user
+created ([What a key reads](/api/keys#what-a-key-reads)).
+
 Run it with no flags to see where a collection currently stands:
 
 ```bash
@@ -85,7 +90,7 @@ Skipping this step is the single most likely reason a first call returns 404.
 ## 6. Install the SDK
 
 ```bash
-npm install @mozia/js@^0.3.0
+npm install @mozia/js@^0.4.0
 ```
 
 ## 7. Create a record
@@ -128,7 +133,8 @@ console.log(record.id); // e.g. 42
 ```
 
 The record is owned by that app user and, with no explicit ACL, readable and writable by them
-alone. Pass an ACL to share it:
+alone. Pass an ACL to share it with every signed-in app user the collection lets read
+(`read.public: true` does not reach public keys or non-master server keys):
 
 ```ts
 await client.records.create(appId, collectionId, { title: 'Announcement' }, {

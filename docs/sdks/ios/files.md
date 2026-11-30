@@ -1,14 +1,10 @@
 ---
-description: Upload, list and manage files with the Mozia iOS SDK 0.2.0 (not yet published).
+description: Upload, list and manage files with the Mozia iOS SDK 1.1.0.
 ---
 
 # Files (iOS)
 
-::: info Not yet installable
-The iOS SDK **0.2.0** is not published: its repository is private and has no release tag, so
-Swift Package Manager cannot resolve it yet. This page describes the 0.2.0 source; see
-[iOS SDK](/sdks/ios) for its status.
-:::
+This page describes the iOS SDK **1.1.0**. To install it, see [iOS SDK](/sdks/ios#install).
 
 Upload, list, and manage files.
 
