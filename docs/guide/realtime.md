@@ -168,7 +168,7 @@ await unsubscribe();
 
 Always pass `onError`: a subscription can be refused when you open it (a collection you may not
 read answers `404`, like one that does not exist) or lost later, and without a handler both look
-like a collection where nothing happens. In `@mozia/js` 0.3.0 a missing `reverb*` option rejects
+like a collection where nothing happens. In `@mozia/js` 0.4.0 a missing `reverb*` option rejects
 locally with `REALTIME_NOT_CONFIGURED` before any request.
 
 With DevTools enabled, [Realtime Tester](/devtools/realtime-tester) and

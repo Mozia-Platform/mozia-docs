@@ -1,6 +1,6 @@
 # Authentication (iOS)
 
-This page describes the iOS SDK **1.0.0**. To install it, see [iOS SDK](/sdks/ios#install).
+This page describes the iOS SDK **1.1.0**. To install it, see [iOS SDK](/sdks/ios#install).
 
 Mozia supports app users (end users) and API keys (server/client).
 

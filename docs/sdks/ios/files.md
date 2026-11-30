@@ -1,10 +1,10 @@
 ---
-description: Upload, list and manage files with the Mozia iOS SDK 1.0.0.
+description: Upload, list and manage files with the Mozia iOS SDK 1.1.0.
 ---
 
 # Files (iOS)
 
-This page describes the iOS SDK **1.0.0**. To install it, see [iOS SDK](/sdks/ios#install).
+This page describes the iOS SDK **1.1.0**. To install it, see [iOS SDK](/sdks/ios#install).
 
 Upload, list, and manage files.
 

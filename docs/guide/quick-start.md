@@ -6,11 +6,13 @@ uploaded file and a deployment check.
 You need **Docker**, **git**, `curl` and `python3`. PHP, Composer and Node run inside the
 image build, so you do not install them.
 
-::: info Core 1.1.2
-This walkthrough describes **Mozia Core 1.1.2**. There is no published image:
-`docker pull` will not work; the image is built from source below. `@mozia/js` and
-`@mozia/react-native` are on npm at the documented versions, and so is `mozia-cli` 0.2.0;
-the Flutter, iOS and Android SDKs are at 1.0.0. See
+::: info Core 1.2.0 (upcoming)
+This walkthrough targets the upcoming **Mozia Core 1.2.0** (not yet published); 1.1.2 is the
+last published release, and its `v1.1.2` tag is what you build below until 1.2.0 is tagged.
+There is no published image: `docker pull` will not work; the image is built from source
+below. The SDKs that ship with Core 1.2.0 — `@mozia/js` 0.4.0, `@mozia/react-native` 0.3.0,
+`mozia-cli` 0.2.0, and the Flutter, iOS and Android SDKs 1.1.0 — are **publishing at launch**
+(not yet on their registries). See
 [SDK status](/sdks/) and [Supported features](/guide/features).
 :::
 

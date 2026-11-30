@@ -1,11 +1,15 @@
 # Known limitations
 
-Limits of Core 1.1.2 that you should plan around. Excluded features
+Limits of the upcoming Core 1.2.0 (not yet published; 1.1.2 is the last published release)
+that you should plan around. Excluded features
 are listed under [Supported features](/guide/features#excluded-from-mozia-core).
 
 ## Platform
 
-- **PostgreSQL 16 is the only supported engine** in Core 1.1.2. MySQL and MariaDB are not yet supported; support is planned for Core 1.2.0.
+- **PostgreSQL 16 is fully supported, including upgrades.** The last published release, 1.1.2,
+  supports PostgreSQL 16 only; the upcoming Core 1.2.0 adds MySQL 8.4 and MariaDB 10.11 / 11.4
+  as supported engines for **fresh installations only** — there is no upgrade or migration path
+  from an existing PostgreSQL deployment.
   Core 1.0.0 was qualified on PostgreSQL 16 with PHP 8.2 and 8.4. Other PostgreSQL majors work but are not qualified;
   `mozia:deployment-check` warns on them. PHP 8.3 (the Docker image's version) is not
   separately tested.
@@ -88,7 +92,7 @@ are listed under [Supported features](/guide/features#excluded-from-mozia-core).
 
 ## SDKs
 
-- No SDK is part of the Mozia Core support contract. `@mozia/js` 0.3.0,
-  `@mozia/react-native` 0.2.0 and `mozia-cli` 0.2.0 are on npm; the Flutter, iOS and
-  Android SDKs 1.0.0 are on pub.dev, as a Swift package tag and on Maven Central. See
-  [SDK status](/sdks/).
+- No SDK is part of the Mozia Core support contract. The SDKs that ship with Core 1.2.0 —
+  `@mozia/js` 0.4.0, `@mozia/react-native` 0.3.0, `mozia-cli` 0.2.0, and the Flutter, iOS and
+  Android SDKs 1.1.0 — are **publishing at launch** (not yet on npm, pub.dev, Maven Central or
+  as a Swift package tag). See [SDK status](/sdks/).

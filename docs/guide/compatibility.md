@@ -1,6 +1,6 @@
 # Compatibility
 
-What Mozia Core targets (the upcoming release is 1.2.0, not yet published; 1.1.2 remains the last published release), what has actually been verified, and what is not implemented.
+What Mozia Core targets (the next release is 1.2.0, not yet published; 1.1.2 remains the last published release), what has actually been verified, and what is not implemented.
 
 ## Database engines
 

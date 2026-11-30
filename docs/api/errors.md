@@ -74,7 +74,7 @@ a supported configuration, reported loudly rather than failing silently. See
 
 ## Handling errors in the SDK
 
-`@mozia/js` 0.3.0 throws `MoziaError` with `status`, `code`, `message`, optional `errors` and
+`@mozia/js` 0.4.0 throws `MoziaError` with `status`, `code`, `message`, optional `errors` and
 `retryAfter`:
 
 ```ts

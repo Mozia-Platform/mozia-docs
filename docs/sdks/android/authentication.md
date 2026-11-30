@@ -1,6 +1,6 @@
 # Authentication (Android)
 
-This page describes the Android SDK **1.0.0**. To install it, see [Android SDK](/sdks/android#install).
+This page describes the Android SDK **1.1.0**. To install it, see [Android SDK](/sdks/android#install).
 
 Mozia supports app users (end users) and API keys (server/client).
 
