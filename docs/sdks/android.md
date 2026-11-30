@@ -2,10 +2,14 @@
 
 ## Status
 
-**1.0.0** is on Maven Central as `io.github.mozia-platform:mozia-android` (checked on
-YYYY-MM-DD). It works with Mozia Core 1.0.0 and later and was qualified against Core 1.1.0:
-76 unit tests, 11/11 live checks, and a minified (R8) sample app on an Android 16 (API 36)
-emulator, 13/13 steps.
+**1.1.0**, the version this page describes, ships with the upcoming Core 1.2.0 and is
+**publishing at launch** — not yet on Maven Central as `io.github.mozia-platform:mozia-android`.
+It works with Mozia Core 1.0.0 and later; the 1.0.0 line was qualified against Core 1.1.0
+(76 unit tests, 11/11 live checks, and a minified (R8) sample app on an Android 16 (API 36)
+emulator, 13/13 steps), and 1.1.0 fixes the record-receipt `NullPointerException`.
+
+The Android SDK's 1.0.0 → 1.1.0 is a minor bump that fixes the record-receipt NPE; review
+binary compatibility before release.
 
 ## Runtime and platform
 
@@ -26,7 +30,7 @@ From Maven Central:
 ```kotlin
 // settings.gradle.kts: mavenCentral() in dependencyResolutionManagement.repositories
 dependencies {
-    implementation("io.github.mozia-platform:mozia-android:1.0.0")
+    implementation("io.github.mozia-platform:mozia-android:1.1.0")
 }
 ```
 
@@ -101,7 +105,7 @@ try {
 
 ## Realtime (Beta)
 
-1.0.0 includes a Pusher-protocol socket client for live queries. It registers the subscription with Core, connects to
+1.1.0 includes a Pusher-protocol socket client for live queries. It registers the subscription with Core, connects to
 your Reverb server and authorises the private channel Core returns. Pass the Reverb
 app key, host, port and TLS flag of your deployment explicitly. A deployment without a
 transport refuses the subscription with `503 REALTIME_UNAVAILABLE`. See
@@ -111,14 +115,14 @@ transport refuses the subscription with `503 REALTIME_UNAVAILABLE`. See
 
 Not available to a client app. Mozia Core serves push only to a server key (where it
 answers `501`) and functions only to a dashboard session, and the SDK must never hold
-either. In the 0.2.0 candidate, `push` and `functions` are deprecated and
+either. In 1.1.0, `push` and `functions` are deprecated and
 fail **locally, without a request**, with `MoziaError` code `CLIENT_UNSUPPORTED` and no
 HTTP status.
 
 ## Known limitations
 
-- 1.0.0 was verified on an API 36 emulator. **Physical-device behaviour is not
-  verified.** An emulator
+- The 1.0.0 line was verified on an API 36 emulator; 1.1.0 re-verification is pending.
+  **Physical-device behaviour is not verified.** An emulator
   reaches a host machine's server at `10.0.2.2`, not `localhost`.
 - Paginated responses decode into their element type, so typed iteration is safe.
 

@@ -2,10 +2,11 @@
 
 ## Status
 
-**1.0.0**, released as tag `1.0.0` of `Mozia-Platform/mozia-ios` (checked on YYYY-MM-DD).
-It works with Mozia Core 1.0.0 and later and was qualified against Core 1.1.0: on macOS,
+**1.1.0**, the version this page describes, ships with the upcoming Core 1.2.0 and is
+**publishing at launch** — not yet tagged as `1.1.0` of `Mozia-Platform/mozia-ios`. It works
+with Mozia Core 1.0.0 and later; the 1.0.0 line was qualified against Core 1.1.0 (on macOS,
 76/76 unit tests and 12/12 live checks; in the iOS 26 Simulator, the unit tests, 10/10 live
-checks and a 12-step smoke app.
+checks and a 12-step smoke app), and 1.1.0 adds the record-receipt / list-`data` fix.
 
 ## Runtime and platform
 
@@ -23,11 +24,12 @@ The API is `async`/`await` throughout.
 With Swift Package Manager, in `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/Mozia-Platform/mozia-ios.git", from: "1.0.0")
+.package(url: "https://github.com/Mozia-Platform/mozia-ios.git", from: "1.1.0")
 ```
 
-and add the `Mozia` product to your target. In Xcode: File → Add Package Dependencies, the
-same URL, rule "Up to Next Major Version" from 1.0.0. The package is SwiftPM only (no
+(the `1.1.0` tag publishes at launch) and add the `Mozia` product to your target. In Xcode:
+File → Add Package Dependencies, the same URL, rule "Up to Next Major Version" from 1.1.0.
+The package is SwiftPM only (no
 CocoaPods podspec, no Carthage or XCFramework).
 
 ## Initialize
@@ -97,7 +99,7 @@ do {
 
 ## Realtime (Beta)
 
-1.0.0 includes a Pusher-protocol socket client for live queries. It registers the subscription with Core, connects to
+1.1.0 includes a Pusher-protocol socket client for live queries. It registers the subscription with Core, connects to
 your Reverb server and authorises the private channel Core returns. Pass the Reverb
 app key, host, port and TLS flag of your deployment explicitly. A deployment without a
 transport refuses the subscription with `503 REALTIME_UNAVAILABLE`. See
@@ -107,14 +109,15 @@ transport refuses the subscription with `503 REALTIME_UNAVAILABLE`. See
 
 Not available to a client app. Mozia Core serves push only to a server key (where it
 answers `501`) and functions only to a dashboard session, and the SDK must never hold
-either. In the 0.2.0 candidate, `push` and `functions` are deprecated and
+either. In 1.1.0, `push` and `functions` are deprecated and
 fail **locally, without a request**, with `MoziaError` code `CLIENT_UNSUPPORTED` and no
 HTTP status.
 
 ## Known limitations
 
-- 1.0.0 was verified in the iOS 26 Simulator; the iOS 17 and 18 runtimes were not run for
-  this release. **Physical-device behaviour is not verified**, nor is background execution.
+- The 1.0.0 line was verified in the iOS 26 Simulator; the iOS 17 and 18 runtimes were not
+  run, and 1.1.0 re-verification is pending. **Physical-device behaviour is not verified**,
+  nor is background execution.
 - No Objective-C bridging header; this is a Swift-only package.
 
 ## Full API

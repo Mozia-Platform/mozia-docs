@@ -3,10 +3,11 @@
 `@mozia/js` plus a provider and two hooks: `MoziaProvider`, `useMozia`,
 `useLiveQuery` and `useLiveQueryState`.
 
-::: tip Published
-`@mozia/react-native` **0.2.0** is on npm (`latest`, published 2026-11-25) and depends
-on `@mozia/js` `^0.3.0`, which is also on npm. The examples below are type-checked
-against it. See [packaging status](#packaging-status).
+::: tip Publishing at launch
+`@mozia/react-native` **0.3.0**, the version this page describes, ships with the upcoming
+Core 1.2.0 and is **publishing at launch** — not yet on npm. It depends on `@mozia/js`
+`^0.4.0`, which also publishes at launch. The examples below are type-checked against it.
+See [packaging status](#packaging-status).
 :::
 
 **Requires React 18+, React Native 0.72+, and the `@react-native-community/netinfo`
@@ -124,8 +125,8 @@ Release blockers, not usage problems. They do not affect the code above.
 
 | | |
 |---|---|
-| npm | `@mozia/react-native` 0.2.0 (`latest`); the registry also lists a `0.0.0-stage` placeholder created by npm's staged publishing |
-| Dependency | `@mozia/js` `^0.3.0`, on npm |
+| npm | `@mozia/react-native` 0.3.0, publishing at launch (not yet on npm); earlier a `0.0.0-stage` placeholder and the 0.2.0 preview reached npm through staged publishing |
+| Dependency | `@mozia/js` `^0.4.0`, publishing at launch |
 | Contents | ships `src` only — your bundler compiles it |
 
 ## Full API

@@ -45,10 +45,10 @@ ACL shown on every row.
 | **React** | [Guide](/frameworks/react) | <span class="mz-ok">Executed</span> — rendered in a browser |
 | **Next.js** | [Guide](/frameworks/nextjs) | <span class="mz-ok">Executed</span> — server-rendered |
 | **Vue** | [Guide](/frameworks/vue) | <span class="mz-ok">Executed</span> — rendered in a browser |
-| **React Native** | [Guide](/sdks/react-native) | <span class="mz-warn">Compiles</span> · <span class="mz-ok">npm 0.2.0</span> |
-| **Flutter** | [Guide](/sdks/flutter) | <span class="mz-warn">Analyses</span> · <span class="mz-ok">pub.dev 1.0.0</span> |
-| **Swift / iOS** | [Guide](/sdks/ios) | <span class="mz-warn">Compiles</span> · <span class="mz-ok">tag 1.0.0</span> |
-| **Kotlin / Android** | [Guide](/sdks/android) | <span class="mz-warn">Compiles</span> · <span class="mz-ok">Maven Central 1.0.0</span> |
+| **React Native** | [Guide](/sdks/react-native) | <span class="mz-warn">Compiles</span> · <span class="mz-ok">npm 0.3.0 (at launch)</span> |
+| **Flutter** | [Guide](/sdks/flutter) | <span class="mz-warn">Analyses</span> · <span class="mz-ok">pub.dev 1.1.0 (at launch)</span> |
+| **Swift / iOS** | [Guide](/sdks/ios) | <span class="mz-warn">Compiles</span> · <span class="mz-ok">tag 1.1.0 (at launch)</span> |
+| **Kotlin / Android** | [Guide](/sdks/android) | <span class="mz-warn">Compiles</span> · <span class="mz-ok">Maven Central 1.1.0 (at launch)</span> |
 | **REST** | [Reference](/api/) | <span class="mz-ok">Executed</span> — any HTTP client |
 
 </div>
@@ -113,14 +113,15 @@ the next and previous page; see [Data](/guide/data#pagination).
 - **[CLI](/sdks/cli)** and the **[CLI command reference](/sdks/cli-reference)**
 
 ::: warning Current status
-These pages describe **Mozia Core 1.1.2**, the current release (tag `v1.1.2`), a security
-and correctness release on top of **1.1.1** and **1.1.0**, which build on **1.0.0**, the
-first stable release. Each was qualified on PostgreSQL 16 with PHP 8.2 and 8.4 — see
-[Release status](/guide/compatibility#release-status). The REST API is usable
-with any HTTP client. `@mozia/js` **0.3.0**, `@mozia/react-native` **0.2.0** and
-[`mozia-cli`](/sdks/cli) **0.2.0** are on npm, and the Flutter, iOS and Android SDKs
-**1.0.0** are on pub.dev, as a Swift package tag and on Maven Central — see
-[SDK status](/sdks/) before you install.
+These pages target the upcoming **Mozia Core 1.2.0** (not yet published), which adds MySQL
+and MariaDB support (fresh installation only) on top of **1.1.2**, the last published release
+(tag `v1.1.2`). 1.1.2 is a security and correctness release on top of **1.1.1** and **1.1.0**,
+which build on **1.0.0**, the first stable release. Each published release was qualified on
+PostgreSQL 16 with PHP 8.2 and 8.4 — see [Release status](/guide/compatibility#release-status).
+The REST API is usable with any HTTP client. The SDKs that ship with Core 1.2.0 —
+`@mozia/js` **0.4.0**, `@mozia/react-native` **0.3.0**, [`mozia-cli`](/sdks/cli) **0.2.0**, and
+the Flutter, iOS and Android SDKs **1.1.0** — are **publishing at launch** (not yet on npm,
+pub.dev, Maven Central or as a Swift package tag) — see [SDK status](/sdks/) before you install.
 :::
 
 ## Scope

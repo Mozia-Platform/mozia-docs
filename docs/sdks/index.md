@@ -1,33 +1,35 @@
 # SDK status
 
 ::: warning Read the version column before installing
-`@mozia/js` **0.3.0**, `@mozia/react-native` **0.2.0** and `mozia-cli` **0.2.0** are on
-npm, and the Flutter, iOS and Android SDKs **1.0.0** are on pub.dev, as a Swift package tag
-and on Maven Central, at the versions documented here. The REST API works with any HTTP
-client — see the [API reference](/api/).
+The SDKs that ship with the upcoming Core 1.2.0 — `@mozia/js` **0.4.0**,
+`@mozia/react-native` **0.3.0**, `mozia-cli` **0.2.0**, and the Flutter, iOS and Android SDKs
+**1.1.0** — are **publishing at launch**: they are not yet on npm, pub.dev, Maven Central or
+as a Swift package tag. The versions documented here are those launch versions. The REST API
+works with any HTTP client — see the [API reference](/api/).
 :::
 
 ## Availability
 
-| SDK | Source version | On its registry | Installable now |
+| SDK | Launch version | On its registry | Installable |
 | --- | --- | --- | --- |
-| [JavaScript](/sdks/javascript) | 0.3.0 | **npm: 0.3.0** (`latest`) | ✅ `npm install @mozia/js` |
-| [CLI](/sdks/cli) | 0.2.0 | **npm: 0.2.0** (`latest`) | ✅ `npm install -g mozia-cli` |
-| [React Native](/sdks/react-native) | 0.2.0 | **npm: 0.2.0** (`latest`) | ✅ `npm install @mozia/react-native` |
-| [Flutter](/sdks/flutter) | 1.0.0 | **pub.dev: 1.0.0** | ✅ `flutter pub add mozia_flutter` |
-| [iOS](/sdks/ios) | 1.0.0 | **tag `1.0.0`** (Swift Package Manager) | ✅ `.package(url: "https://github.com/Mozia-Platform/mozia-ios.git", from: "1.0.0")` |
-| [Android](/sdks/android) | 1.0.0 | **Maven Central: 1.0.0** | ✅ `implementation("io.github.mozia-platform:mozia-android:1.0.0")` |
+| [JavaScript](/sdks/javascript) | 0.4.0 | publishing at launch (not yet on npm) | at launch: `npm install @mozia/js@^0.4.0` |
+| [CLI](/sdks/cli) | 0.2.0 | publishing at launch (not yet on npm) | at launch: `npm install -g mozia-cli@0.2.0` |
+| [React Native](/sdks/react-native) | 0.3.0 | publishing at launch (not yet on npm) | at launch: `npm install @mozia/react-native@^0.3.0` |
+| [Flutter](/sdks/flutter) | 1.1.0 | publishing at launch (not yet on pub.dev) | at launch: `flutter pub add mozia_flutter` |
+| [iOS](/sdks/ios) | 1.1.0 | publishing at launch (not yet tagged) | at launch: `.package(url: "https://github.com/Mozia-Platform/mozia-ios.git", from: "1.1.0")` |
+| [Android](/sdks/android) | 1.1.0 | publishing at launch (not yet on Maven Central) | at launch: `implementation("io.github.mozia-platform:mozia-android:1.1.0")` |
 
-Each install line above installs the version this documentation describes. The JavaScript,
-React Native and CLI packages keep their own 0.x versions; the native SDKs debut at 1.0.0.
-Version numbers are independent per component ([Mozia Platform releases](/guide/compatibility#mozia-platform-releases)).
+Each install line above installs the launch version this documentation describes, once it is
+published. The JavaScript, React Native and CLI packages keep their own 0.x versions; the
+native SDKs are at 1.1.0. Version numbers are independent per component
+([Mozia Platform releases](/guide/compatibility#mozia-platform-releases)).
 
-Checked against the registries on 2026-11-27: npm lists `@mozia/js` 0.1.0, 0.2.0 and
-0.3.0 (`latest` 0.3.0), `@mozia/react-native` 0.2.0 (`latest`; the registry also lists a
-`0.0.0-stage` placeholder created by npm's staged publishing) and `mozia-cli` 0.1.0 and
-0.2.0 (`latest` 0.2.0). Checked on YYYY-MM-DD: pub.dev lists `mozia_flutter` 1.0.0, Maven
-Central lists `io.github.mozia-platform:mozia-android` 1.0.0, and the iOS repository has the
-tag `1.0.0`.
+The Android SDK's 1.0.0 → 1.1.0 is a minor bump that fixes the record-receipt
+`NullPointerException`; review binary compatibility before release.
+
+None of the launch SDK versions above is on its registry yet; they publish at launch. Earlier
+0.x previews (for example `@mozia/js` 0.1.0–0.3.0 and the 0.2.0 React Native and CLI previews)
+that reached npm during staged publishing are superseded by the launch versions.
 
 ## Support contract
 
@@ -71,30 +73,36 @@ app key, host, port and TLS flag of your deployment; there is no safe default.
 
 "Tests pass" is not the same as "ready". These are separated deliberately.
 
+Figures below are from the pre-launch verification of each SDK line (the 0.3.0 JavaScript,
+0.2.0 React Native, 1.0.0 native and 0.2.0 CLI builds). The launch versions (`@mozia/js`
+0.4.0, `@mozia/react-native` 0.3.0, the native 1.1.0 SDKs) carry the receipt and list-`data`
+fixes; re-verification against the upcoming Core 1.2.0 is pending.
+
 | SDK | Unit / contract tests | Live against Mozia Core | Device / runtime |
 | --- | --- | --- | --- |
-| JavaScript (npm 0.3.0) | ✅ 97 tests | ✅ live suites against Core 1.0.0; probes against the 1.1.0 release candidate (SDK 6/6, realtime 10/10) | browser runtime not verified |
-| React Native (npm 0.2.0) | ✅ 29 tests | through `@mozia/js` | ✅ Android release build on an emulator against Core 1.0.0 (19/19 in-app steps); **iOS not run** |
-| Flutter (0.2.0, not published) | ✅ 50 tests | not yet verified against 1.1 | not verified |
-| iOS (0.2.0, not published) | ✅ in CI | pending | simulator and device pending |
-| Android (0.2.0, not published) | ✅ in CI | pending | emulator and device pending |
-| CLI (npm 0.2.0) | ✅ 213 tests, Node 20/22/24 and Windows | ✅ live suite against Core 1.0.0 | n/a |
+| JavaScript (0.4.0 at launch) | ✅ 97 tests (0.3.0 line) | ✅ live suites against Core 1.0.0; probes against the 1.1.0 release candidate (SDK 6/6, realtime 10/10) | browser runtime not verified |
+| React Native (0.3.0 at launch) | ✅ 29 tests (0.2.0 line) | through `@mozia/js` | ✅ Android release build on an emulator against Core 1.0.0 (19/19 in-app steps); **iOS not run** |
+| Flutter (1.1.0 at launch) | ✅ 50 tests | not yet verified against 1.1 | not verified |
+| iOS (1.1.0 at launch) | ✅ in CI | pending | simulator and device pending |
+| Android (1.1.0 at launch) | ✅ in CI | pending | emulator and device pending |
+| CLI (0.2.0 at launch) | ✅ 213 tests, Node 20/22/24 and Windows | ✅ live suite against Core 1.0.0 | n/a |
 
 The Flutter, iOS and Android 1.0.0 runs above used a disposable Core 1.1.0 on PostgreSQL
 18.3; the SDKs only see Core's REST and realtime API, and Core 1.1.0 itself was qualified on
 PostgreSQL 16. Earlier native runs against a pre-1.0 Core are not counted here.
 
-The Flutter, iOS and Android SDKs 1.0.0 are **stable** releases: their public API follows
-semantic versioning, so an incompatible change needs a new major version. They were marked
-stable only after qualification against Core 1.1.0 and verified publication; passing unit tests
-alone was not treated as sufficient. The JavaScript and React Native SDKs and the CLI are 0.x
+The Flutter, iOS and Android SDKs 1.1.0 are **stable** releases: their public API follows
+semantic versioning, so an incompatible change needs a new major version. They are publishing
+at launch (not yet on their registries); passing unit tests alone was not treated as
+sufficient for a stable mark. The JavaScript and React Native SDKs and the CLI are 0.x
 and are not marked stable. Stable does not lift feature limits: realtime is **Beta** in Core 1.1
-and in every SDK, push and Cloud Code are not available, and device coverage is only what the
+and 1.2 and in every SDK, push and Cloud Code are not available, and device coverage is only what the
 table above lists.
 
 ## Core 1.1.2
 
-Core 1.1.2, the current release, sends two response shapes that not every SDK handles:
+Core 1.1.2, the last published release (and the upcoming Core 1.2.0), sends two response
+shapes that not every SDK handles:
 
 - **The write receipt:** a create or update of a record the caller may not read afterwards
   returns `{id, app_id, collection_id, readable: false, created_at, updated_at}` with no
@@ -103,23 +111,22 @@ Core 1.1.2, the current release, sends two response shapes that not every SDK ha
   object whose keys are exactly `"0"` … `"n-1"` ([Response shapes](/api/records#response-shapes)).
   This is not new, but 1.1.2 makes it documented behaviour.
 
-The native SDK releases 1.0.0 (Flutter on pub.dev, iOS tag `1.0.0`, Android on Maven
-Central as `io.github.mozia-platform:mozia-android`) were published on 2026-11-28, after the
-registry check above; the rest of this page and the per-SDK pages still describe the 0.2.0
-candidates and are being updated. Against Core 1.1.2:
+The pre-launch native SDK builds (Flutter, iOS and Android 1.0.0) and the 0.3.0 JavaScript /
+0.2.0 React Native builds did not all handle these shapes. The launch versions carry the
+fixes and are publishing at launch (not yet on their registries). Against Core 1.1.2 / 1.2.0:
 
-| SDK | Status | Fix |
+| SDK | Status of the pre-launch build | Fix (launch version) |
 | --- | --- | --- |
-| Android 1.0.0 | **Crashes** on a receipt (`NullPointerException` on `record.data`); a non-empty list `data` fails the call and a whole query page | **Must be fixed before the public launch.** A fixed Android release is **pending release**; its version number is announced with the release |
-| Flutter 1.0.0 | **Throws** a Dart `TypeError` on any list `data`, failing a whole query page; a receipt decodes as an empty record | **Must be fixed before the public launch.** A fixed Flutter release is **pending release**; its version number is announced with the release |
-| `@mozia/js` 0.3.0, `@mozia/react-native` 0.2.0 | pass the receipt and list `data` through, but the types declare `data` as always present | the next `@mozia/js` and `@mozia/react-native` releases, **pending release** (breaking type change) |
-| iOS 1.0.0 | decodes the receipt as an empty record; a non-empty list `data` is silently lost | lower priority; the next iOS release, **pending release** |
+| Android 1.0.0 | **Crashes** on a receipt (`NullPointerException` on `record.data`); a non-empty list `data` fails the call and a whole query page | Fixed in Android **1.1.0**, publishing at launch (a minor bump; review binary compatibility before release) |
+| Flutter 1.0.0 | **Throws** a Dart `TypeError` on any list `data`, failing a whole query page; a receipt decodes as an empty record | Fixed in Flutter **1.1.0**, publishing at launch |
+| `@mozia/js` 0.3.0, `@mozia/react-native` 0.2.0 | pass the receipt and list `data` through, but the types declare `data` as always present | `@mozia/js` **0.4.0** and `@mozia/react-native` **0.3.0**, publishing at launch (breaking type change) |
+| iOS 1.0.0 | decodes the receipt as an empty record; a non-empty list `data` is silently lost | Fixed in iOS **1.1.0**, publishing at launch |
 | CLI 0.2.0 | prints responses as received | none needed |
 
-None of the fixed releases has been published or verified against Core 1.1.2. Until they
-are: check `readable === false` before reading fields from a write result, do not give
-`data` the top-level keys `"0"` … `"n-1"`, and with the Android SDK avoid writes that can
-return a receipt.
+None of the launch SDK versions has been published or verified against Core 1.1.2 / 1.2.0
+yet; they publish at launch. Until then: check `readable === false` before reading fields
+from a write result, do not give `data` the top-level keys `"0"` … `"n-1"`, and with a
+pre-launch Android build avoid writes that can return a receipt.
 
 ## Using Mozia today
 
