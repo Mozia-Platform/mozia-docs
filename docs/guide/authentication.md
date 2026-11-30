@@ -24,13 +24,15 @@ What each key **type** may do is fixed per type; see [Keys](/api/keys#types).
 
 | Key type | Ship in a client? | What it can do |
 | --- | --- | --- |
-| `client_key`, `javascript_key`, `dotnet_key` | Yes | Read records **in collections opened to public keys**, write analytics, subscribe to realtime. **No writes, no uploads.** |
-| `rest_api_key`, `master_key`, `webhook_key`, `file_key` | **No — server only** | Record and file writes across the app, without per-user ACL |
+| `client_key`, `javascript_key`, `dotnet_key` | Yes | Read records **in collections opened to public keys**, and there only records with no `read` grant (never a record an app user created); write analytics; subscribe to realtime. **No writes, no uploads.** |
+| `rest_api_key`, `write`, `admin`, `master_key` | **No — server only** | Record and file writes across the app, without per-user ACL. Only `master_key` reads records that carry a `read` grant ([What a key reads](/api/keys#what-a-key-reads)) |
+| `read`, `file_key`, `webhook_key` | **No — server only** | `read`: read-only access; `file_key`: files only; `webhook_key`: nothing |
 
 ::: danger Never ship a secret key in a client
 A key compiled into a mobile app or served in a JavaScript bundle is public: it can be read from
-the bundle, a decompiled binary or network traffic. Secret key types carry write access to every
-record in the app, so a leaked one is a full data breach. Client applications use a public key
+the bundle, a decompiled binary or network traffic. `rest_api_key`, `write`, `admin` and
+`master_key` can overwrite or delete every record in the app, so a leaked one is a full data
+breach. Client applications use a public key
 plus an app-user session token.
 :::
 
@@ -135,7 +137,10 @@ What the server enforces for a session:
   stripped from an app user's update.
 - Expired or revoked sessions are rejected, and a session is valid only for the app that issued it.
 
-To publish a record to every reader, set the ACL on create:
+To make a record readable by every signed-in app user the collection lets read, set the
+ACL on create. `read.public: true` does not reach public keys or non-master server keys:
+those read only records with no `read` grant
+([What a key reads](/api/keys#what-a-key-reads)).
 
 ```ts
 await client.records.create(appId, collectionId, { title: 'Announcement' }, {

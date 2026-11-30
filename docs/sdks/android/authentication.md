@@ -22,7 +22,8 @@ val mozia = Mozia(MoziaConfig(
 ::: danger Never ship a secret key in a client
 `appKey` in a mobile app must be a public key type — `javascript_key`, `client_key` or
 `dotnet_key`. A secret key (`rest_api_key`, `master_key`, `webhook_key`, `file_key`) can be read
-out of a shipped binary and carries write access to every record in the app.
+out of a shipped binary; `rest_api_key` and `master_key` can overwrite or delete every record
+in the app.
 :::
 
 A public key alone cannot create, update or delete records, or upload files — the server returns

@@ -35,10 +35,11 @@ the REST API is the supported interface.
 
 ### Push, functions and installations
 
-Mozia Core serves push, cloud functions, hooks and device installations **only** to a
-caller holding a server key (`X-Mozia-Api-Key`) or a dashboard session — never to an
-app key. Even then, `push/send` answers `501 PUSH_UNAVAILABLE` and creating, activating
-or invoking a function answers `503 CLOUD_CODE_DISABLED`
+Mozia Core serves push and device installations **only** to a caller holding a server
+key (`X-Mozia-Api-Key`) or a dashboard session, and cloud functions and hooks only to a
+dashboard session (no key type, not even the master key, may manage or invoke them) —
+never to an app key. Even then, `push/send` answers `501 PUSH_UNAVAILABLE` and creating,
+activating or invoking a function answers `503 CLOUD_CODE_DISABLED`
 ([Supported features](/guide/features)).
 
 A client app must never hold a server key, so the client SDKs (JavaScript, React
@@ -75,13 +76,42 @@ app key, host, port and TLS flag of your deployment; there is no safe default.
 | Flutter (0.2.0, not published) | ✅ 50 tests | not yet verified against 1.1 | not verified |
 | iOS (0.2.0, not published) | ✅ in CI | pending | simulator and device pending |
 | Android (0.2.0, not published) | ✅ in CI | pending | emulator and device pending |
-| CLI (0.2.0, npm publication pending) | ✅ 213 tests, Node 20/22/24 and Windows | ✅ live suite against Core 1.0.0 | n/a |
+| CLI (npm 0.2.0) | ✅ 213 tests, Node 20/22/24 and Windows | ✅ live suite against Core 1.0.0 | n/a |
 
 Earlier live, simulator and emulator runs were made against a pre-1.0 Core on
 PostgreSQL 18.3. They showed transport and decoding at the time, but they are not
 evidence for Core 1.0.0 on PostgreSQL 16 and are not counted here.
 
 No SDK is marked stable. Passing unit tests was not treated as sufficient for that.
+
+## Core 1.1.2
+
+Core 1.1.2, the current release, sends two response shapes that not every SDK handles:
+
+- **The write receipt:** a create or update of a record the caller may not read afterwards
+  returns `{id, app_id, collection_id, readable: false, created_at, updated_at}` with no
+  `data` ([Write responses](/api/records#write-responses)).
+- **List-shaped `data`:** `[]` when every field is hidden from the caller, and a list for an
+  object whose keys are exactly `"0"` … `"n-1"` ([Response shapes](/api/records#response-shapes)).
+  This is not new, but 1.1.2 makes it documented behaviour.
+
+The native SDK releases 1.0.0 (Flutter on pub.dev, iOS tag `1.0.0`, Android on Maven
+Central as `io.github.mozia-platform:mozia-android`) were published on 2026-11-28, after the
+registry check above; the rest of this page and the per-SDK pages still describe the 0.2.0
+candidates and are being updated. Against Core 1.1.2:
+
+| SDK | Status | Fix |
+| --- | --- | --- |
+| Android 1.0.0 | **Crashes** on a receipt (`NullPointerException` on `record.data`); a non-empty list `data` fails the call and a whole query page | **Must be fixed before the public launch.** A fixed Android release is **pending release**; its version number is announced with the release |
+| Flutter 1.0.0 | **Throws** a Dart `TypeError` on any list `data`, failing a whole query page; a receipt decodes as an empty record | **Must be fixed before the public launch.** A fixed Flutter release is **pending release**; its version number is announced with the release |
+| `@mozia/js` 0.3.0, `@mozia/react-native` 0.2.0 | pass the receipt and list `data` through, but the types declare `data` as always present | the next `@mozia/js` and `@mozia/react-native` releases, **pending release** (breaking type change) |
+| iOS 1.0.0 | decodes the receipt as an empty record; a non-empty list `data` is silently lost | lower priority; the next iOS release, **pending release** |
+| CLI 0.2.0 | prints responses as received | none needed |
+
+None of the fixed releases has been published or verified against Core 1.1.2. Until they
+are: check `readable === false` before reading fields from a write result, do not give
+`data` the top-level keys `"0"` … `"n-1"`, and with the Android SDK avoid writes that can
+return a receipt.
 
 ## Using Mozia today
 

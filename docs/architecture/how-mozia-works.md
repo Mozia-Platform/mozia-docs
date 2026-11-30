@@ -42,7 +42,9 @@ SDK or REST sends a request with `X-Mozia-App-Key` (and optionally `X-Mozia-Sess
 ### 3. Collection access
 
 - Route resolves app and collection
-- Permissions are checked (e.g. `records.read`, `records.create`)
+- Permissions are checked: a key by its type's capabilities (e.g. `records.read`,
+  `records.create`); an app user by the collection's `app_user_permissions`; a public key
+  also by `public_key_permissions`; a dashboard account by its role
 
 ### 4. Query engine
 
@@ -55,7 +57,9 @@ For read operations:
 ### 5. ACL check
 
 - Per-record ACL is evaluated
-- User must have read access to see the record
+- User must have read access to see the record (app users have no roles: only
+  `app_users` grants, `read.public` and their own records count for them)
+- Other keys read only records with no `read` grant
 - Master key bypasses ACL
 
 ### 6. Event emitted
