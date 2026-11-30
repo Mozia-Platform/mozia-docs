@@ -5,7 +5,7 @@ the JavaScript SDK instead of `curl`.
 
 ::: info Versions
 This walkthrough uses `mozia-cli` **0.2.0** and `@mozia/js` **0.4.0**, the versions that ship
-with the upcoming Core 1.2.0 and are **publishing at launch** (not yet on npm). The tested install contract is Core's
+with Core 1.2.0 and are **published** on npm. The tested install contract is Core's
 [`docs/GETTING_STARTED.md`](https://github.com/Mozia-Platform/mozia-core/blob/main/docs/GETTING_STARTED.md).
 :::
 
@@ -90,7 +90,7 @@ Skipping this step is the single most likely reason a first call returns 404.
 ## 6. Install the SDK
 
 ```bash
-npm install @mozia/js@^0.4.0   # publishing at launch
+npm install @mozia/js@^0.4.0
 ```
 
 ## 7. Create a record

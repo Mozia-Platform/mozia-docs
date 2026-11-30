@@ -135,7 +135,7 @@ unavailable. Start there rather than guessing which variable is wrong.
 `npm install -g mozia-cli@0.2.0` install the launch versions this documentation describes.
 `flutter pub add mozia_flutter`, Swift Package Manager `from: "1.1.0"` and the Gradle
 coordinates `io.github.mozia-platform:mozia-android:1.1.0` install the native SDKs. These
-launch versions are **publishing at launch** (not yet on their registries). See
+published versions are on their registries. See
 [SDK status](/sdks/). The REST API works with any HTTP client.
 
 A React Native app additionally needs `@react-native-community/netinfo` installed, or

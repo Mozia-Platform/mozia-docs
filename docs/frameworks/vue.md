@@ -13,9 +13,8 @@ cd my-app
 npm install @mozia/js
 ```
 ::: info Version
-At launch, `npm install @mozia/js@^0.4.0` installs **0.4.0**, the version these examples
-were written against; it ships with the upcoming Core 1.2.0 and is **publishing at launch**
-(not yet on npm). They were run from a locally packed build.
+`npm install @mozia/js@^0.4.0` installs **0.4.0**, the version these examples
+were written against; it ships with Core 1.2.0 and is **published** on npm. They were run from a locally packed build.
 See [SDK status](../sdks/).
 :::
 

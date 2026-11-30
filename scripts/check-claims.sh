@@ -2,9 +2,8 @@
 # Fails when the documentation repeats a claim that is false for the upcoming Mozia Core 1.2.0
 # launch set (Core 1.2.0, @mozia/js 0.4.0, @mozia/react-native 0.3.0, Flutter/iOS/Android 1.1.0,
 # mozia-cli 0.2.0), its CLI and its SDKs, or leaks internal material (project codes, private
-# paths). 1.2.0 and the bumped SDKs are publishing AT LAUNCH and are not yet on the registries;
-# rules that asserted the earlier "already published" worldview were removed for the reframe.
-# TODO at publication: re-add forward guards once the packages are actually on npm/pub.dev/Maven.
+# paths). Core 1.2.0 (tag v1.2.0) and the SDKs are published on their registries (npm, pub.dev,
+# Maven Central, SwiftPM tag); the source repositories open at public launch.
 #
 #   bash scripts/check-claims.sh            # scan this repository (docs/, README.md, package.json)
 #   bash scripts/check-claims.sh <dir>...   # scan other directories
@@ -28,7 +27,7 @@ refuses `push` and `functions` \(`501`	client SDKs refuse push/functions locally
 (Released under|licensed under) (the )?MIT|MIT [Ll]icen[sc]ed?|MIT License|© 2024 Mozia Platform|"license": "ISC"	Mozia is Apache-2.0, © 2026 Mokhlas Hussein
 self-hosted or cloud|Free cloud tier|Mozia Cloud is (now )?available|\$[0-9]+ ?/ ?mo(nth)?\b	there is no hosted Mozia service yet: Mozia Cloud is coming soon, with no pricing or dates
 log in \(or register\)|and create an account	dashboard registration is off by default
-from: "0\.[0-9]+\.[0-9]+"|io\.mozia:(android|mozia-android):|<published version>|<tagged version>	the native SDKs are 1.0.0: SwiftPM tag 1.0.0, Maven Central io.github.mozia-platform:mozia-android:1.0.0
+from: "0\.[0-9]+\.[0-9]+"|io\.mozia:(android|mozia-android):|<published version>|<tagged version>	the native SDKs are 1.1.0: SwiftPM tag 1.1.0, Maven Central io.github.mozia-platform:mozia-android:1.1.0
 YYYY-MM-DD	fill in the date the registries were checked
 /api/broadcasting/auth|private-apps\.\{appId\}	realtime auth is /api/apps/{app}/broadcasting/auth on channel private-realtime.<token>
 @mozia/js\*\* `v0\.2\.0`	the documented JavaScript SDK is 0.3.0

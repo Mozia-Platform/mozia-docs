@@ -113,15 +113,16 @@ the next and previous page; see [Data](/guide/data#pagination).
 - **[CLI](/sdks/cli)** and the **[CLI command reference](/sdks/cli-reference)**
 
 ::: warning Current status
-These pages target the upcoming **Mozia Core 1.2.0** (not yet published), which adds MySQL
-and MariaDB support (fresh installation only) on top of **1.1.2**, the last published release
-(tag `v1.1.2`). 1.1.2 is a security and correctness release on top of **1.1.1** and **1.1.0**,
-which build on **1.0.0**, the first stable release. Each published release was qualified on
-PostgreSQL 16 with PHP 8.2 and 8.4 — see [Release status](/guide/compatibility#release-status).
-The REST API is usable with any HTTP client. The SDKs that ship with Core 1.2.0 —
-`@mozia/js` **0.4.0**, `@mozia/react-native` **0.3.0**, [`mozia-cli`](/sdks/cli) **0.2.0**, and
-the Flutter, iOS and Android SDKs **1.1.0** — are **publishing at launch** (not yet on npm,
-pub.dev, Maven Central or as a Swift package tag) — see [SDK status](/sdks/) before you install.
+These pages target **Mozia Core 1.2.0** (tag `v1.2.0`), the current release, which adds MySQL
+and MariaDB support (fresh installation only) on top of **1.1.2**. 1.1.2 is a security and
+correctness release on top of **1.1.1** and **1.1.0**, which build on **1.0.0**, the first
+stable release. Core 1.2.0 was qualified on PostgreSQL 16, MySQL 8.4 and MariaDB 10.11 and 11.4
+with PHP 8.2 and 8.4; the earlier releases on PostgreSQL 16 — see
+[Release status](/guide/compatibility#release-status). The REST API is usable with any HTTP
+client. The SDKs that ship with Core 1.2.0 — `@mozia/js` **0.4.0**, `@mozia/react-native`
+**0.3.0**, [`mozia-cli`](/sdks/cli) **0.2.0**, and the Flutter, iOS and Android SDKs **1.1.0** —
+are **published** on npm, pub.dev, Maven Central and as a Swift package tag — see
+[SDK status](/sdks/) before you install. The source repositories open at public launch.
 :::
 
 ## Scope

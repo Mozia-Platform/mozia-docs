@@ -3,8 +3,8 @@
 `mozia-cli` — a command-line client for apps, collections, records and keys.
 
 ::: info Version
-This page describes `mozia-cli` **0.2.0**, which ships with the upcoming Core 1.2.0 and is
-**publishing at launch** (not yet on npm). The older 0.1.0 lacks the `keys` and
+This page describes `mozia-cli` **0.2.0**, which ships with Core 1.2.0 and is
+**published** on npm. The older 0.1.0 lacks the `keys` and
 `collections permissions` commands and does not print a new app's one-time keys; check
 `mozia --version`.
 :::

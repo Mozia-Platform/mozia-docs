@@ -1,17 +1,17 @@
 # Compatibility
 
-What Mozia Core targets (the next release is 1.2.0, not yet published; 1.1.2 remains the last published release), what has actually been verified, and what is not implemented.
+What Mozia Core targets (the current release is 1.2.0, tag `v1.2.0`; 1.1.2 is the prior release), what has actually been verified, and what is not implemented.
 
 ## Database engines
 
 | Engine | Status |
 | --- | --- |
-| **PostgreSQL 16** | **The Core 1.0, 1.1 and 1.2 target**, fully supported including upgrades. Core 1.1.1 and 1.1.2 were qualified here on CircleCI (see [Release status](#release-status)); Core 1.0.0 and 1.1.0 were each qualified here on PHP 8.2 and 8.4: the full test suite, a fresh installation, the foreign-key upgrade, backup and restore, queue and scheduler, live integration, the full browser suite, two-client realtime and the nginx upload limit. 1.1.0 also ran per-collection partitioning and the Docker image at runtime. |
+| **PostgreSQL 16** | **The Core 1.0, 1.1 and 1.2 target**, fully supported including upgrades. Core 1.2.0, 1.1.1 and 1.1.2 were qualified here on CircleCI (see [Release status](#release-status)); Core 1.0.0 and 1.1.0 were each qualified here on PHP 8.2 and 8.4: the full test suite, a fresh installation, the foreign-key upgrade, backup and restore, queue and scheduler, live integration, the full browser suite, two-client realtime and the nginx upload limit. 1.1.0 also ran per-collection partitioning and the Docker image at runtime. |
 | PostgreSQL 18 | Testing of the 1.0.0 release candidate also ran here (full suite, backup and restore, realtime). Not qualified; `mozia:deployment-check` warns. |
-| MySQL 8.4 | **Supported in the upcoming Core 1.2.0** (not yet published), **fresh installation only** — there is no upgrade or migration path from an existing PostgreSQL (or other non-MySQL) deployment. Not supported in the last published release, 1.1.2. |
-| MariaDB 10.11 / 11.4 | **Supported in the upcoming Core 1.2.0** (not yet published), **fresh installation only** — there is no upgrade or migration path from an existing PostgreSQL (or other non-MariaDB) deployment. Not supported in the last published release, 1.1.2. |
+| MySQL 8.4 | **Supported in Core 1.2.0**, **fresh installation only** — there is no upgrade or migration path from an existing PostgreSQL (or other non-MySQL) deployment. Qualified in CI on PHP 8.2 and 8.4. Not supported in the prior release, 1.1.2. |
+| MariaDB 10.11 / 11.4 | **Supported in Core 1.2.0**, **fresh installation only** — there is no upgrade or migration path from an existing PostgreSQL (or other non-MariaDB) deployment. Qualified in CI on PHP 8.2 and 8.4. Not supported in the prior release, 1.1.2. |
 
-The upcoming Core 1.2.0 adds MySQL 8.4 and MariaDB 10.11 / 11.4 as supported engines for **fresh installations only**; PostgreSQL 16 remains fully supported, including upgrades. The last published release, 1.1.2, supports PostgreSQL 16 only, like 1.1.1.
+Core 1.2.0 adds MySQL 8.4 and MariaDB 10.11 / 11.4 as supported engines for **fresh installations only**; PostgreSQL 16 remains fully supported, including upgrades. The prior release, 1.1.2, supports PostgreSQL 16 only, like 1.1.1.
 
 ## PHP
 
@@ -22,7 +22,7 @@ The `db-compat-02` GitHub Actions workflow runs the regression suite on MySQL 8.
 MariaDB 10.11 and 11.4 so that a divergence in query semantics is caught early. It last
 passed on 2026-11-06, before the 1.0.0 release candidate, and did not run for the 1.0.0
 qualification. In the last published release, 1.1.2, that is regression coverage, **not**
-production support. The upcoming Core 1.2.0 (not yet published) makes MySQL 8.4 and MariaDB
+production support. Core 1.2.0 makes MySQL 8.4 and MariaDB
 10.11 / 11.4 supported engines for **fresh installations only**.
 
 ## Query semantics
@@ -63,7 +63,7 @@ is **off** unless `MOZIA_PAYMENTS_ENABLED=true`, and it is not supported in Mozi
 
 Core 1.1.2, the last published release, is a security and correctness patch on top of 1.1.1. It has
 no database migrations, no dependency changes and no new settings, and supports PostgreSQL
-16 only: MySQL and MariaDB support arrives in the upcoming Core 1.2.0 (not yet published),
+16 only: MySQL and MariaDB support arrives in Core 1.2.0,
 fresh installation only. Changes a client or operator sees:
 
 - **Write receipts.** A record create or update (`POST`, `PUT`, `PATCH`) returns the record
@@ -110,13 +110,12 @@ Upgrading needs a few steps first ([Operations](/guide/operations#upgrading-to-1
 
 ## Release status
 
-These pages target the upcoming Mozia Core **1.2.0** (not yet published), which adds MySQL and
-MariaDB support (fresh installation only) on top of **1.1.2**, the last published release.
-1.1.2 is itself a security and correctness release on top of **1.1.1** and **1.1.0**, which
-build on **1.0.0**, the first stable release. The last published source is the `v1.1.2` tag of
-the Core repository; 1.2.0 is not yet tagged or published. The 1.1.2 changes are listed under
-[Core 1.1.2](#core-1-1-2). Statements about qualification and verification on these pages
-refer to 1.0.0 unless they name a later release.
+These pages target Mozia Core **1.2.0** (tag `v1.2.0`), the current release, which adds MySQL
+and MariaDB support (fresh installation only) on top of **1.1.2**. 1.1.2 is itself a security
+and correctness release on top of **1.1.1** and **1.1.0**, which build on **1.0.0**, the first
+stable release. The 1.1.2 changes are listed under [Core 1.1.2](#core-1-1-2). Statements about
+qualification and verification on these pages refer to 1.0.0 unless they name a later release.
+The source repository opens at public launch.
 
 Core 1.1.1 has no database migrations and no dependency changes. Some answers change on
 purpose:
@@ -164,8 +163,8 @@ runtime.
 
 There is no published container image: build it from source as in the
 [Quick Start](/guide/quick-start). The SDKs that ship with Core 1.2.0 — `@mozia/js` 0.4.0 and
-`@mozia/react-native` 0.3.0 — are **publishing at launch** (not yet on npm). `mozia-cli` 0.2.0,
-which prints a new app's one-time keys, is also published at launch. See [SDK status](/sdks/).
+`@mozia/react-native` 0.3.0 — are **published** on npm. `mozia-cli` 0.2.0, which prints a new
+app's one-time keys, is also on npm. See [SDK status](/sdks/).
 
 ## Mozia Platform releases
 
@@ -173,12 +172,12 @@ A Mozia Platform release names a set of component versions that were released an
 together. It is not a version of Core or of any package: each component keeps its own version
 number, and a number changes only when that component ships an update.
 
-**Mozia Platform 1.0.0**, the upcoming first public release (not yet published; all components
-below are publishing at launch):
+**Mozia Platform 1.0.0**, the first public release (all components below are published; the
+source repositories open at public launch):
 
 | Component | Version |
 | --- | --- |
-| Mozia Core | **1.2.0** (upcoming, not yet tagged) |
+| Mozia Core | **1.2.0** (tag `v1.2.0`) |
 | CLI `mozia-cli` | **0.2.0** |
 | JavaScript `@mozia/js` | **0.4.0** |
 | React Native `@mozia/react-native` | **0.3.0** |
@@ -197,15 +196,15 @@ in each component's changelog.
 
 Core, the CLI and each SDK have **independent** version numbers.
 
-| Component | Version for Core 1.2 (upcoming) | Where to get it (at launch) |
+| Component | Version for Core 1.2 | Where to get it |
 | --- | --- | --- |
-| Mozia Core | 1.2.0 (upcoming, not yet published) | source once tagged; build the Docker image locally (no published image) |
-| CLI `mozia-cli` | 0.2.0 | `npm install -g mozia-cli@0.2.0` (publishing at launch) |
-| JavaScript `@mozia/js` | 0.4.0 | `npm install @mozia/js@^0.4.0` (publishing at launch) |
-| React Native `@mozia/react-native` | 0.3.0 | `npm install @mozia/react-native@^0.3.0` (with `@mozia/js` 0.4.0) (publishing at launch) |
-| Flutter `mozia_flutter` | 1.1.0 | pub.dev: `flutter pub add mozia_flutter` (`dart pub add mozia_flutter` in a Dart package) (publishing at launch) |
-| iOS (Swift package `Mozia`) | 1.1.0 | Swift Package Manager: `.package(url: "https://github.com/Mozia-Platform/mozia-ios.git", from: "1.1.0")` (publishing at launch) |
-| Android `io.github.mozia-platform:mozia-android` | 1.1.0 | Maven Central: `implementation("io.github.mozia-platform:mozia-android:1.1.0")` (publishing at launch) |
+| Mozia Core | 1.2.0 (tag `v1.2.0`) | build the Docker image locally (no published image); source opens at public launch |
+| CLI `mozia-cli` | 0.2.0 | `npm install -g mozia-cli@0.2.0` |
+| JavaScript `@mozia/js` | 0.4.0 | `npm install @mozia/js@^0.4.0` |
+| React Native `@mozia/react-native` | 0.3.0 | `npm install @mozia/react-native@^0.3.0` (with `@mozia/js` 0.4.0) |
+| Flutter `mozia_flutter` | 1.1.0 | pub.dev: `flutter pub add mozia_flutter` (`dart pub add mozia_flutter` in a Dart package) |
+| iOS (Swift package `Mozia`) | 1.1.0 | Swift Package Manager: `.package(url: "https://github.com/Mozia-Platform/mozia-ios.git", from: "1.1.0")` |
+| Android `io.github.mozia-platform:mozia-android` | 1.1.0 | Maven Central: `implementation("io.github.mozia-platform:mozia-android:1.1.0")` |
 | Mozia Cloud | — | coming soon; not available |
 
 The Android SDK's 1.0.0 → 1.1.0 is a minor bump that fixes the record-receipt

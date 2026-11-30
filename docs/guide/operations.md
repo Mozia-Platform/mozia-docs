@@ -104,7 +104,7 @@ purpose ([Compatibility](/guide/compatibility#core-1-1-2)). Before upgrading:
   succeeded on 1.1.1 can answer `409 RELATION_DELETE_RESTRICTED`. Remove the rules you do
   not want (removing a rule removes the protection).
 - **Check your client SDKs.** The Android and Flutter SDK 1.0.0 line does not handle responses
-  1.1.2 sends; the fixes ship in the Android and Flutter **1.1.0** SDKs, publishing at launch
+  1.1.2 sends; the fixes ship in the Android and Flutter **1.1.0** SDKs
   ([SDK status](/sdks/#core-1-1-2)).
 - **Do not run `php artisan cache:clear`.** No cache action is needed. If you cache
   configuration or routes, run `php artisan config:cache` and `php artisan route:cache`

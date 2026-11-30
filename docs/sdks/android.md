@@ -2,8 +2,8 @@
 
 ## Status
 
-**1.1.0**, the version this page describes, ships with the upcoming Core 1.2.0 and is
-**publishing at launch** — not yet on Maven Central as `io.github.mozia-platform:mozia-android`.
+**1.1.0**, the version this page describes, ships with Core 1.2.0 and is
+**published** on Maven Central as `io.github.mozia-platform:mozia-android`.
 It works with Mozia Core 1.0.0 and later; the 1.0.0 line was qualified against Core 1.1.0
 (76 unit tests, 11/11 live checks, and a minified (R8) sample app on an Android 16 (API 36)
 emulator, 13/13 steps), and 1.1.0 fixes the record-receipt `NullPointerException`.

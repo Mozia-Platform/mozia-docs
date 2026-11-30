@@ -3,8 +3,8 @@
 `@mozia/js` — browser and Node, ESM, with TypeScript declarations.
 
 ::: tip Publishing at launch
-`@mozia/js` **0.4.0**, the version this page describes, ships with the upcoming Core 1.2.0
-and is **publishing at launch** — not yet on npm. At launch, `npm install @mozia/js@^0.4.0`
+`@mozia/js` **0.4.0**, the version this page describes, ships with Core 1.2.0
+and is **published** on npm. `npm install @mozia/js@^0.4.0`
 installs it. The earlier 0.1.0, 0.2.0 and 0.3.0 previews that reached npm are older clients;
 0.4.0 carries a breaking type change (record `data` is no longer declared always present).
 :::

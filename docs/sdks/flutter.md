@@ -3,7 +3,7 @@
 The Dart client for Mozia: auth, records, files and live queries.
 
 `mozia_flutter` **1.1.0**, the version this page describes, ships with the upcoming Core
-1.2.0 and is **publishing at launch** — not yet on pub.dev. It works with Mozia Core 1.0.0
+1.2.0 and is **published** on pub.dev. It works with Mozia Core 1.0.0
 and later; the 1.0.0 line was qualified against Core 1.1.0, and 1.1.0 adds the list-`data`
 fix. See [packaging status](#packaging-status).
 
@@ -122,7 +122,7 @@ HTTP status.
 
 | | |
 |---|---|
-| pub.dev | **1.1.0** (`mozia_flutter`), publishing at launch (not yet on pub.dev) |
+| pub.dev | **1.1.0** (`mozia_flutter`) on pub.dev |
 | Source | tag `1.1.0` of `Mozia-Platform/mozia-flutter`, at launch |
 | Verification | 88 tests pass, 1 skipped (the live file); 34/34 live checks against Core 1.1.0 (1.0.0 line); 1.1.0 re-verification pending |
 | Licence | Apache-2.0, with the LICENSE file pub.dev reads |
