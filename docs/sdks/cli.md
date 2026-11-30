@@ -153,6 +153,7 @@ Successful commands exit `0`; failures exit `1`.
 
 ## Known limitations
 
+- **Protected-write receipts.** When you create or update a record that your account may write but not read back, Mozia Core returns a *write receipt* — the record's `id` and timestamps with `readable: false` and no `data`. `mozia records create`/`update` **0.2.0** prints this receipt JSON as-is and does not add an explanatory note; its types also assume `data` is always present. This is cosmetic: no data is lost and the command does not fail. Read `readable: false` as "created, but this account cannot read it back." A later CLI release adds a friendly message.
 - 0.2.0 is Apache-2.0; the previously published 0.1.0 was labelled MIT in its metadata (its LICENSE file is Apache-2.0).
 - CLI tokens currently have wildcard API abilities; see [Token abilities](/guide/security#token-abilities).
 - Windows interactive prompts were not independently exercised; Windows command and token tests pass.
