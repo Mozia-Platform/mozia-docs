@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
-# Fails when the documentation repeats a claim that is false for Mozia Core 1.1.0, its CLI and
-# its SDKs, or leaks internal material (project codes, private paths).
+# Fails when the documentation repeats a claim that is false for the upcoming Mozia Core 1.2.0
+# launch set (Core 1.2.0, @mozia/js 0.4.0, @mozia/react-native 0.3.0, Flutter/iOS/Android 1.1.0,
+# mozia-cli 0.2.0), its CLI and its SDKs, or leaks internal material (project codes, private
+# paths). 1.2.0 and the bumped SDKs are publishing AT LAUNCH and are not yet on the registries;
+# rules that asserted the earlier "already published" worldview were removed for the reframe.
+# TODO at publication: re-add forward guards once the packages are actually on npm/pub.dev/Maven.
 #
 #   bash scripts/check-claims.sh            # scan this repository (docs/, README.md, package.json)
 #   bash scripts/check-claims.sh <dir>...   # scan other directories
@@ -25,13 +29,10 @@ refuses `push` and `functions` \(`501`	client SDKs refuse push/functions locally
 self-hosted or cloud|Free cloud tier|Mozia Cloud is (now )?available|\$[0-9]+ ?/ ?mo(nth)?\b	there is no hosted Mozia service yet: Mozia Cloud is coming soon, with no pricing or dates
 log in \(or register\)|and create an account	dashboard registration is off by default
 from: "0\.[0-9]+\.[0-9]+"|io\.mozia:(android|mozia-android):|<published version>|<tagged version>	the native SDKs are 1.0.0: SwiftPM tag 1.0.0, Maven Central io.github.mozia-platform:mozia-android:1.0.0
-mozia_flutter.{0,3} is \*?\*?not on pub\.dev|[Nn]ot (yet )?(published|released|installable)[^.]*(Flutter|iOS|Android|Swift|Kotlin|native)|(Flutter|iOS|Android|native)[^.|]*(are|is) not (yet )?(published|released)|no published (package|artifact)	mozia_flutter, the iOS package and mozia-android 1.0.0 are published
 YYYY-MM-DD	fill in the date the registries were checked
 /api/broadcasting/auth|private-apps\.\{appId\}	realtime auth is /api/apps/{app}/broadcasting/auth on channel private-realtime.<token>
 @mozia/js\*\* `v0\.2\.0`	the documented JavaScript SDK is 0.3.0
 npm: 0\.1\.0|on npm only at|older\*?\*? 0\.1\.0[;,.]|0\.2\.0 is (pending|not published)|CLI 0\.2\.0\]\(/sdks/cli\) is not	mozia-cli 0.2.0 is on npm (latest)
-the upcoming release|until it is tagged	Core 1.1.0 is released (tag v1.1.0)
-0\.3\.0 is not published|0\.3\.0. is not published|[Nn]ot published to npm yet|npm has only \*\*0\.2\.0\*\*|npm has `@mozia/js` 0\.2\.0	@mozia/js 0.3.0 and @mozia/react-native 0.2.0 are on npm
 Bad request — Invalid input, validation failed	validation failures are 422 VALIDATION_ERROR
 Sanctum \(app (member|admin)\)	no team membership; owner or platform administrator session
 "my-app"\)|// slug	apps are not resolved by slug
