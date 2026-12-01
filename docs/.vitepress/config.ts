@@ -82,6 +82,7 @@ export default withMermaid(defineConfig({
       {
         text: 'More',
         items: [
+          { text: 'Push notifications (upcoming 1.3.0)', link: '/push/' },
           { text: 'Architecture', link: '/architecture/how-mozia-works' },
           { text: 'DevTools', link: '/devtools/overview' },
           { text: 'Examples', link: '/examples/blog' },
@@ -165,6 +166,7 @@ export default withMermaid(defineConfig({
             { text: 'Files', link: '/api/files' },
             { text: 'Keys', link: '/api/keys' },
             { text: 'Plugins', link: '/api/plugins' },
+            { text: 'Push notifications (upcoming 1.3.0)', link: '/api/push' },
             { text: 'Errors', link: '/api/errors' },
           ],
         },
@@ -252,6 +254,31 @@ export default withMermaid(defineConfig({
             { text: 'Chat app', link: '/examples/chat-app' },
             { text: 'E-commerce', link: '/examples/ecommerce' },
             { text: 'Social network', link: '/examples/social-network' },
+          ],
+        },
+      ],
+      '/push/': [
+        {
+          text: 'Push notifications (upcoming 1.3.0)',
+          items: [
+            { text: 'Overview', link: '/push/' },
+            { text: 'Provider setup', link: '/push/providers' },
+            { text: 'Device lifecycle', link: '/push/lifecycle' },
+            { text: 'REST API reference', link: '/api/push' },
+            { text: 'Dashboard', link: '/push/dashboard' },
+            { text: 'Operations', link: '/push/operations' },
+            { text: 'Security', link: '/push/security' },
+          ],
+        },
+        {
+          text: 'SDK guides',
+          items: [
+            { text: 'JavaScript', link: '/push/sdk-javascript' },
+            { text: 'React Native', link: '/push/sdk-react-native' },
+            { text: 'Flutter', link: '/push/sdk-flutter' },
+            { text: 'iOS', link: '/push/sdk-ios' },
+            { text: 'Android', link: '/push/sdk-android' },
+            { text: 'CLI', link: '/push/cli' },
           ],
         },
       ],
