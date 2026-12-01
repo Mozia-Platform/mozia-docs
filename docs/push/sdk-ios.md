@@ -1,8 +1,8 @@
 # Push — iOS SDK
 
-The iOS SDK wraps APNs registration and the Mozia installation calls for Swift apps. This
-page explains the lifecycle and the native responsibilities; the **exact Swift method
-names and signatures are pending** and will be filled in from the iOS SDK itself.
+The iOS SDK wraps the Mozia installation calls for Swift apps and gives you an actor that
+registers the device's APNs (or FCM) token across the app lifecycle. It is **client-only**:
+sending is a server operation and is not exposed here.
 
 ::: danger Upcoming — not in the released packages
 This describes the **candidate** iOS SDK for the unreleased Core 1.3.0. The iOS SDK has
@@ -10,49 +10,136 @@ This describes the **candidate** iOS SDK for the unreleased Core 1.3.0. The iOS 
 ([SDK status](/sdks/)). Against a released Core, no notification is sent.
 :::
 
-::: warning Signatures pending
-The concrete Swift API (type names, method signatures, async vs. completion-handler form)
-is not finalised in this document. Do not treat the snippets below as literal API — they
-show the **shape** of the flow. The exact signatures will replace the placeholders here.
+## Native boundary
+
+The SDK does **not** call `registerForRemoteNotifications()`, request notification
+permissions, or edit your entitlements. Your app:
+
+1. Requests authorization with `UNUserNotificationCenter` and registers for remote
+   notifications.
+2. Receives the **APNs device token** in
+   `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)` and converts it to a
+   lowercase hex string.
+3. Hands that token to the SDK with `pushType: .apns`. (If you deliver to Apple devices
+   through Firebase instead, hand the **FCM registration token** with `pushType: .fcm`.)
+4. Renders notifications and handles taps via `UNUserNotificationCenterDelegate`.
+
+::: warning Do not cross token types
+An **APNs device token** (hex, from `didRegister...DeviceToken`) and an **FCM registration
+token** are different values. Register the one that matches the `pushType` you pass; never
+send an APNs token as `fcm` or vice versa.
 :::
 
-## What the app must do
+## Installation methods
 
-Core stores and targets installations; it does not obtain tokens or show notifications.
-Your iOS app is responsible for:
-
-1. **Requesting authorization** with `UNUserNotificationCenter` (alerts, badges, sounds).
-2. **Registering for remote notifications** (`registerForRemoteNotifications()`), and
-   receiving the **APNs device token** in
-   `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)`.
-3. **Handing that token to the Mozia SDK** to register the installation (with a valid
-   session), using `deviceType: ios` and `pushType: apns`.
-4. **Forwarding token changes** — APNs can reissue a token — by updating the installation.
-5. **Removing the installation on logout**, while the session is still valid.
-6. **Rendering notifications** and handling taps via
-   `UNUserNotificationCenterDelegate`.
-
-## Flow (shape — signatures pending)
-
-<!-- PENDING: exact Swift API from IosAgent — replace the placeholder names/signatures below -->
+The entry point is `mozia.installations: InstallationsAPI`. All methods are
+`async throws`, require a session, and never send `app_user_id`.
 
 ```swift
-// PLACEHOLDER — not the final API. Awaiting exact signatures from the iOS SDK.
-// 1. Obtain the APNs token in the AppDelegate:
+// Obtain the APNs token in your AppDelegate, then register:
 func application(_ application: UIApplication,
                  didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
-  let token = deviceToken.map { String(format: "%02x", $0) }.joined()
+    let token = deviceToken.map { String(format: "%02x", $0) }.joined()
+    Task {
+        let installation = try await mozia.installations.register(
+            appId,
+            deviceToken: token,
+            deviceType: .ios,     // defaults to .ios
+            pushType: .apns,      // optional
+            appVersion: "1.4.0",  // optional
+            locale: "en-GB"       // optional
+        )
+        _ = installation
+    }
+}
 
-  // 2. Register the installation with Mozia (requires a session).
-  //    PENDING exact Swift signature, e.g.:
-  //    mozia.installations.register(appId: appId, deviceToken: token,
-  //                                 deviceType: .ios, pushType: .apns)
+// Rotate the token on refresh
+try await mozia.installations.updateToken(appId, "NEW_DEVICE_TOKEN")
+
+// Update metadata (and/or the token)
+try await mozia.installations.updateMetadata(appId, appVersion: "1.5.0", locale: "fr-FR")
+
+// Remove on logout (while the session is still valid)
+try await mozia.installations.remove(appId)
+```
+
+| Method | Returns | Calls |
+| --- | --- | --- |
+| `register(appId, deviceToken, deviceType: MoziaDeviceType = .ios, pushType: MoziaPushType? = nil, appVersion: String? = nil, locale: String? = nil)` | `MoziaInstallation` | `POST /me/installation` |
+| `updateToken(appId, deviceToken)` | `MoziaInstallation` | `PATCH /me/installation` |
+| `updateMetadata(appId, deviceToken: String? = nil, deviceType: MoziaDeviceType? = nil, pushType: MoziaPushType? = nil, appVersion: String? = nil, locale: String? = nil)` | `MoziaInstallation` | `PATCH /me/installation` |
+| `remove(appId)` *(`@discardableResult`)* | `InstallationRemovalResponse` | `DELETE /me/installation` |
+
+### Enums and model
+
+```swift
+enum MoziaDeviceType { case ios, android, web, desktop }
+enum MoziaPushType { case fcm, apns }
+
+struct MoziaInstallation {
+    let id: Int
+    let appId: Int
+    let deviceTokenSuffix: String?   // masked (last 6, masked) — never the raw token
+    let deviceType: String?
+    let appUserId: Int?
+    let appVersion: String?
+    let locale: String?
+    let pushType: String?
+    let createdAt: String?
+    let updatedAt: String?
 }
 ```
 
-Until the signatures land, use the [REST self-installation](/api/push#device-self-installation)
-contract as the source of truth for fields: `device_token` (required), `device_type: ios`,
-`push_type: apns`, optional `app_version` / `locale`, and **no `app_user_id`**.
+`deviceTokenSuffix` is masked; the raw token is never returned.
+
+## `MoziaPushTokenManager`
+
+A `public actor` that registers and re-registers across login, token refresh, account
+switch and logout, exposing an `AsyncStream` of states:
+
+```swift
+let manager = MoziaPushTokenManager(
+    appId: appId,
+    api: { await moziaInstallationsAPIOrNil() },   // @Sendable () async -> InstallationsAPI?
+    token: { try await currentDeviceToken() },     // @Sendable () async throws -> String?
+    deviceType: .ios,
+    pushType: .apns,        // optional
+    appVersion: "1.4.0",    // optional
+    locale: "en-GB"         // optional
+)
+
+// Observe state
+Task {
+    for await state in manager.states() {
+        switch state {
+        case .idle: break
+        case .syncing: break
+        case .registered(let suffix): _ = suffix
+        case .removed: break
+        case .failed(let code, let message): _ = (code, message)
+        }
+    }
+}
+
+// Drive it from app lifecycle events
+await manager.onLogin()          // a session became available
+await manager.onTokenRefresh()   // the platform reissued the token
+await manager.onAccountSwitch()  // a different user signed in
+await manager.onLogout()         // remove the installation
+
+let state = await manager.currentState
+```
+
+| `MoziaPushSyncState` | Meaning |
+| --- | --- |
+| `idle` | Nothing pending |
+| `syncing` | A registration attempt is in flight |
+| `registered(suffix)` | The current token is registered |
+| `removed` | The installation was removed (logout) |
+| `failed(code, message)` | The last attempt failed |
+
+The manager pulls the API and token through the closures you provide, so it can register
+whenever both a session and a token are available, in any order. {#token-manager}
 
 ## Sandbox vs. production
 
@@ -60,11 +147,24 @@ Debug builds from Xcode produce **sandbox** APNs tokens; App Store / TestFlight 
 produce **production** tokens. The provider configuration's `environment` must match the
 build whose tokens you register ([Provider setup](/push/providers#sandbox-vs-production)).
 
+## Errors
+
+| Code | Status | When |
+| --- | --- | --- |
+| `MoziaError.unauthenticated` | `0` (local) | No session — fails before any request |
+| `MoziaError.invalidArgument` | `0` (local) | Empty device token — fails before any request |
+| `INSTALLATION_OWNERSHIP_CONFLICT` | `409` | Installation owned by a different app user |
+| `INSTALLATION_TOKEN_CONFLICT` | `409` | Token already registered to another device |
+
+Resolve the `409` conflicts as in
+[Device lifecycle → conflicts](/push/lifecycle#conflicts).
+
 ## No sending from the app
 
 The iOS SDK is a **client**. It does not send notifications and does not hold a server key.
-Sending is a server operation ([JavaScript server SDK](/push/sdk-javascript#server-providers-and-send)
-/ [REST send](/api/push#send)).
+Sending is a server operation
+([JavaScript server SDK](/push/sdk-javascript#server-providers-and-send) /
+[REST send](/api/push#send)).
 
 ## Related
 

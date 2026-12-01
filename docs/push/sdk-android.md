@@ -1,9 +1,8 @@
 # Push — Android SDK
 
-The Android SDK wraps FCM registration and the Mozia installation calls for Kotlin apps.
-This page explains the lifecycle and the native responsibilities; the **exact Kotlin
-method names and signatures are pending** and will be filled in from the Android SDK
-itself.
+The Android SDK wraps the Mozia installation calls for Kotlin apps and gives you a
+lifecycle manager for registering the device's FCM token. It is **client-only**: sending
+is a server operation and is not exposed here.
 
 ::: danger Upcoming — not in the released packages
 This describes the **candidate** Android SDK for the unreleased Core 1.3.0. Nothing is
@@ -11,49 +10,144 @@ published under the Android artifact coordinates yet ([SDK status](/sdks/)). Aga
 released Core, no notification is sent.
 :::
 
-::: warning Signatures pending
-The concrete Kotlin API (class names, method signatures, suspend vs. callback form) is not
-finalised in this document. Do not treat the snippets below as literal API — they show the
-**shape** of the flow. The exact signatures will replace the placeholders here.
-:::
+## Native boundary
 
-## What the app must do
+The SDK does **not** initialise Firebase, request the notification permission, or edit your
+manifest. Your app:
 
-Core stores and targets installations; it does not obtain tokens or show notifications.
-Your Android app is responsible for:
+1. Sets up Firebase and requests the `POST_NOTIFICATIONS` permission (Android 13+).
+2. Obtains the FCM registration token and handles refresh in
+   `FirebaseMessagingService.onNewToken`.
+3. Hands the token to the SDK.
+4. Displays notifications and handles taps.
 
-1. **Requesting the notification permission** (`POST_NOTIFICATIONS` on Android 13+).
-2. **Obtaining the FCM registration token** (`FirebaseMessaging.getInstance().token`) and
-   handling refresh in `FirebaseMessagingService.onNewToken`.
-3. **Handing the token to the Mozia SDK** to register the installation (with a valid
-   session), using `deviceType: android` and `pushType: fcm`.
-4. **Forwarding token changes** from `onNewToken` by updating the installation.
-5. **Removing the installation on logout**, while the session is still valid.
-6. **Displaying notifications** and handling taps.
+Your app's Firebase project must be the **same** one whose service-account credential is
+configured as the app's FCM provider
+([Provider setup](/push/providers#fcm-http-v1-firebase-service-account)).
 
-The app's Firebase project must be the **same** one whose service-account credential is
-configured as the app's FCM provider ([Provider setup](/push/providers#fcm-http-v1-firebase-service-account)).
+## Installation methods
 
-## Flow (shape — signatures pending)
-
-<!-- PENDING: exact Kotlin API from AndroidAgent — replace the placeholder names/signatures below -->
+The entry point is `mozia.installations: InstallationsApi`. All methods are `suspend`
+functions, require a session, and never send `app_user_id` — ownership comes from the
+session.
 
 ```kotlin
-// PLACEHOLDER — not the final API. Awaiting exact signatures from the Android SDK.
+// Register this device
+val installation = mozia.installations.register(
+    appId,
+    deviceToken = "DEVICE_TOKEN",
+    deviceType = "android",   // defaults to "android"
+    pushType = "fcm",         // optional
+    appVersion = "1.4.0",     // optional
+    locale = "en-GB",         // optional
+)
+
+// Rotate the token on refresh
+mozia.installations.updateToken(appId, "NEW_DEVICE_TOKEN")
+
+// Update metadata only
+mozia.installations.updateMetadata(appId, appVersion = "1.5.0", locale = "fr-FR")
+
+// Remove on logout (while the session is still valid)
+mozia.installations.remove(appId)
+```
+
+| Method | Returns | Calls |
+| --- | --- | --- |
+| `register(appId, deviceToken, deviceType = "android", pushType?, appVersion?, locale?)` | `MoziaInstallation` | `POST /me/installation` |
+| `updateToken(appId, deviceToken)` | `MoziaInstallation` | `PATCH /me/installation` |
+| `updateMetadata(appId, deviceType?, pushType?, appVersion?, locale?)` | `MoziaInstallation` | `PATCH /me/installation` |
+| `remove(appId)` | `InstallationRemovedResponse` | `DELETE /me/installation` |
+
+### The `MoziaInstallation` model
+
+```kotlin
+data class MoziaInstallation(
+    val id: Long,
+    val appId: Long,
+    val deviceTokenSuffix: String?,   // masked (last 6, masked) — never the raw token
+    val deviceType: String?,
+    val appUserId: Long?,
+    val appVersion: String?,
+    val locale: String?,
+    val pushType: String?,
+    val createdAt: String?,
+    val updatedAt: String?,
+)
+```
+
+`deviceTokenSuffix` is masked; the raw token is never returned.
+
+## `MoziaPushTokenManager`
+
+Drives registration across token refreshes and session changes, exposing a
+`StateFlow<State>`:
+
+```kotlin
+val manager = MoziaPushTokenManager(
+    scope = coroutineScope,
+    gateway = MoziaInstallationGateway(
+        config = moziaConfig,
+        appId = appId,
+        deviceType = "android",  // defaults to "android"
+        pushType = "fcm",        // defaults to "fcm"
+        // appVersion = "1.4.0", // optional
+        // locale = "en-GB",     // optional
+    ),
+    // log = { message -> Log.d("MoziaPush", message) }, // optional
+)
+
+// Observe state
+manager.state.collect { state ->
+    when (state) {
+        is MoziaPushTokenManager.State.Inactive -> { /* nothing pending */ }
+        is MoziaPushTokenManager.State.Syncing -> { /* attempt in flight */ }
+        is MoziaPushTokenManager.State.Registered -> { /* state.installationId, state.deviceTokenSuffix */ }
+        is MoziaPushTokenManager.State.Failed -> { /* state.error: MoziaError */ }
+    }
+}
+
+// Feed it the token and the session as each becomes available (either order)
+manager.onTokenRefresh("DEVICE_TOKEN")   // suspend; from onNewToken
+manager.onSession("SESSION_TOKEN")       // suspend; when the user signs in
+manager.remove()                         // suspend; on logout
+manager.close()                          // release resources
+```
+
+| `State` | Meaning |
+| --- | --- |
+| `Inactive` | Nothing pending |
+| `Syncing` | A registration attempt is in flight |
+| `Registered(installationId, deviceTokenSuffix)` | The current token is registered |
+| `Failed(error)` | The last attempt failed; inspect `error: MoziaError` |
+
+Give the manager the token (`onTokenRefresh`) and the session (`onSession`) as each becomes
+available, in either order; it registers when both are present and re-registers on a new
+token. Call `close()` to release resources when done. {#token-manager}
+
+Wire `onTokenRefresh` from your messaging service:
+
+```kotlin
 class AppMessagingService : FirebaseMessagingService() {
-  override fun onNewToken(token: String) {
-    // Register / update the installation with Mozia (requires a session).
-    // PENDING exact Kotlin signature, e.g.:
-    // mozia.installations.register(appId, deviceToken = token,
-    //                              deviceType = DeviceType.ANDROID, pushType = PushProvider.FCM)
-  }
+    override fun onNewToken(token: String) {
+        // forward to your MoziaPushTokenManager (e.g. via your app scope)
+        appScope.launch { pushTokenManager.onTokenRefresh(token) }
+    }
 }
 ```
 
-Until the signatures land, use the [REST self-installation](/api/push#device-self-installation)
-contract as the source of truth for fields: `device_token` (required),
-`device_type: android`, `push_type: fcm`, optional `app_version` / `locale`, and **no
-`app_user_id`**.
+## Errors
+
+| Code | Status | When |
+| --- | --- | --- |
+| `UNAUTHENTICATED` | `0` (local) | No session — fails before any request |
+| `INVALID_ARGUMENT` | `0` (local) | Empty device token — fails before any request |
+| `INSTALLATION_OWNERSHIP_CONFLICT` | `409` | Installation owned by a different app user |
+| `INSTALLATION_TOKEN_CONFLICT` | `409` | Token already registered to another device |
+
+Resolve the `409` conflicts as in
+[Device lifecycle → conflicts](/push/lifecycle#conflicts): on account switch, remove under
+the previous session, then register under the new one.
 
 ## No sending from the app
 

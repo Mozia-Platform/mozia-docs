@@ -1,9 +1,8 @@
 # Push — CLI
 
-The Mozia CLI runs with **server credentials**, so it is the right place to configure
-providers and send from a terminal or a script. This page explains what the CLI does for
-push and reports Core's codes as they are; the **exact command names, flags and output are
-pending** and will be filled in from the CLI itself.
+The Mozia CLI runs the **privileged** push operations — configuring providers and sending
+— from a terminal or a script. It authenticates with your existing dashboard login, which
+Core accepts for these endpoints, so run `mozia login` first; you do not pass a server key.
 
 ::: danger Upcoming — not in the released packages
 Push commands target the **unreleased Core 1.3.0 candidate**. The CLI itself is published
@@ -12,53 +11,106 @@ to npm only at an **older** version than the candidate described across these do
 `501 PUSH_UNAVAILABLE`.
 :::
 
-::: warning Commands pending
-The concrete push command syntax (names, subcommands, flags) is **not** finalised in this
-document. Do not treat anything below as literal CLI usage — it describes the operations
-the CLI will cover. Exact commands will replace the placeholders here.
-:::
-
-## What the CLI covers
-
-Because it holds a server key, the CLI can do the **privileged** push operations — the same
-ones as [`…/push/*`](/api/push):
-
-- Configure, validate, enable/disable and remove providers (FCM / APNs).
-- Send a notification to installations, app users, channels, or an explicit broadcast.
-- Schedule a send for a future time.
-- List notification history, inspect one (with delivery-status counts), cancel, and retry.
-
-It does **not** register device installations — that is a device, session-scoped operation
-([Device lifecycle](/push/lifecycle)).
-
-## Commands (pending)
-
-<!-- PENDING: exact CLI commands from the Lead/CLI agent — replace the placeholders below -->
+## Before you start
 
 ```bash
-# PLACEHOLDER — not the final CLI syntax. Awaiting exact commands.
-# Configure a provider (write-only credentials; use a file or env, never inline secrets):
-#   mozia push providers add --app 1 --provider fcm ...        # PENDING
-# Validate it:
-#   mozia push providers validate --app 1 --config 3           # PENDING
-# Send (exactly one target):
-#   mozia push send --app 1 --title "..." --body "..." --installation 42   # PENDING
-# History / inspect / cancel / retry:
-#   mozia push notifications list --app 1                       # PENDING
+mozia login
 ```
 
-Until the commands land, the [REST API reference](/api/push) is the authoritative contract
-for paths, fields, targeting rules (exactly one target; a missing target never
-broadcasts), status codes and delivery statuses — the CLI maps onto those endpoints and
-reports Core's codes (`501 PUSH_UNAVAILABLE`, `409 PUSH_IDEMPOTENCY_CONFLICT`, `422`
-validation) unchanged.
+The CLI uses that dashboard session (a Bearer credential) for every push command below. It
+does **not** register device installations — that is a device, session-scoped operation
+([Device lifecycle](/push/lifecycle)).
 
-## Handling credentials safely
+## Providers
 
-Provider credentials are secrets. When the commands are documented, pass them from a file
-or environment variable, never inline on the command line (where they land in shell
-history and process listings). Mozia stores credentials **write-only** and never returns
-them ([secure handling](/push/providers#secure-handling)).
+```bash
+# List and inspect
+mozia push providers list --app <id>
+mozia push providers inspect --app <id> --id <config>
+
+# Configure FCM (credentials only from a file or stdin — never inline)
+mozia push providers configure fcm --app <id> \
+  --project-id <project> --environment production --enabled true \
+  --credentials-file ./firebase-service-account.json
+#   ...or: --credentials-stdin   (pipe the JSON in)
+
+# Configure APNs
+mozia push providers configure apns --app <id> \
+  --team-id <team> --key-id <key> --bundle-id com.example.app \
+  --environment sandbox --enabled true \
+  --key-file ./AuthKey.p8
+#   ...or: --key-stdin
+
+# Rotate (same inputs as configure)
+mozia push providers rotate fcm  --app <id> --credentials-file ./new-service-account.json
+mozia push providers rotate apns --app <id> --key-file ./NewAuthKey.p8
+
+# Validate (exit code 1 if the stored credentials are invalid)
+mozia push providers validate --app <id> --id <config>
+
+# Enable / disable / remove
+mozia push providers enable  --app <id> --id <config>
+mozia push providers disable --app <id> --id <config>
+mozia push providers remove  --app <id> --id <config>
+```
+
+::: warning Secrets never go on the command line
+Provider credentials are passed **only** via `--credentials-file` / `--credentials-stdin`
+(FCM) and `--key-file` / `--key-stdin` (APNs). No flag ever takes raw secret material as an
+argument, so secrets do not land in your shell history or process listing. Credentials are
+stored **write-only**; responses show safe metadata only and never return the credential
+([secure handling](/push/providers#secure-handling)).
+:::
+
+`validate` exits `1` when the stored credentials do not validate, so it is safe to use in a
+deploy check.
+
+## Send
+
+Provide **exactly one** target. A missing, empty or conflicting target is rejected — the
+CLI never broadcasts implicitly; a broadcast requires `--broadcast`.
+
+```bash
+mozia push send --app <id> --title "Order shipped" --body "Your order is on its way" \
+  --data '{"order_id":"1234"}' \
+  --installations 42,43 \
+  --idempotency-key order-1234-shipped
+```
+
+| Target flag | Targets |
+| --- | --- |
+| `--installations <ids>` | Specific installation records |
+| `--app-users <ids>` | All installations of those app users |
+| `--users <ids>` | Legacy alias of `--app-users` |
+| `--channels <names>` | Installations subscribed to those channels |
+| `--broadcast` | Every installation of the app — explicit only |
+
+| Other flag | Meaning |
+| --- | --- |
+| `--data <json>` | Arbitrary payload delivered with the notification |
+| `--idempotency-key <key>` | Repeats with the same key do not send twice |
+| `--schedule-at <iso8601>` | Defer the send to a future time |
+
+A scheduled send requires a running scheduler and persistent workers
+([Operations](/push/operations#scheduling)).
+
+## Notifications
+
+```bash
+mozia push notifications list   --app <id> [--limit <n>] [--skip <n>]
+mozia push notifications get    --app <id> --id <id>     # includes delivery-status counts
+mozia push notifications cancel --app <id> --id <id>     # before a terminal outcome
+mozia push notifications retry  --app <id> --id <id>     # retry failed deliveries
+```
+
+## What the outcomes mean
+
+The CLI reports Core's codes and statuses unchanged — `501 PUSH_UNAVAILABLE` when no
+enabled, configured provider matches the targets, `409 PUSH_IDEMPOTENCY_CONFLICT` on a
+conflicting idempotency key, `422` on a bad target. Delivery statuses report **provider**
+outcomes: `provider_accepted` means FCM/APNs accepted the message — **not** that a device
+received or displayed it — and an ambiguous result can be retried, so duplicate delivery is
+possible. See the [delivery statuses](/api/push#delivery-statuses).
 
 ## Related
 
