@@ -73,11 +73,13 @@ a client. Sending is a server operation; see below.
 
 ## Server: providers and send {#server-providers-and-send}
 
-`MoziaServer` is **server-only**. It is **not** re-exported from `@mozia/react-native`;
-importing it into a client bundle is a mistake. Construct it with a server key.
+`MoziaServer` is **server-only**. It is imported from its own entry point, `@mozia/js/server`, so it
+never enters a browser or React Native bundle; it is **not** re-exported from `@mozia/react-native`.
+A separate entry point is a packaging boundary, not a safety net — it does not stop you from putting
+a server key in a mobile app, so never do that. Construct it with a server key.
 
 ```ts
-import { MoziaServer } from '@mozia/js';
+import { MoziaServer } from '@mozia/js/server';
 
 const server = new MoziaServer({
   serverURL: 'https://your-mozia-server.com',
