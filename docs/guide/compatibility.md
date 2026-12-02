@@ -8,8 +8,18 @@ What Mozia Core targets (the current release is 1.1.0), what has actually been v
 | --- | --- |
 | **PostgreSQL 16** | **The Core 1.0 and 1.1 target.** Core 1.0.0 and 1.1.0 were each qualified here on PHP 8.2 and 8.4: the full test suite, a fresh installation, the foreign-key upgrade, backup and restore, queue and scheduler, live integration, the full browser suite, two-client realtime and the nginx upload limit. 1.1.0 also ran per-collection partitioning and the Docker image at runtime. |
 | PostgreSQL 18 | Testing of the 1.0.0 release candidate also ran here (full suite, backup and restore, realtime). Not qualified; `mozia:deployment-check` warns. |
-| MySQL 8.4 | Regression coverage only, last run 2026-11-06; not part of the 1.0.0 qualification. **Not supported in production.** |
-| MariaDB 10.11 / 11.4 | Regression coverage only, last run 2026-11-06; not part of the 1.0.0 qualification. **Not supported in production.** |
+| MySQL 8.4 | Regression coverage only, last run 2026-11-06; not part of the 1.0.0 qualification. **Not supported in production** in the current release. |
+| MariaDB 10.11 / 11.4 | Regression coverage only, last run 2026-11-06; not part of the 1.0.0 qualification. **Not supported in production** in the current release. |
+
+::: tip Upcoming in Core 1.3.0 (not yet released)
+The upcoming **Core 1.3.0** release promotes **MySQL 8.4** and **MariaDB 10.11 / 11.4** to
+first-class supported engines alongside **PostgreSQL 16**. The 1.3.0 qualification ran the full
+release matrix — all four engines on **PHP 8.2 and 8.4** (eight cells), a fresh installation per
+cell, and a released **1.2.0 → 1.3.0 upgrade replay on every engine** — with zero failed or risky
+tests. See the [Push notifications](/push/) section for the 1.3.0 database-compatibility detail,
+including the destructive-rollback note. This page describes earlier releases; it will be revised
+when 1.3.0 is tagged.
+:::
 
 ## PHP
 
