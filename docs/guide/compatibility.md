@@ -1,6 +1,6 @@
 # Compatibility
 
-What Mozia Core targets (the current release is 1.1.0), what has actually been verified, and what is not implemented.
+What Mozia Core targets (the current release is 1.2.0; the 1.0/1.1 qualification detail below predates it and is pending a 1.2.0 revision), what has actually been verified, and what is not implemented.
 
 ## Database engines
 
@@ -68,7 +68,7 @@ is **off** unless `MOZIA_PAYMENTS_ENABLED=true`, and it is not supported in Mozi
 
 ## Release status
 
-This documentation describes Mozia Core **1.1.0**, which builds on **1.0.0**, the first
+The current released Core is **1.2.0**. The narrative below describes **1.1.0** (which builds on **1.0.0**, the first
 stable release. 1.1.0 is the release these pages target: until it is tagged, its source is the
 `main` branch of the Core repository. Statements about qualification and verification on these pages refer to
 1.0.0 unless they name 1.1.0. Core 1.1.0 adds:
