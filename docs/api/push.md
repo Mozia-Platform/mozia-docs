@@ -233,7 +233,7 @@ implicit fan-out.
 
 | Status | Code | When |
 | --- | --- | --- |
-| `202` / `200` | — | Accepted and queued (or scheduled) |
+| `200` | — | Accepted and queued (or scheduled) |
 | `422` | `VALIDATION_ERROR` | Missing/empty/conflicting target, or missing `title`/`body` |
 | `409` | `PUSH_IDEMPOTENCY_CONFLICT` | Same `idempotency_key` reused with a conflicting payload |
 | `501` | `PUSH_UNAVAILABLE` | No enabled, configured provider for the targeted devices |

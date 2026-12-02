@@ -92,7 +92,7 @@ struct MoziaInstallation {
 
 `deviceTokenSuffix` is masked; the raw token is never returned.
 
-## `MoziaPushTokenManager`
+## `MoziaPushTokenManager` {#token-manager}
 
 A `public actor` that registers and re-registers across login, token refresh, account
 switch and logout, exposing an `AsyncStream` of states:
@@ -139,7 +139,7 @@ let state = await manager.currentState
 | `failed(code, message)` | The last attempt failed |
 
 The manager pulls the API and token through the closures you provide, so it can register
-whenever both a session and a token are available, in any order. {#token-manager}
+whenever both a session and a token are available, in any order.
 
 ## Sandbox vs. production
 

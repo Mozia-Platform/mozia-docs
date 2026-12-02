@@ -78,7 +78,7 @@ data class MoziaInstallation(
 
 `deviceTokenSuffix` is masked; the raw token is never returned.
 
-## `MoziaPushTokenManager`
+## `MoziaPushTokenManager` {#token-manager}
 
 Drives registration across token refreshes and session changes, exposing a
 `StateFlow<State>`:
@@ -123,7 +123,7 @@ manager.close()                          // release resources
 
 Give the manager the token (`onTokenRefresh`) and the session (`onSession`) as each becomes
 available, in either order; it registers when both are present and re-registers on a new
-token. Call `close()` to release resources when done. {#token-manager}
+token. Call `close()` to release resources when done.
 
 Wire `onTokenRefresh` from your messaging service:
 

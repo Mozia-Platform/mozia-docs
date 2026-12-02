@@ -135,14 +135,28 @@ restored database cannot use its stored credentials.
 
 ## Database compatibility
 
-Push uses the same database as the rest of Core and follows Core's
-[compatibility](/guide/compatibility) exactly:
+Push uses the same database as the rest of Core. The 1.3.0 candidate's push schema was
+qualified on every engine in Core's support matrix:
 
-- **PostgreSQL 16** is the supported engine.
-- **MySQL** and **MariaDB** have regression coverage only and are **not supported in
-  production**.
+- **PostgreSQL 16**, **MySQL 8.4**, **MariaDB 10.11** and **MariaDB 11.4**, each on a
+  supported runtime of **PHP 8.2 and PHP 8.4**.
+- A **fresh install** of the push tables was verified on every engine in that matrix.
+- The released **1.2.0 → 1.3.0 upgrade** was replayed and verified on **all four engines**:
+  the migration that adds the push provider, notification and delivery tables and links
+  installations to their app session applies cleanly on each.
 
-Do not assume push behaves identically on unsupported engines.
+### Rollback is destructive — back up first
+
+A 1.3.0 → 1.2.0 rollback is **not** a lossless round-trip. Reversing the upgrade **removes
+the new push tables and their data** — provider configurations, notifications and
+deliveries — and drops the installation↔session link the upgrade added. Anything created
+under 1.3.0 push is gone after a rollback.
+
+- **Take a full database backup before applying the 1.3.0 upgrade**, and back up the
+  application encryption key separately ([Backup](#backup)) so stored provider credentials
+  remain usable after a restore.
+- If you need the pre-upgrade state back, **restore from that backup** rather than relying
+  on the downgrade to preserve push data — it does not.
 
 ## Troubleshooting {#troubleshooting}
 
