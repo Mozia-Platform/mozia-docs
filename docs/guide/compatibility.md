@@ -8,7 +8,7 @@ context where it has not been superseded.
 
 | Engine | Status |
 | --- | --- |
-| **PostgreSQL 16** | **The Core 1.0, 1.1 and 1.2 target**, fully supported including upgrades. Core 1.2.0, 1.1.1 and 1.1.2 were qualified here on CircleCI (see [Release status](#release-status)); Core 1.0.0 and 1.1.0 were each qualified here on PHP 8.2 and 8.4: the full test suite, a fresh installation, the foreign-key upgrade, backup and restore, queue and scheduler, live integration, the full browser suite, two-client realtime and the nginx upload limit. 1.1.0 also ran per-collection partitioning and the Docker image at runtime. |
+| **PostgreSQL 16** | **A first-class engine through Core 1.3.0**, fully supported including upgrades. Core 1.3.0 qualified it on PHP 8.2 and 8.4 (full matrix + the 1.2.0 → 1.3.0 upgrade replay); 1.2.0, 1.1.1 and 1.1.2 were qualified here on CircleCI (see [Release status](#release-status)); Core 1.0.0 and 1.1.0 were each qualified here on PHP 8.2 and 8.4: the full test suite, a fresh installation, the foreign-key upgrade, backup and restore, queue and scheduler, live integration, the full browser suite, two-client realtime and the nginx upload limit. 1.1.0 also ran per-collection partitioning and the Docker image at runtime. |
 | PostgreSQL 18 | Testing of the 1.0.0 release candidate also ran here (full suite, backup and restore, realtime). Not qualified; `mozia:deployment-check` warns. |
 | **MySQL 8.4** | **Supported in Core 1.3.0.** Qualified on PHP 8.2 and 8.4 with a fresh install and the 1.2.0 → 1.3.0 upgrade replay. Before 1.3.0 this was regression coverage only, not production support. |
 | **MariaDB 10.11 / 11.4** | **Supported in Core 1.3.0.** Qualified on PHP 8.2 and 8.4 with a fresh install and the 1.2.0 → 1.3.0 upgrade replay. Before 1.3.0 this was regression coverage only, not production support. |
@@ -32,8 +32,9 @@ The `db-compat-02` GitHub Actions workflow runs the regression suite on MySQL 8.
 MariaDB 10.11 and 11.4 so that a divergence in query semantics is caught early. It last
 passed on 2026-11-06, before the 1.0.0 release candidate, and did not run for the 1.0.0
 qualification. In the last published release, 1.1.2, that is regression coverage, **not**
-production support. Core 1.2.0 makes MySQL 8.4 and MariaDB
-10.11 / 11.4 supported engines for **fresh installations only**.
+production support. Core 1.3.0 makes MySQL 8.4 and MariaDB
+10.11 / 11.4 first-class supported engines, qualified on PHP 8.2 and 8.4 with a fresh install
+and a verified 1.2.0 → 1.3.0 upgrade replay on every engine.
 
 ## Query semantics
 
@@ -73,8 +74,8 @@ is **off** unless `MOZIA_PAYMENTS_ENABLED=true`, and it is not supported in Mozi
 
 Core 1.1.2, the last published release, is a security and correctness patch on top of 1.1.1. It has
 no database migrations, no dependency changes and no new settings, and supports PostgreSQL
-16 only: MySQL and MariaDB support arrives in Core 1.2.0,
-fresh installation only. Changes a client or operator sees:
+16 only: MySQL and MariaDB support arrived in Core 1.3.0,
+including a verified upgrade path. Changes a client or operator sees:
 
 - **Write receipts.** A record create or update (`POST`, `PUT`, `PATCH`) returns the record
   only to a caller that may read it afterwards. Any other caller gets a receipt with

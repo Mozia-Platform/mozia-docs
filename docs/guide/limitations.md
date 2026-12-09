@@ -1,15 +1,14 @@
 # Known limitations
 
-Limits of Core 1.2.0 (1.1.2 is the prior release)
+Limits of Core 1.3.0 (1.2.0 is the prior release)
 that you should plan around. Excluded features
 are listed under [Supported features](/guide/features#excluded-from-mozia-core).
 
 ## Platform
 
-- **PostgreSQL 16 is fully supported, including upgrades.** The last published release, 1.1.2,
-  supports PostgreSQL 16 only; Core 1.2.0 adds MySQL 8.4 and MariaDB 10.11 / 11.4
-  as supported engines for **fresh installations only** — there is no upgrade or migration path
-  from an existing PostgreSQL deployment.
+- **PostgreSQL 16, MySQL 8.4 and MariaDB 10.11 / 11.4 are supported in Core 1.3.0**, each qualified
+  on PHP 8.2 and 8.4 with a fresh install and a verified 1.2.0 → 1.3.0 upgrade replay on every
+  engine. Rollback is destructive (it drops the new Push tables/data) — back up before upgrading.
   Core 1.0.0 was qualified on PostgreSQL 16 with PHP 8.2 and 8.4. Other PostgreSQL majors work but are not qualified;
   `mozia:deployment-check` warns on them. PHP 8.3 (the Docker image's version) is not
   separately tested.
