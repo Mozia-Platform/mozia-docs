@@ -191,6 +191,7 @@ export default withMermaid(defineConfig({
         text: 'More',
         items: [
           { text: 'Push notifications (BETA)', link: '/push/' },
+          { text: 'Webhooks (UPCOMING)', link: '/webhooks/' },
           { text: 'Architecture', link: '/architecture/how-mozia-works' },
           { text: 'DevTools', link: '/devtools/overview' },
           { text: 'Examples', link: '/examples/blog' },
@@ -276,6 +277,7 @@ export default withMermaid(defineConfig({
             { text: 'Keys', link: '/api/keys' },
             { text: 'Plugins', link: '/api/plugins' },
             { text: 'Push notifications (BETA)', link: '/api/push' },
+            { text: 'Webhooks (UPCOMING)', link: '/api/webhooks' },
             { text: 'Errors', link: '/api/errors' },
           ],
         },
@@ -388,6 +390,31 @@ export default withMermaid(defineConfig({
             { text: 'iOS', link: '/push/sdk-ios' },
             { text: 'Android', link: '/push/sdk-android' },
             { text: 'CLI', link: '/push/cli' },
+          ],
+        },
+      ],
+      '/webhooks/': [
+        {
+          text: 'Webhooks (UPCOMING)',
+          items: [
+            { text: 'Overview', link: '/webhooks/' },
+            { text: 'Getting started', link: '/webhooks/getting-started' },
+            { text: 'Subscriptions', link: '/webhooks/subscriptions' },
+            { text: 'Events and the envelope', link: '/webhooks/events' },
+            { text: 'REST API reference', link: '/api/webhooks' },
+            { text: 'Signatures and rotation', link: '/webhooks/signatures' },
+            { text: 'Delivery and retries', link: '/webhooks/delivery' },
+            { text: 'Security and privacy', link: '/webhooks/security' },
+            { text: 'Operations', link: '/webhooks/operations' },
+            { text: 'Troubleshooting', link: '/webhooks/troubleshooting' },
+          ],
+        },
+        {
+          text: 'SDK and tooling',
+          items: [
+            { text: 'JavaScript server SDK', link: '/webhooks/sdk-javascript' },
+            { text: 'CLI', link: '/webhooks/cli' },
+            { text: 'Dashboard', link: '/webhooks/dashboard' },
           ],
         },
       ],

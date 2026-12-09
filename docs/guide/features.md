@@ -34,7 +34,7 @@ Details, including what the SDKs and the CLI do: [Not included in Mozia Core](/g
 | Feature | What the API does |
 | --- | --- |
 | Cloud Code (functions, hooks) | Creating, activating or invoking answers `503 CLOUD_CODE_DISABLED`. Listing, deleting and deactivating still work, from a dashboard session. A hook left active by an earlier release makes writes to its collection fail with `503 CLOUD_CODE_DISABLED` until it is deactivated. |
-| Outbound webhooks | Not included. The `webhook_key` key type authorizes nothing. |
+| Outbound webhooks | Not in the current release (Core 1.3.0); the `webhook_key` key type authorizes nothing. An HMAC-signed outbound webhooks subsystem is in development for an upcoming Core 1.4.0 release — documented ahead of time under [Webhooks](/webhooks/). |
 | App-user roles or groups | Not included. ACL `roles` entries name dashboard roles; for app users they grant nothing ([ACL](/guide/concepts#acl-and-roles)). |
 | Payments (Stripe plugin) | Off unless `MOZIA_PAYMENTS_ENABLED=true`. Not supported even when enabled. |
 | Billing, quotas, hosted mode | Not part of Core; inert unless a hosted deployment enables them |
