@@ -10,7 +10,8 @@ and an app user who can sign in. With the narrower grants of the
 
 ## Install
 
-`npm install @mozia/js` installs **0.3.0**, the version this page documents. See
+`npm install @mozia/js@^0.4.0` installs **0.4.0**, the version this page documents;
+it ships with Core 1.2.0 and is **published** on npm. See
 [SDK status](../sdks/).
 
 ```bash

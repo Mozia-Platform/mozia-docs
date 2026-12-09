@@ -4,7 +4,9 @@ Mozia supports plugins for extending functionality. Plugins can add API routes, 
 
 ## Plugin Marketplace
 
-Enable and configure plugins per app via the REST API.
+Enable and configure plugins per app via the REST API. The per-app setting is stored for
+the plugin to read; it does not add or remove routes, and the built-in `search` route
+answers for every app ([Plugins API](/api/plugins)).
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|

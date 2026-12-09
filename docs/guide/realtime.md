@@ -2,8 +2,9 @@
 
 ::: warning Beta
 Realtime is **Beta** in Mozia Core 1.1. Delivery is **best effort and at most once**: an event
-can be lost, and is never delivered twice. Build on it for live updates, not as a source of
-truth — reload from the API when a client reconnects.
+can be lost, and is never delivered twice, and events carry no ordering guarantee. Build on it
+for live updates, not as a source of truth — query the API when a subscription becomes ready
+and again whenever a client reconnects, and apply events idempotently by record id.
 :::
 
 ## Architecture
@@ -167,7 +168,7 @@ await unsubscribe();
 
 Always pass `onError`: a subscription can be refused when you open it (a collection you may not
 read answers `404`, like one that does not exist) or lost later, and without a handler both look
-like a collection where nothing happens. In `@mozia/js` 0.3.0 a missing `reverb*` option rejects
+like a collection where nothing happens. In `@mozia/js` 0.4.0 a missing `reverb*` option rejects
 locally with `REALTIME_NOT_CONFIGURED` before any request.
 
 With DevTools enabled, [Realtime Tester](/devtools/realtime-tester) and
@@ -181,9 +182,11 @@ With DevTools enabled, [Realtime Tester](/devtools/realtime-tester) and
 | `@mozia/js` 0.3.0 against the 1.1.0 release candidate: Sign out everywhere and key revocation end live subscriptions | Local probe, 10/10 checks |
 | Transport down, transport absent, realtime queue refusing jobs: writes succeed, no failed jobs | Core 1.0.0 qualification |
 
-- The **Flutter** SDK (0.2.0, not yet published) opens the socket before it registers the
+- The **Flutter** SDK (1.0.0) opens the socket before it registers the
   subscription with Core, so with no transport running it reports a transport error (code
   `REALTIME_TRANSPORT_UNAVAILABLE`, status 0) rather than the REST `503`. It still registers
   and authorises every channel through Core.
-- The **iOS** and **Android** socket clients are implemented in their 0.2.0 sources, which are
-  not yet published; their live verification against Mozia Core is pending.
+- The **iOS** and **Android** SDKs (1.0.0) register the subscription with Core first, so a
+  deployment without a transport refuses it with the REST `503`. Their live suites against
+  Core 1.1.0 include subscribe, delivery, owner scoping, refusals and recovery after a Reverb
+  restart.

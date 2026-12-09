@@ -10,7 +10,8 @@ Defaults Core ships with, and the checks that stay your responsibility.
   `MOZIA_REGISTRATION_ENABLED=true`.
 - **Collections closed.** A new collection grants nothing to app users or public keys, and
   a refused request answers `404` so the collection's existence is not disclosed.
-- **Public keys are read-only,** and only where a collection grants public read.
+- **Public keys are read-only,** and only where a collection grants public read. There they
+  read only records with no `read` grant, so never a record an app user created.
 - **Keys are stored as hashes and shown once.** A new app gets one public key and no
   secret key unless you ask for one ([App keys](#app-keys)).
 - **CLI login is held to the Dashboard's rules.** An account with two-factor authentication
@@ -31,10 +32,13 @@ Defaults Core ships with, and the checks that stay your responsibility.
 | Kind | Types | Where it belongs |
 | --- | --- | --- |
 | **Public** | `client_key`, `javascript_key`, `dotnet_key` | In browsers and mobile apps. Anyone can read it out of the app, so it is not a secret: it identifies the app, and collection grants decide what it may read. It never writes. |
-| **Secret** | `rest_api_key`, `file_key`, `webhook_key`, `master_key` | On your servers only: a secret store or environment variables, never client code. |
+| **Secret** | `rest_api_key`, `write`, `read`, `admin`, `file_key`, `webhook_key`, `master_key` | On your servers only: a secret store or environment variables, never client code. |
 
 `master_key` **bypasses access rules**: it reads every record regardless of record ACL and
 manages keys, roles, settings and sessions. Create one only for a backend that needs it.
+Every other key reads only records with no `read` grant, which since Core 1.1.1 excludes every
+record an app user created; a backend that must read those needs the master key
+([What a key reads](/api/keys#what-a-key-reads)).
 What each type may do is listed under [Keys](/api/keys#types).
 
 ### How keys are issued (Core 1.1.0)
@@ -94,6 +98,58 @@ keys you do not use; Core 1.0.x created eight with every app.
 - **Signing out does not disable the account.** The user can sign in again with their
   password. App users belong to one app, so other apps are not affected. Core has no way
   yet to disable or ban an app user.
+
+## What stays your application's job
+
+Core enforces who the caller is, the collection grants, record ACLs, hidden fields and rate
+limits. It does not run your business rules: Cloud Code is disabled, there are no outbound
+webhooks, and in Core 1.1.2:
+
+- **Signup is open.** Anyone who knows the app id can create an app user; there is no
+  switch or allow-list, and email verification is not required to sign in or act. A grant
+  to every app user is a grant to anyone who signs up.
+- **App users cannot be disabled, banned or deleted.** Revoking their sessions signs them
+  out; they can sign in again.
+- **App users have no roles or groups.** Memberships (a team, a conversation) are your
+  data; share a record by listing app-user ids in its ACL.
+- **Values in `data` are what the client sent.** An author field such as `user_id` is not
+  checked, so an app user can claim to be anyone. Core sets only `created_by`,
+  `created_at` and `updated_at`, and readers other than the creator, server keys and
+  managing dashboard members do not see `created_by`. There are no server-only or
+  immutable fields.
+- **No concurrency control.** There are no atomic increments, transactions, conditional
+  updates (`If-Match`) or batch writes. Two concurrent updates to one record can lose one
+  of them; a counter kept in a record is not reliable.
+
+### Trusted backend pattern
+
+To enforce a rule Core does not express, make your own backend the only writer of the
+collection. This is a **design recommendation, not a production-proven recipe**: test it
+against your own policy.
+
+1. Grant app users **read only** on the collection (`app_user_permissions: {"read": true}`,
+   no `create`, `update` or `delete`). Clients keep reading and subscribing directly.
+2. Clients send their intent to your backend with their session token.
+3. Your backend verifies the user with `GET /api/apps/{app}/auth/me` and that token in
+   `X-Mozia-Session-Token`, and uses the `id` Core returns, never one the client sends.
+4. Your backend checks its own rules (membership, stock, status), then writes the record
+   with a server key, stamping the author into `data` and setting the ACL, for example
+   `{"read": {"app_users": [<member ids>]}, "write": {"app_users": []}}`.
+
+Limits to plan for:
+
+- It protects only records your backend writes, and only while the collection grants app
+  users no `create`, `update` or `delete`. A record an app user created stays readable and
+  writable by its creator.
+- A key write leaves `created_by` empty, so readers trust the author field only because no
+  client can write the collection.
+- Since Core 1.1.1 a key other than `master_key` reads only records with no `read` grant
+  ([What a key reads](/api/keys#what-a-key-reads)). A backend that must read or list the
+  records it wrote with read grants needs the master key, which also manages keys and can
+  delete the app: keep it on your server only.
+- ACLs are per record and an ACL update replaces the whole ACL. A membership change means
+  rewriting every affected record; serialise those writes per group in your backend and
+  make them safe to re-run.
 
 ## CLI tokens
 
@@ -189,8 +245,8 @@ change. App keys, app-user tokens and other Sanctum tokens are not affected.
 - [ ] `APP_KEY` generated once, stored in a secrets manager and in your secrets backup,
       never committed.
 - [ ] `php artisan mozia:deployment-check` exits `0`.
-- [ ] **No secret key type shipped in a client.** `rest_api_key`, `master_key`,
-      `webhook_key` and `file_key` are server-side only.
+- [ ] **No secret key type shipped in a client.** `rest_api_key`, `write`, `read`,
+      `admin`, `master_key`, `webhook_key` and `file_key` are server-side only.
 - [ ] No `master_key` unless a backend needs one; unused keys revoked; key management
       (`keys.manage`) limited to the people who need it.
 - [ ] Collection grants reviewed: grant the narrowest set, and remember that read and

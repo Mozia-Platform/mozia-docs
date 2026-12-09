@@ -8,7 +8,7 @@ context where it has not been superseded.
 
 | Engine | Status |
 | --- | --- |
-| **PostgreSQL 16** | **The Core 1.0 and 1.1 target.** Core 1.0.0 and 1.1.0 were each qualified here on PHP 8.2 and 8.4: the full test suite, a fresh installation, the foreign-key upgrade, backup and restore, queue and scheduler, live integration, the full browser suite, two-client realtime and the nginx upload limit. 1.1.0 also ran per-collection partitioning and the Docker image at runtime. |
+| **PostgreSQL 16** | **The Core 1.0, 1.1 and 1.2 target**, fully supported including upgrades. Core 1.2.0, 1.1.1 and 1.1.2 were qualified here on CircleCI (see [Release status](#release-status)); Core 1.0.0 and 1.1.0 were each qualified here on PHP 8.2 and 8.4: the full test suite, a fresh installation, the foreign-key upgrade, backup and restore, queue and scheduler, live integration, the full browser suite, two-client realtime and the nginx upload limit. 1.1.0 also ran per-collection partitioning and the Docker image at runtime. |
 | PostgreSQL 18 | Testing of the 1.0.0 release candidate also ran here (full suite, backup and restore, realtime). Not qualified; `mozia:deployment-check` warns. |
 | **MySQL 8.4** | **Supported in Core 1.3.0.** Qualified on PHP 8.2 and 8.4 with a fresh install and the 1.2.0 → 1.3.0 upgrade replay. Before 1.3.0 this was regression coverage only, not production support. |
 | **MariaDB 10.11 / 11.4** | **Supported in Core 1.3.0.** Qualified on PHP 8.2 and 8.4 with a fresh install and the 1.2.0 → 1.3.0 upgrade replay. Before 1.3.0 this was regression coverage only, not production support. |
@@ -31,8 +31,9 @@ test suites pass on 8.2 and 8.4. 8.3 is not separately tested beyond the 1.1.0 D
 The `db-compat-02` GitHub Actions workflow runs the regression suite on MySQL 8.4 and
 MariaDB 10.11 and 11.4 so that a divergence in query semantics is caught early. It last
 passed on 2026-11-06, before the 1.0.0 release candidate, and did not run for the 1.0.0
-qualification. That is regression coverage, **not** production support. Running Mozia on them is
-not a supported configuration.
+qualification. In the last published release, 1.1.2, that is regression coverage, **not**
+production support. Core 1.2.0 makes MySQL 8.4 and MariaDB
+10.11 / 11.4 supported engines for **fresh installations only**.
 
 ## Query semantics
 
@@ -41,8 +42,8 @@ proposed. It is the authority; this page summarises it.
 
 | Clause | Status |
 | --- | --- |
-| **C1** — missing field vs JSON null vs a value | **Implemented**, enforced on all four engines |
-| **C2** — type-sensitive equality | **Implemented**, enforced on all four engines |
+| **C1** — missing field vs JSON null vs a value | **Implemented**; last verified on all four engines on 2026-11-06 |
+| **C2** — type-sensitive equality | **Implemented**; last verified on all four engines on 2026-11-06 |
 | C5.1 / C5.2 — case sensitivity, trailing space | Implemented |
 | **C5.3** — collation does not vary results between deployments | **NOT implemented.** Pin collation explicitly if you need it. |
 | C4 — ordering and cursor pagination | **Implemented**: stable default order, previous and next cursors, `422` for unusable cursors |
@@ -67,6 +68,55 @@ no private package.
 and quota layer is not part of Core and is not documented here. A Core deployment has no
 billing or quota enforcement. Core's repository does contain a Stripe Payments plugin; it
 is **off** unless `MOZIA_PAYMENTS_ENABLED=true`, and it is not supported in Mozia Core.
+
+## Core 1.1.2
+
+Core 1.1.2, the last published release, is a security and correctness patch on top of 1.1.1. It has
+no database migrations, no dependency changes and no new settings, and supports PostgreSQL
+16 only: MySQL and MariaDB support arrives in Core 1.2.0,
+fresh installation only. Changes a client or operator sees:
+
+- **Write receipts.** A record create or update (`POST`, `PUT`, `PATCH`) returns the record
+  only to a caller that may read it afterwards. Any other caller gets a receipt with
+  exactly `id`, `app_id`, `collection_id`, `readable: false`, `created_at` and
+  `updated_at`, and no `data` ([Records](/api/records#write-responses)).
+- **Included app users are ids only for app users and public keys.** `?include=` of an
+  `app_users` relation gives them `{id, app_id, data: {}, created_at: null,
+  updated_at: null}` for every app user but an app user's own entry, whether the id exists
+  or not. An app user may name in such a relation only themselves, app users the record's
+  ACL grants and, on an update of a record they can read, ids already in its relation
+  fields; any other id gets the `422` a missing user gets ([Core concepts](/guide/concepts#record-and-field-acls)).
+- **Master keys.** Only the app owner, a member of the system Admin role that still grants
+  `keys.manage`, and super admins create, rotate or revoke a master key from the Dashboard,
+  a Dashboard session or the CLI; with an API key, only a master key does
+  ([Keys](/api/keys#managing-keys)). Core 1.1.x has no team membership
+  management, so the member rules apply only to member records that exist outside it.
+- **Keys never outlive or outrank their issuer.** A key creates, rotates or revokes only keys
+  whose capabilities it holds, and a key with an expiry creates or rotates only keys that
+  expire no later than it does.
+- **DevTools bodies.** Logged request and response bodies go only to readers who may manage
+  master keys; every other `devtools.read` holder gets `bodies_withheld: true`
+  ([DevTools](/devtools/overview)).
+- **Relation delete rules are enforced as restrict.** Deleting a record or collection still
+  referenced through a relation field with a stored `on_delete` rule answers
+  `409 RELATION_DELETE_RESTRICTED`; new or changed rules are refused with `422`
+  ([Errors](/api/errors#codes)).
+- **Record `data` keeps numeric keys** over REST, except that an object whose keys are
+  exactly `0` to `n-1`, and `{}`, are still stored and returned as lists
+  ([Response shapes](/api/records#response-shapes)).
+- **Payments plugin** (not supported in Mozia Core): `amount` must be a JSON integer or a
+  string of digits only; every JSON float, `1000.0` included, and signs, exponents,
+  booleans, `null` and objects get `422` before the provider is called.
+- **Search** is rate-limited and returns full pages with an exact `meta.total`; `%` and `_`
+  match literally.
+- **SDKs.** The Android and Flutter SDK 1.0.0 do not handle receipts (Android) or list-shaped
+  `data` (both). Fixed releases are pending release ([SDK status](/sdks/#core-1-1-2)).
+
+Core 1.1.2 was released on 2026-11-29 (tag `v1.1.2`) and qualified on CircleCI: the backend
+suite on PHP 8.2 and 8.4 with PostgreSQL 16, including an automated test of the legacy ACL
+audit SQL; the extended release gates (production install, data gates, end-to-end,
+integration, realtime gateway and Docker runtime); and the Mozia Examples security suite.
+Upgrading needs a few steps first ([Operations](/guide/operations#upgrading-to-1-1-2)).
 
 ## Release status
 

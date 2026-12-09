@@ -783,6 +783,30 @@ summary:focus-visible {
   border-radius: 6px;
 }
 
+/* "Cookie preferences" below each docs page (theme/index.js); hidden unless analytics is
+   configured. */
+.mz-doc-consent {
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+
+.mz-doc-consent button {
+  padding: 0;
+  color: var(--vp-c-text-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.mz-doc-consent button:hover {
+  color: var(--vp-c-brand-1);
+}
+
+.mz-doc-consent button:focus-visible {
+  outline: 2px solid var(--mz-focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

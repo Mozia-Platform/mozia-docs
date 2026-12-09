@@ -95,8 +95,9 @@ string `"true"`, and a query for the number `9` does not match `"9"`.
 This is implemented and covered by the query regression suite. It was measured on
 PostgreSQL 16, MySQL 8.4 and MariaDB 10.11 and 11.4 during the database-compatibility
 work, and re-run for the 1.0.0 release candidate on PostgreSQL 18 and on PostgreSQL 16 (PHP 8.2
-and 8.4). Only PostgreSQL is supported in production. See
-[Compatibility](/guide/compatibility).
+and 8.4). In the last published release, 1.1.2, only PostgreSQL is supported in production;
+MySQL 8.4 and MariaDB 10.11 / 11.4 become supported in Core 1.2.0 (not yet
+published), fresh installation only. See [Compatibility](/guide/compatibility).
 
 ## JSON null and missing fields
 
@@ -123,8 +124,9 @@ numeric fields sort numerically (`9` before `10`). Without `order`, the default 
 
 ## Pagination
 
-Two styles. Both apply the record ACL **before** counting and paging, so `total`, pages
-and cursors only ever reflect records the caller may read.
+Two styles. On the records routes, both apply the record ACL **before** counting and
+paging, so `total`, pages and cursors only ever reflect records the caller may read. This
+describes the records routes only, not search (Beta).
 
 **Offset** — `limit` (1–1000, default 20) and `skip`:
 

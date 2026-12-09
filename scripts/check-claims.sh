@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# Fails when the documentation repeats a claim that is false for Mozia Core 1.1.0, its CLI and
-# its SDKs, or leaks internal material (project codes, private paths).
+# Fails when the documentation repeats a claim that is false for the upcoming Mozia Core 1.2.0
+# launch set (Core 1.2.0, @mozia/js 0.4.0, @mozia/react-native 0.3.0, Flutter/iOS/Android 1.1.0,
+# mozia-cli 0.2.0), its CLI and its SDKs, or leaks internal material (project codes, private
+# paths). Core 1.2.0 (tag v1.2.0) and the SDKs are published on their registries (npm, pub.dev,
+# Maven Central, SwiftPM tag); the source repositories open at public launch.
 #
 #   bash scripts/check-claims.sh            # scan this repository (docs/, README.md, package.json)
 #   bash scripts/check-claims.sh <dir>...   # scan other directories
@@ -24,15 +27,16 @@ refuses `push` and `functions` \(`501`	client SDKs refuse push/functions locally
 (Released under|licensed under) (the )?MIT|MIT [Ll]icen[sc]ed?|MIT License|© 2024 Mozia Platform|"license": "ISC"	Mozia is Apache-2.0, © 2026 Mokhlas Hussein
 self-hosted or cloud|Free cloud tier|Mozia Cloud is (now )?available|\$[0-9]+ ?/ ?mo(nth)?\b	there is no hosted Mozia service yet: Mozia Cloud is coming soon, with no pricing or dates
 log in \(or register\)|and create an account	dashboard registration is off by default
-from: "0\.1\.0"|io\.mozia:android:	iOS has no release tag; Android has no artifact (provisional io.mozia:mozia-android)
-^\s*(\$ )?(dart|flutter) pub add mozia_flutter	mozia_flutter is not on pub.dev
+from: "0\.[0-9]+\.[0-9]+"|io\.mozia:(android|mozia-android):|<published version>|<tagged version>	the native SDKs are 1.1.0: SwiftPM tag 1.1.0, Maven Central io.github.mozia-platform:mozia-android:1.1.0
+YYYY-MM-DD	fill in the date the registries were checked
 /api/broadcasting/auth|private-apps\.\{appId\}	realtime auth is /api/apps/{app}/broadcasting/auth on channel private-realtime.<token>
 @mozia/js\*\* `v0\.2\.0`	the documented JavaScript SDK is 0.3.0
-0\.3\.0 is not published|0\.3\.0. is not published|[Nn]ot published to npm yet|npm has only \*\*0\.2\.0\*\*|npm has `@mozia/js` 0\.2\.0	@mozia/js 0.3.0 and @mozia/react-native 0.2.0 are on npm
+npm: 0\.1\.0|on npm only at|older\*?\*? 0\.1\.0[;,.]|0\.2\.0 is (pending|not published)|CLI 0\.2\.0\]\(/sdks/cli\) is not	mozia-cli 0.2.0 is on npm (latest)
 Bad request — Invalid input, validation failed	validation failures are 422 VALIDATION_ERROR
 Sanctum \(app (member|admin)\)	no team membership; owner or platform administrator session
 "my-app"\)|// slug	apps are not resolved by slug
 -createdAt	the timestamp field is created_at
+Mozia 1\.[0-9]	say Mozia Platform 1.x (the release set) or Mozia Core 1.x (the server); never "Mozia 1.x"
 password: 'secret'|password: "secret"	signup passwords need at least 8 characters
 carries \*\*no\*\* `Retry-After`|has no Retry-After header	a 429 carries Retry-After
 no test script and no test directory|has \*\*no runtime verification\*\*	stale CLI claim
@@ -44,6 +48,7 @@ mozia-core/(blob|tree)/[^/ ]+/docs-site	Core's docs-site is retired; link the pa
 docker pull |ghcr\.io/mozia|image: mozia/	there is no published Mozia image; build it locally
 MOZIA-[A-Z0-9]+-[A-Z0-9-]+|\bREL-[0-9]{2}\b|\bPROD-[0-9]+\b	internal project codes do not belong in public documentation
 /Users/[A-Za-z]|/private/tmp/|release-readiness-01	private local paths do not belong in public documentation
+mozia\.imokhles\.com|docs\.mozia\.|mozia-platform\.github\.io	the documentation is served at https://mozia.zossia.com/docs/
 RULES
 )
 
