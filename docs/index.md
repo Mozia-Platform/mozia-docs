@@ -19,6 +19,12 @@ hero:
       link: /guide/concepts
 ---
 
+<script setup>
+// Current SDK versions come from release-manifest.json via the data loader, so the badges
+// below never drift from the manifest. See .vitepress/versions.ts.
+import { data as v } from './.vitepress/versions.data.ts'
+</script>
+
 <div class="mz-lede">
 
 Apps, collections, typed records, app users, API keys and file storage — behind a REST
@@ -45,10 +51,10 @@ ACL shown on every row.
 | **React** | [Guide](/frameworks/react) | <span class="mz-ok">Executed</span> — rendered in a browser |
 | **Next.js** | [Guide](/frameworks/nextjs) | <span class="mz-ok">Executed</span> — server-rendered |
 | **Vue** | [Guide](/frameworks/vue) | <span class="mz-ok">Executed</span> — rendered in a browser |
-| **React Native** | [Guide](/sdks/react-native) | <span class="mz-ok">npm 0.4.0</span> |
-| **Flutter** | [Guide](/sdks/flutter) | <span class="mz-ok">pub.dev 1.2.0</span> |
-| **Swift / iOS** | [Guide](/sdks/ios) | <span class="mz-ok">SwiftPM 1.2.0</span> |
-| **Kotlin / Android** | [Guide](/sdks/android) | <span class="mz-ok">Maven Central 1.2.0</span> |
+| **React Native** | [Guide](/sdks/react-native) | <span class="mz-ok">npm {{ v.versions.reactNative }}</span> |
+| **Flutter** | [Guide](/sdks/flutter) | <span class="mz-ok">pub.dev {{ v.versions.flutter }}</span> |
+| **Swift / iOS** | [Guide](/sdks/ios) | <span class="mz-ok">SwiftPM {{ v.versions.ios }}</span> |
+| **Kotlin / Android** | [Guide](/sdks/android) | <span class="mz-ok">Maven Central {{ v.versions.android }}</span> |
 | **REST** | [Reference](/api/) | <span class="mz-ok">Executed</span> — any HTTP client |
 
 </div>
@@ -112,15 +118,16 @@ the next and previous page; see [Data](/guide/data#pagination).
 - **[Examples](/examples/blog)** — blog, chat, e-commerce and social backends
 - **[CLI](/sdks/cli)** and the **[CLI command reference](/sdks/cli-reference)**
 
-::: warning Current status
-These pages describe **Mozia Core 1.1.0** (the upcoming release; until it is tagged, its
-source is Core's `main` branch), which builds on **1.0.0**, the first stable release. Both were
-qualified on PostgreSQL 16 with PHP 8.2 and 8.4 — see
-[Release status](/guide/compatibility#release-status). The REST API is usable
-with any HTTP client. For **Core 1.3.0**, `@mozia/js` **0.5.0** and `@mozia/react-native` **0.4.0**
-are on npm, `mozia-cli` **0.3.0** is on npm, `mozia_flutter` **1.2.0** is on pub.dev, the iOS Swift
-package is tagged **1.2.0**, and `io.github.mozia-platform:mozia-android` **1.2.0** is on Maven
-Central — see [SDK status](/sdks/) and [Versions](/guide/compatibility#versions).
+::: tip Current status
+These pages describe **Mozia Core 1.3.0** (tag `v1.3.0`), the current release. It builds on the
+earlier stable line — **1.0.0** (the first stable release) and **1.1.0** — and adds **push
+notifications** (BETA) and first-class support for **MySQL 8.4** and **MariaDB 10.11 / 11.4**
+alongside **PostgreSQL 16**, qualified on PHP 8.2 and 8.4 — see
+[Release status](/guide/compatibility#release-status). The REST API is usable with any HTTP
+client. The published packages are `@mozia/js` **0.5.0**, `@mozia/react-native` **0.4.0** and
+`mozia-cli` **0.3.0** on npm, `mozia_flutter` **1.2.0** on pub.dev, the iOS Swift package tagged
+**1.2.0**, and `io.github.mozia-platform:mozia-android` **1.2.0** on Maven Central — see
+[SDK status](/sdks/) and [Versions](/guide/compatibility#versions).
 :::
 
 ## Scope
