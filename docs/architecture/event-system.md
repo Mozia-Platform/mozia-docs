@@ -14,7 +14,7 @@ wiring lives in `App\Providers\AppServiceProvider`.
 | any `MoziaEvent` | `TrackEventAnalytics` | Records analytics events (queued) |
 
 Cloud Code hooks (`beforeSave`/`afterSave`) are **not** run: Cloud Code is not part of Mozia
-Core 1.1, and creating, activating or invoking functions answers `503 CLOUD_CODE_DISABLED`.
+Core, and creating, activating or invoking functions answers `503 CLOUD_CODE_DISABLED`.
 A hook left active by an earlier release is not skipped either: writes to its collection
 fail with `503 CLOUD_CODE_DISABLED` until the hook is deactivated.
 

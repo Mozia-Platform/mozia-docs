@@ -1,6 +1,6 @@
 # Supported features
 
-What Mozia Core 1.1 supports, what is Beta, and what is excluded. A feature can be routable in
+What Mozia Core supports, what is Beta, and what is excluded. A feature can be routable in
 the API and still be excluded here; this page, not the route table, is the contract.
 
 ## Supported
@@ -25,14 +25,14 @@ the API and still be excluded here; this page, not the route table, is the contr
 | --- | --- |
 | [Realtime](/guide/realtime) | Best effort, at most once; events during a transport outage are lost |
 | Search (`/api/apps/{app}/search`) | Substring match over a record's JSON data, not full-text search; scans the app's records. On for every app, no per-app switch. Since 1.1.2 it shares the records routes' SDK rate limit and returns full pages with an exact `meta.total` |
+| [Push notifications](/push/) | New in Core 1.3.0, **disabled by default**; not production-stable. Clients register their own device via `installations.*` (app-user session). **Sending** needs a server key or dashboard session and answers `501 PUSH_UNAVAILABLE` until a provider is enabled; real-device delivery is not independently verified |
 
 ## Excluded from Mozia Core
 
-Details, including what the SDKs and the CLI do: [Not included in Mozia Core 1.1](/guide/not-included).
+Details, including what the SDKs and the CLI do: [Not included in Mozia Core](/guide/not-included).
 
 | Feature | What the API does |
 | --- | --- |
-| Push notifications | `push/send` answers `501 PUSH_UNAVAILABLE`; nothing is queued. Device installations still register, with a server key. |
 | Cloud Code (functions, hooks) | Creating, activating or invoking answers `503 CLOUD_CODE_DISABLED`. Listing, deleting and deactivating still work, from a dashboard session. A hook left active by an earlier release makes writes to its collection fail with `503 CLOUD_CODE_DISABLED` until it is deactivated. |
 | Outbound webhooks | Not included. The `webhook_key` key type authorizes nothing. |
 | App-user roles or groups | Not included. ACL `roles` entries name dashboard roles; for app users they grant nothing ([ACL](/guide/concepts#acl-and-roles)). |

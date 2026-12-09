@@ -62,6 +62,15 @@ const RULES = [
 const RELEASED = new Set([V.core, V.js, V.reactNative, V.flutter, V.ios, V.android, V.cli]);
 const UPCOMING_RE = /upcoming[^.\n]*?Core\s+(\d+\.\d+\.\d+)|Core\s+(\d+\.\d+\.\d+)[^.\n]*?\(unreleased\)/g;
 
+// Bare present-tense minor scope label: "Mozia Core 1.1 supports", "not part of Core 1.2",
+// "In Core 1.1 a key…". A bare 1.1/1.2 minor (no patch) used as the CURRENT product scope is
+// stale now that the current release is a later minor. Scoped to 1.1/1.2 because 1.0 is always
+// historical. A legitimate multi-version list ("Core 1.1, 1.2 and 1.3") or an "and earlier"
+// range on the same line is NOT flagged, and a range dash (1.1–1.2 / 1.1-1.2) is not "Core 1.x".
+const SCOPE_MINOR_RE = /Core\s+1\.[12](?![.\d])/g;
+const SCOPE_LIST_RE = /1\.[0-9]\s*,\s*1\.[0-9]|1\.[0-9]\s+and\s+1\.[0-9]|and\s+earlier/;
+const currentMinor = V.core.split('.').slice(0, 2).join('.'); // e.g. "1.3"
+
 function walk(dir, exts, out = []) {
   for (const entry of readdirSync(dir)) {
     const p = join(dir, entry);
@@ -99,6 +108,15 @@ function scan(files, base) {
         const ver = um[1] || um[2];
         if (RELEASED.has(ver)) {
           findings.push({ file: rel, line: i + 1, rule: 'stale "upcoming/unreleased" label for a released version', got: ver, want: '(released — drop the upcoming label)', text: line.trim() });
+        }
+      }
+      // Bare present-tense minor scope label (skip legitimate multi-version lists / ranges).
+      if (!SCOPE_LIST_RE.test(line)) {
+        SCOPE_MINOR_RE.lastIndex = 0;
+        let sm;
+        while ((sm = SCOPE_MINOR_RE.exec(line)) !== null) {
+          const got = sm[0].replace(/Core\s+/, '');
+          findings.push({ file: rel, line: i + 1, rule: 'bare present-tense "Core <minor>" scope label (state-scope-label)', got, want: `name a specific version or make it version-neutral (current minor ${currentMinor})`, text: line.trim() });
         }
       }
     });

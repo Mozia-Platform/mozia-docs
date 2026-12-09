@@ -10,7 +10,7 @@ nothing crosses between apps. Every runtime endpoint is namespaced under
 
 An app is operated by **its owner and by platform administrators**. There is no dashboard
 screen, API endpoint or command yet to add another existing dashboard account to an app;
-team membership is not part of Mozia Core 1.1.
+team membership is not part of Mozia Core.
 
 ## Collections
 

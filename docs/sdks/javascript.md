@@ -59,11 +59,13 @@ const records = await client.records.query(appId, collectionId, {
 Surfaces: `auth`, `records`, `files`, `livequery`. Errors are raised as `MoziaError`,
 carrying `status`, `code`, per-field `errors` and `retryAfter`.
 
-`push` and `functions` are not available to a client: Mozia Core serves push only to a
-server key (where it answers `501`) and functions only to a dashboard session, and neither
-must ever ship in a client. Since 0.4.0 they are deprecated and fail
-**locally, without a request**, with `MoziaError` code `CLIENT_UNSUPPORTED` and no HTTP
-status.
+**Sending** push and running `functions` are not available to a client: Mozia Core serves push
+*sending* only to a server key (where it answers `501` until push is enabled) and functions only
+to a dashboard session, and neither must ever ship in a client. Since 0.4.0 the `push` and
+`functions` methods are deprecated and fail **locally, without a request**, with `MoziaError`
+code `CLIENT_UNSUPPORTED` and no HTTP status. Registering **this device** for push is a published
+client capability — use `installations.*` (app-user session); Push is **Beta** and disabled by
+default ([Push — JavaScript SDK](/push/sdk-javascript)).
 
 ## API overview
 
