@@ -24,32 +24,32 @@ Every command below uses that dashboard session, which is authorized by the
 
 ```bash
 # List
-mozia webhooks list --app <id>
+mozia webhook list --app <id>
 
 # Create — the signing secret is printed exactly once. Capture it now.
-mozia webhooks create --app <id> \
+mozia webhook create --app <id> \
   --name "Orders sync" \
   --url https://hooks.example.com/mozia \
   --event record.created --event record.updated --event record.deleted \
   --collection <collectionId>        # optional
 
 # Inspect one
-mozia webhooks show --app <id> --id <webhookId>
+mozia webhook inspect --app <id> --id <webhookId>
 
 # Update (any subset of fields)
-mozia webhooks update --app <id> --id <webhookId> \
+mozia webhook update --app <id> --id <webhookId> \
   --event record.created --event record.updated \
   --enabled true
 
 # Enable / disable
-mozia webhooks enable  --app <id> --id <webhookId>
-mozia webhooks disable --app <id> --id <webhookId>
+mozia webhook enable  --app <id> --id <webhookId>
+mozia webhook disable --app <id> --id <webhookId>
 
 # Rotate the signing secret — new secret printed exactly once
-mozia webhooks rotate-secret --app <id> --id <webhookId>
+mozia webhook rotate-secret --app <id> --id <webhookId>
 
 # Delete (soft delete)
-mozia webhooks delete --app <id> --id <webhookId>
+mozia webhook remove --app <id> --id <webhookId>
 ```
 
 ::: danger The signing secret is printed once
@@ -62,16 +62,16 @@ not paste it into a shared chat or a ticket.
 
 ```bash
 # History
-mozia webhooks deliveries list --app <id> --id <webhookId>
+mozia webhook deliveries list --app <id> --id <webhookId>
 
 # Inspect one delivery
-mozia webhooks deliveries show --app <id> --id <webhookId> --delivery <deliveryId>
+mozia webhook deliveries inspect --app <id> --id <webhookId> --delivery <deliveryId>
 
 # Retry a failed / cancelled delivery (exit code 1 and a 409 message if it is not retryable)
-mozia webhooks deliveries retry --app <id> --id <webhookId> --delivery <deliveryId>
+mozia webhook deliveries retry --app <id> --id <webhookId> --delivery <deliveryId>
 
 # Send a synthetic test delivery (signed, SSRF-checked)
-mozia webhooks test --app <id> --id <webhookId>
+mozia webhook test --app <id> --id <webhookId>
 ```
 
 ## Exit codes and errors
@@ -85,18 +85,18 @@ HTTPS or not an allowed destination. See [Errors](/api/errors) and the
 
 | Command | REST operation |
 | --- | --- |
-| `webhooks list` | [`GET …/webhooks`](/api/webhooks#list-subscriptions) |
-| `webhooks create` | [`POST …/webhooks`](/api/webhooks#create-a-subscription) |
-| `webhooks show` | [`GET …/webhooks/{id}`](/api/webhooks#show-a-subscription) |
-| `webhooks update` | [`PATCH …/webhooks/{id}`](/api/webhooks#update-a-subscription) |
-| `webhooks enable` | [`POST …/webhooks/{id}/enable`](/api/webhooks#enable-a-subscription) |
-| `webhooks disable` | [`POST …/webhooks/{id}/disable`](/api/webhooks#disable-a-subscription) |
-| `webhooks rotate-secret` | [`POST …/webhooks/{id}/rotate-secret`](/api/webhooks#rotate-secret) |
-| `webhooks delete` | [`DELETE …/webhooks/{id}`](/api/webhooks#delete-a-subscription) |
-| `webhooks deliveries list` | [`GET …/deliveries`](/api/webhooks#list-deliveries) |
-| `webhooks deliveries show` | [`GET …/deliveries/{delivery}`](/api/webhooks#show-a-delivery) |
-| `webhooks deliveries retry` | [`POST …/deliveries/{delivery}/retry`](/api/webhooks#retry-a-delivery) |
-| `webhooks test` | [`POST …/webhooks/{id}/test`](/api/webhooks#test-a-subscription) |
+| `webhook list` | [`GET …/webhooks`](/api/webhooks#list-subscriptions) |
+| `webhook create` | [`POST …/webhooks`](/api/webhooks#create-a-subscription) |
+| `webhook inspect` | [`GET …/webhooks/{id}`](/api/webhooks#show-a-subscription) |
+| `webhook update` | [`PATCH …/webhooks/{id}`](/api/webhooks#update-a-subscription) |
+| `webhook enable` | [`POST …/webhooks/{id}/enable`](/api/webhooks#enable-a-subscription) |
+| `webhook disable` | [`POST …/webhooks/{id}/disable`](/api/webhooks#disable-a-subscription) |
+| `webhook rotate-secret` | [`POST …/webhooks/{id}/rotate-secret`](/api/webhooks#rotate-secret) |
+| `webhook remove` | [`DELETE …/webhooks/{id}`](/api/webhooks#delete-a-subscription) |
+| `webhook deliveries list` | [`GET …/deliveries`](/api/webhooks#list-deliveries) |
+| `webhook deliveries inspect` | [`GET …/deliveries/{delivery}`](/api/webhooks#show-a-delivery) |
+| `webhook deliveries retry` | [`POST …/deliveries/{delivery}/retry`](/api/webhooks#retry-a-delivery) |
+| `webhook test` | [`POST …/webhooks/{id}/test`](/api/webhooks#test-a-subscription) |
 
 ## Next
 

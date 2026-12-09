@@ -62,20 +62,20 @@ const rotated = await server.webhooks.rotateSecret(appId, subscription.id);
 const newSecret = rotated.signingSecret; // store it; secret_version incremented
 
 // Delete (soft delete)
-await server.webhooks.delete(appId, subscription.id);
+await server.webhooks.remove(appId, subscription.id);
 ```
 
 ## Deliveries
 
 ```ts
 // History (paginated)
-const deliveries = await server.webhooks.deliveries.list(appId, subscription.id, { limit: 25, skip: 0 });
+const deliveries = await server.webhooks.listDeliveries(appId, subscription.id, { limit: 25, skip: 0 });
 
 // Inspect one delivery
-const delivery = await server.webhooks.deliveries.get(appId, subscription.id, deliveryId);
+const delivery = await server.webhooks.getDelivery(appId, subscription.id, deliveryId);
 
 // Retry a failed / cancelled delivery (409 if it is delivered or in flight)
-await server.webhooks.deliveries.retry(appId, subscription.id, deliveryId);
+await server.webhooks.retryDelivery(appId, subscription.id, deliveryId);
 
 // Send a synthetic test delivery (signed, SSRF-checked)
 const test = await server.webhooks.test(appId, subscription.id);
@@ -101,10 +101,10 @@ const test = await server.webhooks.test(appId, subscription.id);
 | `webhooks.enable(appId, id)` | [`POST …/webhooks/{id}/enable`](/api/webhooks#enable-a-subscription) |
 | `webhooks.disable(appId, id)` | [`POST …/webhooks/{id}/disable`](/api/webhooks#disable-a-subscription) |
 | `webhooks.rotateSecret(appId, id)` | [`POST …/webhooks/{id}/rotate-secret`](/api/webhooks#rotate-secret) |
-| `webhooks.delete(appId, id)` | [`DELETE …/webhooks/{id}`](/api/webhooks#delete-a-subscription) |
-| `webhooks.deliveries.list(appId, id, { limit?, skip? })` | [`GET …/deliveries`](/api/webhooks#list-deliveries) |
-| `webhooks.deliveries.get(appId, id, deliveryId)` | [`GET …/deliveries/{delivery}`](/api/webhooks#show-a-delivery) |
-| `webhooks.deliveries.retry(appId, id, deliveryId)` | [`POST …/deliveries/{delivery}/retry`](/api/webhooks#retry-a-delivery) |
+| `webhooks.remove(appId, id)` | [`DELETE …/webhooks/{id}`](/api/webhooks#delete-a-subscription) |
+| `webhooks.listDeliveries(appId, id, { limit?, skip? })` | [`GET …/deliveries`](/api/webhooks#list-deliveries) |
+| `webhooks.getDelivery(appId, id, deliveryId)` | [`GET …/deliveries/{delivery}`](/api/webhooks#show-a-delivery) |
+| `webhooks.retryDelivery(appId, id, deliveryId)` | [`POST …/deliveries/{delivery}/retry`](/api/webhooks#retry-a-delivery) |
 | `webhooks.test(appId, id)` | [`POST …/webhooks/{id}/test`](/api/webhooks#test-a-subscription) |
 
 ## Next
