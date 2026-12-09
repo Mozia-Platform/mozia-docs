@@ -1,6 +1,7 @@
 <script setup>
 // The availability table and the version literals in this page come from
 // release-manifest.json via the data loader, so they never drift. See .vitepress/versions.ts.
+import { withBase } from 'vitepress'
 import { data as v } from '../.vitepress/versions.data.ts'
 </script>
 
@@ -23,7 +24,7 @@ here are those published versions. The REST API works with any HTTP client — s
   </thead>
   <tbody>
     <tr v-for="s in v.sdkTable" :key="s.name">
-      <td><a :href="s.link">{{ s.name }}</a></td>
+      <td><a :href="withBase(s.link)">{{ s.name }}</a></td>
       <td>{{ s.version }}</td>
       <td>{{ s.registry }}</td>
       <td><code>{{ s.install }}</code></td>
