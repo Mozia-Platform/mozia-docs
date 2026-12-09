@@ -3,10 +3,10 @@
 `@mozia/js` plus a provider and two hooks: `MoziaProvider`, `useMozia`,
 `useLiveQuery` and `useLiveQueryState`.
 
-::: tip Publishing at launch
-`@mozia/react-native` **0.3.0**, the version this page describes, ships with the upcoming
-Core 1.2.0 and is **published** on npm. It depends on `@mozia/js`
-`^0.4.0`, which also publishes at launch. The examples below are type-checked against it.
+::: tip Published
+`@mozia/react-native` **0.4.0**, the version this page describes, ships with
+Core 1.3.0 and is **published** on npm. It depends on `@mozia/js`
+`^0.5.0`, which is also published. The examples below are type-checked against it.
 See [packaging status](#packaging-status).
 :::
 
@@ -125,8 +125,8 @@ Release blockers, not usage problems. They do not affect the code above.
 
 | | |
 |---|---|
-| npm | `@mozia/react-native` 0.3.0 on npm; earlier a `0.0.0-stage` placeholder and the 0.2.0 preview reached npm through staged publishing |
-| Dependency | `@mozia/js` `^0.4.0` |
+| npm | `@mozia/react-native` 0.4.0 on npm; earlier a `0.0.0-stage` placeholder and the 0.2.0 / 0.3.0 previews reached npm through staged publishing |
+| Dependency | `@mozia/js` `^0.5.0` |
 | Contents | ships `src` only — your bundler compiles it |
 
 ## Full API

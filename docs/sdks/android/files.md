@@ -1,10 +1,10 @@
 ---
-description: Upload, list and manage files with the Mozia Android SDK 1.1.0.
+description: Upload, list and manage files with the Mozia Android SDK 1.2.0.
 ---
 
 # Files (Android)
 
-This page describes the Android SDK **1.1.0**. To install it, see [Android SDK](/sdks/android#install).
+This page describes the Android SDK **1.2.0**. To install it, see [Android SDK](/sdks/android#install).
 
 Upload, list, and manage files.
 

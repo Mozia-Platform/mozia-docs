@@ -2,11 +2,12 @@
 
 `@mozia/js` — browser and Node, ESM, with TypeScript declarations.
 
-::: tip Publishing at launch
-`@mozia/js` **0.4.0**, the version this page describes, ships with Core 1.2.0
-and is **published** on npm. `npm install @mozia/js@^0.4.0`
-installs it. The earlier 0.1.0, 0.2.0 and 0.3.0 previews that reached npm are older clients;
-0.4.0 carries a breaking type change (record `data` is no longer declared always present).
+::: tip Published
+`@mozia/js` **0.5.0**, the version this page describes, ships with Core 1.3.0
+and is **published** on npm. `npm install @mozia/js@^0.5.0`
+installs it. The earlier 0.1.0–0.4.0 previews that reached npm are older clients;
+0.4.0 carried a breaking type change (record `data` is no longer declared always present),
+which 0.5.0 keeps.
 :::
 
 ## Verified
@@ -14,13 +15,13 @@ installs it. The earlier 0.1.0, 0.2.0 and 0.3.0 previews that reached npm are ol
 - Automated tests for request contracts and error mapping.
 - The 0.3.0 line installed into a clean project: ESM import resolves and
   TypeScript declarations typecheck under `nodenext` and `bundler` with `strict`;
-  Node 18, 20, 22 and 24. Re-verification of the 0.4.0 launch build is pending.
+  Node 18, 20, 22 and 24. Re-verification of the current 0.5.0 build against Core 1.3.0 is pending.
 - Live HTTP against **Core 1.0.0 (`v1.0.0`) on PostgreSQL 16**: the live suite (48
   tests), realtime through Reverb (55 passed, 2 skipped by design), the SDK in headless
   Chromium against the live server (23) and the rate-limit check (1) pass.
 - Browser smoke tests (26) pass.
 
-## Usage (0.4.0)
+## Usage (0.5.0)
 
 ```ts
 import { Mozia } from '@mozia/js';
@@ -60,7 +61,7 @@ carrying `status`, `code`, per-field `errors` and `retryAfter`.
 
 `push` and `functions` are not available to a client: Mozia Core serves push only to a
 server key (where it answers `501`) and functions only to a dashboard session, and neither
-must ever ship in a client. In 0.4.0 they are deprecated and fail
+must ever ship in a client. Since 0.4.0 they are deprecated and fail
 **locally, without a request**, with `MoziaError` code `CLIENT_UNSUPPORTED` and no HTTP
 status.
 
@@ -82,4 +83,4 @@ request. Guides: [Authentication](/guide/authentication), [Data](/guide/data),
 ## Known limitations
 
 - The older 0.1.0 and 0.2.0 previews on npm declare no `author` or `repository` and are
-  labelled MIT; the 0.4.0 launch build is Apache-2.0 and declares both.
+  labelled MIT; the published builds (0.4.0 and later, including 0.5.0) are Apache-2.0 and declare both.

@@ -2,10 +2,10 @@
 
 The Dart client for Mozia: auth, records, files and live queries.
 
-`mozia_flutter` **1.1.0**, the version this page describes, ships with the upcoming Core
-1.2.0 and is **published** on pub.dev. It works with Mozia Core 1.0.0
-and later; the 1.0.0 line was qualified against Core 1.1.0, and 1.1.0 adds the list-`data`
-fix. See [packaging status](#packaging-status).
+`mozia_flutter` **1.2.0**, the version this page describes, ships with Core
+1.3.0 and is **published** on pub.dev. It works with Mozia Core 1.0.0
+and later; the 1.0.0 line was qualified against Core 1.1.0, and the 1.1.0 line added the
+list-`data` fix that the current 1.2.0 line carries. See [packaging status](#packaging-status).
 
 **Requires Dart `>=3.5.0 <4.0.0`.** Pure Dart: no platform channels or native code.
 
@@ -20,7 +20,7 @@ or in `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  mozia_flutter: ^1.1.0
+  mozia_flutter: ^1.2.0
 ```
 
 ## Initialize
@@ -101,7 +101,7 @@ an unhandled error.
 
 Not available to a client app. Mozia Core serves push only to a server key (where it
 answers `501`) and functions only to a dashboard session, and the SDK must never hold
-either. In 1.1.0, `push` and `functions` are deprecated and
+either. Since 1.1.0, `push` and `functions` are deprecated and
 fail **locally, without a request**, with `MoziaError` code `CLIENT_UNSUPPORTED` and no
 HTTP status.
 
@@ -122,9 +122,9 @@ HTTP status.
 
 | | |
 |---|---|
-| pub.dev | **1.1.0** (`mozia_flutter`) on pub.dev |
-| Source | tag `1.1.0` of `Mozia-Platform/mozia-flutter`, at launch |
-| Verification | 88 tests pass, 1 skipped (the live file); 34/34 live checks against Core 1.1.0 (1.0.0 line); 1.1.0 re-verification pending |
+| pub.dev | **1.2.0** (`mozia_flutter`) on pub.dev |
+| Source | tag `1.2.0` of `Mozia-Platform/mozia-flutter` |
+| Verification | 88 tests pass, 1 skipped (the live file) on the 1.0.0 line; 34/34 live checks against Core 1.1.0 (1.0.0 line); re-verification of the current 1.2.0 line against Core 1.3.0 is pending |
 | Licence | Apache-2.0, with the LICENSE file pub.dev reads |
 | Metadata URLs | `homepage`, `repository` and `issue_tracker` point at `Mozia-Platform/mozia-flutter` |
 

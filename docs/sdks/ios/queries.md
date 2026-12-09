@@ -1,6 +1,6 @@
 # Queries (iOS)
 
-This page describes the iOS SDK **1.1.0**. To install it, see [iOS SDK](/sdks/ios#install).
+This page describes the iOS SDK **1.2.0**. To install it, see [iOS SDK](/sdks/ios#install).
 
 Query records with Parse-style operators, sorting, and cursor pagination.
 

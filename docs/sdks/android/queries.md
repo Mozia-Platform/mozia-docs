@@ -1,6 +1,6 @@
 # Queries (Android)
 
-This page describes the Android SDK **1.1.0**. To install it, see [Android SDK](/sdks/android#install).
+This page describes the Android SDK **1.2.0**. To install it, see [Android SDK](/sdks/android#install).
 
 Query records with Parse-style operators, sorting, and cursor pagination.
 

@@ -23,7 +23,7 @@ mozia --version   # 0.3.0
 git clone https://github.com/Mozia-Platform/mozia-cli.git
 cd mozia-cli
 npm ci && npm run build && npm pack
-npm install -g ./mozia-cli-0.2.0.tgz
+npm install -g ./mozia-cli-0.3.0.tgz
 mozia --version   # 0.3.0
 ```
 
