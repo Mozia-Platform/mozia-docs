@@ -10,7 +10,7 @@ route group:
 | Routes | Credential | Notes |
 | --- | --- | --- |
 | `auth/*`, `collections` and `…/records`, `files`, `realtime/*`, `broadcasting/auth`, `search`, `analytics` | **`X-Mozia-App-Key`**, plus `X-Mozia-Session-Token` when acting as an app user | The canonical client header. These routes also accept the same key value under `X-Mozia-Api-Key`. |
-| App management — `apps`, `keys`, `roles`, `sessions`, `installations`, `plugins` — and the excluded `push`, `functions`, `hooks`, `devtools` | **`X-Mozia-Api-Key`** with a secret key whose type allows the route (for example `master_key` for `keys`), **or** a signed-in dashboard session | `X-Mozia-App-Key` is **not** read here: a request carrying only it answers `401 UNAUTHENTICATED`. |
+| App management — `apps`, `keys`, `roles`, `sessions`, the admin `installations` management route, `plugins` — the server-key/dashboard-gated `push` send and provider routes, and the dashboard-only `functions`, `hooks`, `devtools` | **`X-Mozia-Api-Key`** with a secret key whose type allows the route (for example `master_key` for `keys`), **or** a signed-in dashboard session | `X-Mozia-App-Key` is **not** read here: a request carrying only it answers `401 UNAUTHENTICATED`. (Device self-registration at `/me/installation` is different — it uses the app-user session.) |
 
 | Header | Carries |
 | --- | --- |

@@ -17,7 +17,7 @@ graph TD
         Collections[Collections]
         Records[Records]
         Files[Files]
-        Push["Push (excluded in 1.0: 501)"]
+        Push["Push (Beta 1.3.0; off by default: 501)"]
         CloudFunctions["Cloud Functions (excluded in 1.0: 503)"]
     end
 
