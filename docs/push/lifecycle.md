@@ -18,6 +18,13 @@ real-device delivery is not independently verified and push is not production-st
 Registration requires an active app-user session. The device sends its push token; Core
 derives the owner from the session.
 
+::: tip A session installation is recorded at sign-in
+`auth.login` and `auth.signup` already record a **session installation** for the device —
+its name, `push_type`, `app_version` and `locale`, but **no real device token** — before you
+call `register`. That row identifies the session's device; `installations.register` below adds
+the real FCM/APNs token so the device can actually receive notifications.
+:::
+
 ```bash
 curl -s -X POST http://127.0.0.1:8080/api/apps/1/me/installation \
   -H "X-Mozia-App-Key: PUBLIC_KEY" \
