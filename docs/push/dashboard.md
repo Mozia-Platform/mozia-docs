@@ -4,9 +4,11 @@ The dashboard gives the app owner a signed-in, server-session view of push — t
 privileged operations as the [REST API](/api/push), without a server key in a script. It
 is organised into tabs.
 
-::: danger Upcoming — not in the released packages
-The Push dashboard tabs are part of the **unreleased Core 1.3.0 candidate**. They are not
-present in the released Core, where sending answers `501 PUSH_UNAVAILABLE`.
+::: warning Push is BETA in Core 1.3.0 — disabled by default
+The Push dashboard tabs are **released in Core 1.3.0**, where push is **Beta / experimental**
+and **disabled by default**. They are not present in Core 1.2.0 and earlier. Until a provider
+is enabled and configured, sending answers `501 PUSH_UNAVAILABLE`; real-device delivery is not
+independently verified and push is not production-stable in this release.
 :::
 
 A dashboard session authenticates the owner or a platform administrator; it is accepted on

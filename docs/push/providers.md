@@ -4,9 +4,11 @@ Mozia sends push through **your own** Firebase and Apple credentials, configured
 (bring your own credentials). This page covers creating those credentials, storing them,
 validating, enabling/disabling, rotating and removing them — and handling them safely.
 
-::: danger Upcoming — not in the released packages
-Provider configuration is part of the **unreleased Core 1.3.0 candidate**. In the released
-Core there is no provider configuration and sending answers `501 PUSH_UNAVAILABLE`.
+::: warning Push is BETA in Core 1.3.0 — disabled by default
+Provider configuration is **released in Core 1.3.0**, where push is **Beta / experimental**
+and **disabled by default**: until a provider is enabled and configured, sending answers
+`501 PUSH_UNAVAILABLE`. Core 1.2.0 and earlier have no provider configuration. Real-device
+delivery is not independently verified; push is not production-stable in this release.
 :::
 
 ::: warning Never put real credentials in docs, tickets or chat

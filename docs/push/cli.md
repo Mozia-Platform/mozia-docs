@@ -4,11 +4,11 @@ The Mozia CLI runs the **privileged** push operations — configuring providers 
 — from a terminal or a script. It authenticates with your existing dashboard login, which
 Core accepts for these endpoints, so run `mozia login` first; you do not pass a server key.
 
-::: danger Upcoming — not in the released packages
-Push commands target the **unreleased Core 1.3.0 candidate**. The CLI itself is published
-to npm only at an **older** version than the candidate described across these docs
-([SDK status](/sdks/)). Against a released Core, a send command reports
-`501 PUSH_UNAVAILABLE`.
+::: warning Push is BETA in Core 1.3.0 — disabled by default
+These push commands run against Core 1.3.0, where push is **Beta / experimental**,
+**disabled by default** and not production-stable; real-device delivery is not independently
+verified. They are included in the published `mozia-cli` 0.3.0 ([SDK status](/sdks/)). Until
+an app has an enabled, configured provider, a send command reports `501 PUSH_UNAVAILABLE`.
 :::
 
 ## Before you start

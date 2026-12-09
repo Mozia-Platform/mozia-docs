@@ -4,14 +4,18 @@
 hook and a token manager for the React Native lifecycle. It is **client-only**:
 `MoziaServer` is **not** re-exported, so you cannot (and must not) send from the app.
 
-::: danger Upcoming — not in the released packages
-This describes the **candidate** `@mozia/react-native` for the unreleased Core 1.3.0.
-Against a released Core, no notification is sent. See [SDK status](/sdks/).
+::: warning Push is BETA in Core 1.3.0 — and server push never ships in a client
+Core 1.3.0 ships push as a **Beta** capability (disabled by default; not production-stable;
+real-device delivery not independently verified). The published `@mozia/react-native` 0.4.0
+depends on `@mozia/js`, whose `push`/`functions` methods are deprecated and fail locally with
+`CLIENT_UNSUPPORTED` — server push is never done from a client. The client installation surface
+shown here may run ahead of the published package; check [SDK status](/sdks/), and send via the
+[REST API](/api/push), [CLI](/push/cli) or dashboard.
 :::
 
 ::: tip Install order
-`@mozia/react-native` depends on `@mozia/js`. Release order is JavaScript first, then
-React Native; use matching candidate versions.
+`@mozia/react-native` 0.4.0 depends on `@mozia/js` ^0.5.0. Install both at their current
+published versions ([SDK status](/sdks/)).
 :::
 
 ## Installation methods

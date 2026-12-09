@@ -5,9 +5,11 @@ device tokens tied to accounts. Mozia's design keeps the client/server boundary 
 scopes installation ownership to the session, and never discloses secrets. This page
 collects the guarantees and the rules you must follow.
 
-::: danger Upcoming — not in the released packages
-This describes the **unreleased Core 1.3.0 candidate**. In the released Core, sending is
-off (`501 PUSH_UNAVAILABLE`); installation records exist but are inert.
+::: warning Push is BETA in Core 1.3.0 — disabled by default
+This describes push as **released in Core 1.3.0**, where it is **Beta / experimental** and
+**disabled by default**. In Core 1.2.0 and earlier, sending is off (`501 PUSH_UNAVAILABLE`)
+and installation records exist but are inert. Even in 1.3.0, real-device delivery is not
+independently verified and push is not production-stable.
 :::
 
 ## App isolation

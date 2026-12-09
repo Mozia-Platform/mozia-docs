@@ -4,9 +4,11 @@ Push is asynchronous and depends on a running queue and scheduler. This guide co
 your deployment must provide, how deliveries are processed and recovered, what retry and
 ambiguous outcomes mean, and how to rotate credentials and troubleshoot.
 
-::: danger Upcoming — not in the released packages
-Push processing belongs to the **unreleased Core 1.3.0 candidate**. In the released Core
-there is nothing to operate: sending answers `501 PUSH_UNAVAILABLE`.
+::: warning Push is BETA in Core 1.3.0 — disabled by default
+Push processing is **released in Core 1.3.0**, where push is **Beta / experimental** and
+**disabled by default**. In Core 1.2.0 and earlier there is nothing to operate: sending
+answers `501 PUSH_UNAVAILABLE`. Even in 1.3.0, real-device delivery is not independently
+verified and push is not production-stable.
 :::
 
 ## Queue and persistent workers
@@ -135,7 +137,7 @@ restored database cannot use its stored credentials.
 
 ## Database compatibility
 
-Push uses the same database as the rest of Core. The 1.3.0 candidate's push schema was
+Push uses the same database as the rest of Core. Core 1.3.0's push schema was
 qualified on every engine in Core's support matrix:
 
 - **PostgreSQL 16**, **MySQL 8.4**, **MariaDB 10.11** and **MariaDB 11.4**, each on a

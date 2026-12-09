@@ -4,10 +4,14 @@
 session) and, through `MoziaServer`, the **server** provider and send methods (server
 key). The two must not be mixed in one process — a server key never belongs in a browser.
 
-::: danger Upcoming — not in the released packages
-The push surface described here belongs to the **candidate** `@mozia/js`, aimed at the
-unreleased Core 1.3.0. Against a released Core, sends answer `501 PUSH_UNAVAILABLE`.
-See [SDK status](/sdks/) for what is published today.
+::: warning Push is BETA in Core 1.3.0 — and server push never ships in a client
+Core 1.3.0 ships push as a **Beta** capability (disabled by default; not production-stable;
+real-device delivery not independently verified). Server-side push — configuring providers
+and sending — requires a server key and must **never** run in a browser or mobile app; in the
+published `@mozia/js` the `push`/`functions` methods are deprecated and fail locally with
+`CLIENT_UNSUPPORTED`. The `installations.*` client surface and the `MoziaServer` send surface
+shown here may run ahead of the published package — check [SDK status](/sdks/) for the
+published API, and use the [REST API](/api/push), [CLI](/push/cli) or dashboard for sending.
 :::
 
 ## Client: installations

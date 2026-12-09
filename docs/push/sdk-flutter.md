@@ -4,10 +4,13 @@
 Flutter lifecycle. It is **client-only**: sending is a server operation and is not exposed
 here.
 
-::: danger Upcoming — not in the released packages
-This describes the **candidate** `mozia_flutter` for the unreleased Core 1.3.0.
-`mozia_flutter` is **not published to pub.dev**; see [SDK status](/sdks/). Against a
-released Core, no notification is sent.
+::: warning Push is BETA in Core 1.3.0 — and server push never ships in a client
+Core 1.3.0 ships push as a **Beta** capability (disabled by default; not production-stable;
+real-device delivery not independently verified). `mozia_flutter` 1.2.0 is **published on
+pub.dev** ([SDK status](/sdks/)), but server push — configuring providers and sending —
+requires a server key and is never done from a client; the SDK's `push`/`functions` methods
+fail locally with `CLIENT_UNSUPPORTED`. The client installation surface shown here may run
+ahead of the published package; send via the [REST API](/api/push), [CLI](/push/cli) or dashboard.
 :::
 
 ## Installation methods

@@ -1,10 +1,13 @@
 # API — Push notifications
 
-::: danger Upcoming — not in the released packages
-These endpoints describe the **unreleased Core 1.3.0 candidate**. In the currently
-released Core, `POST /api/apps/{app}/push/send` answers `501 PUSH_UNAVAILABLE` and nothing
-is delivered; the installation routes already exist and store device records. Every path,
-field and code below is drawn from the 1.3.0 candidate's route table.
+::: warning Push is BETA in Core 1.3.0 — disabled by default
+These endpoints are **released in Core 1.3.0** but push is **Beta / experimental** and
+**disabled by default**. Until an app has an enabled, configured provider,
+`POST /api/apps/{app}/push/send` answers `501 PUSH_UNAVAILABLE` and nothing is delivered;
+the installation routes store device records either way. Real-device delivery is not
+independently verified: `provider_accepted` is a provider acknowledgement, not device
+receipt, duplicate delivery is possible, and there is no exactly-once guarantee. Every path,
+field and code below is drawn from the Core 1.3.0 route table.
 :::
 
 Push has two credential groups, matching the rest of the API ([headers](/api/#headers)):

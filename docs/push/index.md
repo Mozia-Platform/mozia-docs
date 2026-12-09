@@ -4,26 +4,28 @@ Mozia's push notifications let a server-side caller send a notification to the d
 registered against an app, through the app owner's own Firebase (FCM HTTP v1) and Apple
 (APNs) credentials.
 
-::: danger Upcoming — not in the released packages
-Everything in this Push section documents the **unreleased Core 1.3.0 candidate**. In the
-**currently released Core**, push is disabled: `POST /api/apps/{app}/push/send` answers
-`501 PUSH_UNAVAILABLE` and nothing is queued or delivered. Device-installation records are
-still stored in the released Core, but no message is ever sent from them. Do not rely on
-anything on these pages against a published package; treat it as a preview of what 1.3.0
-will add.
+::: warning Push is BETA in Core 1.3.0 — disabled by default, not production-stable
+Push notifications are **released in Core 1.3.0** but are **Beta / experimental** and
+**disabled by default**. With no provider configured, `POST /api/apps/{app}/push/send`
+answers `501 PUSH_UNAVAILABLE` and nothing is queued; device-installation records are still
+stored either way. **Real-device FCM/APNs delivery has not been independently verified:**
+`provider_accepted` means the provider accepted the request, not that the device received
+the notification. Core has no device-delivery telemetry, **duplicate delivery is possible**,
+and there is **no exactly-once guarantee**. Do not treat push as production-stable in this
+release.
 :::
 
 ## What this is, by release
 
-The table below is the honest status. Read the middle column before you build anything.
+The table below is the honest status. Read it before you build anything.
 
-| Capability | Released Core | Upcoming Core 1.3.0 (unreleased) |
+| Capability | Core ≤ 1.2.0 | Core 1.3.0 (Beta, disabled by default) |
 | --- | --- | --- |
-| Register a device installation | ✅ Stored (self-install with a session, or server key) | ✅ Same, plus it becomes a push target |
+| Register a device installation | ✅ Stored (self-install with a session, or server key) | ✅ Same, plus it can become a push target |
 | Configure an FCM / APNs provider per app | — | ✅ `push/providers` (server key or dashboard) |
-| Send a notification | ❌ `501 PUSH_UNAVAILABLE` | ✅ `push/send` with an enabled, configured provider |
-| Schedule a notification | ❌ | ✅ `scheduled_at` on `push/send` |
-| Delivery history, cancel, retry | ❌ | ✅ `push/notifications*` |
+| Send a notification | ❌ `501 PUSH_UNAVAILABLE` | ✅ `push/send` with an enabled, configured provider (Beta) |
+| Schedule a notification | ❌ | ✅ `scheduled_at` on `push/send` (Beta) |
+| Delivery history, cancel, retry | ❌ | ✅ `push/notifications*` (Beta) |
 | Dashboard Push tabs | ❌ | ✅ Overview, Providers, Device installations, Compose, Scheduled, Delivery history |
 
 Anything not in that table — Webhooks, Lifecycle Hooks, Cloud Functions — is **not**
@@ -78,7 +80,7 @@ Full setup, validation, enable/disable and rotation: [Provider setup](/push/prov
 A send targets devices, and Core picks a provider per device from the app's **enabled,
 configured** providers that match the device. If an app has no enabled, configured
 provider for the targeted devices, the send answers `501 PUSH_UNAVAILABLE` — the same code
-the released Core returns for every send. A provider that is stored but **disabled**, or
+Core ≤ 1.2.0 returns for every send, and the default in 1.3.0 until a provider is enabled. A provider that is stored but **disabled**, or
 stored without valid credentials, does not count as available.
 
 ## What "delivered" does and does not mean
@@ -109,7 +111,8 @@ shared hosting), push cannot be processed. See the
 
 - **Open-source Mozia Core (this software).** BYOC push to FCM HTTP v1 and APNs, per-app
   providers, self-registration, send/schedule/history/cancel/retry, and the dashboard
-  Push tabs — as documented here, arriving in the unreleased 1.3.0 candidate.
+  Push tabs — as documented here, released in Core 1.3.0 as a **Beta** capability
+  (disabled by default; not production-stable).
 - **Planned future OSS.** Richer targeting, per-channel topics and additional delivery
   telemetry are directions, not commitments; nothing here should be read as a dated
   promise.

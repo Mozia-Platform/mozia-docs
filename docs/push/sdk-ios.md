@@ -4,10 +4,13 @@ The iOS SDK wraps the Mozia installation calls for Swift apps and gives you an a
 registers the device's APNs (or FCM) token across the app lifecycle. It is **client-only**:
 sending is a server operation and is not exposed here.
 
-::: danger Upcoming — not in the released packages
-This describes the **candidate** iOS SDK for the unreleased Core 1.3.0. The iOS SDK has
-**no release tag**, so Swift Package Manager cannot resolve a version yet
-([SDK status](/sdks/)). Against a released Core, no notification is sent.
+::: warning Push is BETA in Core 1.3.0 — and server push never ships in a client
+Core 1.3.0 ships push as a **Beta** capability (disabled by default; not production-stable;
+real-device delivery not independently verified). The iOS SDK is **published** — tagged
+`1.2.0` ([SDK status](/sdks/)) — but server push requires a server key and is never done from
+a client; the SDK's `push`/`functions` methods fail locally with `CLIENT_UNSUPPORTED`. The
+client installation surface shown here may run ahead of the published package; send via the
+[REST API](/api/push), [CLI](/push/cli) or dashboard.
 :::
 
 ## Native boundary

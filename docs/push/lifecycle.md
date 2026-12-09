@@ -6,10 +6,11 @@ involved. This page covers the full lifecycle: registration, token refresh, meta
 removal, logout, session revocation, account switching, multiple devices, and the
 conflicts you must handle — and why a push token is **not** proof of who owns a device.
 
-::: danger Upcoming — not in the released packages
-The behaviour described here is the **unreleased Core 1.3.0 candidate**. Installation
-records are stored in the released Core already, but no notification is ever sent from
-them until 1.3.0.
+::: warning Push is BETA in Core 1.3.0 — disabled by default
+Device installation is available across releases, but **sending** is a **Beta** capability
+**released in Core 1.3.0** and **disabled by default**. In Core 1.2.0 and earlier,
+installation records are stored but no notification is ever sent from them. Even in 1.3.0,
+real-device delivery is not independently verified and push is not production-stable.
 :::
 
 ## Self-registration (authenticated)
