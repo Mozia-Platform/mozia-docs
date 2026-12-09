@@ -3,7 +3,7 @@
 `mozia-cli` — a command-line client for apps, collections, records and keys.
 
 ::: info Version
-This page describes `mozia-cli` **0.2.0**. The older 0.1.0 lacks the `keys` and
+This page describes `mozia-cli` **0.3.0** (which adds push management — see [Push notifications](/push/)). The older 0.1.0 lacks the `keys` and
 `collections permissions` commands and does not print a new app's one-time keys; check
 `mozia --version`.
 :::
@@ -13,8 +13,8 @@ This page describes `mozia-cli` **0.2.0**. The older 0.1.0 lacks the `keys` and
 You need Node.js 20 or newer.
 
 ```bash
-npm install -g mozia-cli@0.2.0
-mozia --version   # 0.2.0
+npm install -g mozia-cli@0.3.0
+mozia --version   # 0.3.0
 ```
 
 ### From source
@@ -24,7 +24,7 @@ git clone https://github.com/Mozia-Platform/mozia-cli.git
 cd mozia-cli
 npm ci && npm run build && npm pack
 npm install -g ./mozia-cli-0.2.0.tgz
-mozia --version   # 0.2.0
+mozia --version   # 0.3.0
 ```
 
 ## Verified

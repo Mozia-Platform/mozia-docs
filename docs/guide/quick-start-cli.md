@@ -4,7 +4,7 @@ The same first steps as the [Quick Start](/guide/quick-start), driven from the c
 the JavaScript SDK instead of `curl`.
 
 ::: info Versions
-This walkthrough uses `mozia-cli` **0.2.0** and `@mozia/js` **0.3.0**, both on npm. The tested install contract is Core's
+This walkthrough uses `mozia-cli` **0.3.0** and `@mozia/js` **0.5.0**, both on npm. The tested install contract is Core's
 [`docs/GETTING_STARTED.md`](https://github.com/Mozia-Platform/mozia-core/blob/main/docs/GETTING_STARTED.md).
 :::
 
@@ -18,7 +18,7 @@ registration is off by default.
 ## 2. Install the CLI and log in
 
 ```bash
-npm install -g mozia-cli@0.2.0
+npm install -g mozia-cli@0.3.0
 mozia login --server http://localhost:8080
 ```
 
@@ -85,7 +85,7 @@ Skipping this step is the single most likely reason a first call returns 404.
 ## 6. Install the SDK
 
 ```bash
-npm install @mozia/js@^0.3.0
+npm install @mozia/js@^0.5.0
 ```
 
 ## 7. Create a record

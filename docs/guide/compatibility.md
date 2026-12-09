@@ -1,6 +1,8 @@
 # Compatibility
 
-What Mozia Core targets (the current release is 1.2.0; the 1.0/1.1 qualification detail below predates it and is pending a 1.2.0 revision), what has actually been verified, and what is not implemented.
+What Mozia Core targets (the current release is **1.3.0**), what has actually been verified, and
+what is not implemented. Some 1.0/1.1 qualification narrative is retained below for historical
+context where it has not been superseded.
 
 ## Database engines
 
@@ -8,17 +10,17 @@ What Mozia Core targets (the current release is 1.2.0; the 1.0/1.1 qualification
 | --- | --- |
 | **PostgreSQL 16** | **The Core 1.0 and 1.1 target.** Core 1.0.0 and 1.1.0 were each qualified here on PHP 8.2 and 8.4: the full test suite, a fresh installation, the foreign-key upgrade, backup and restore, queue and scheduler, live integration, the full browser suite, two-client realtime and the nginx upload limit. 1.1.0 also ran per-collection partitioning and the Docker image at runtime. |
 | PostgreSQL 18 | Testing of the 1.0.0 release candidate also ran here (full suite, backup and restore, realtime). Not qualified; `mozia:deployment-check` warns. |
-| MySQL 8.4 | Regression coverage only, last run 2026-11-06; not part of the 1.0.0 qualification. **Not supported in production** in the current release. |
-| MariaDB 10.11 / 11.4 | Regression coverage only, last run 2026-11-06; not part of the 1.0.0 qualification. **Not supported in production** in the current release. |
+| **MySQL 8.4** | **Supported in Core 1.3.0.** Qualified on PHP 8.2 and 8.4 with a fresh install and the 1.2.0 → 1.3.0 upgrade replay. Before 1.3.0 this was regression coverage only, not production support. |
+| **MariaDB 10.11 / 11.4** | **Supported in Core 1.3.0.** Qualified on PHP 8.2 and 8.4 with a fresh install and the 1.2.0 → 1.3.0 upgrade replay. Before 1.3.0 this was regression coverage only, not production support. |
 
-::: tip Upcoming in Core 1.3.0 (not yet released)
-The upcoming **Core 1.3.0** release promotes **MySQL 8.4** and **MariaDB 10.11 / 11.4** to
-first-class supported engines alongside **PostgreSQL 16**. The 1.3.0 qualification ran the full
-release matrix — all four engines on **PHP 8.2 and 8.4** (eight cells), a fresh installation per
-cell, and a released **1.2.0 → 1.3.0 upgrade replay on every engine** — with zero failed or risky
-tests. See the [Push notifications](/push/) section for the 1.3.0 database-compatibility detail,
-including the destructive-rollback note. This page describes earlier releases; it will be revised
-when 1.3.0 is tagged.
+::: tip Released in Core 1.3.0
+**Core 1.3.0** promotes **MySQL 8.4** and **MariaDB 10.11 / 11.4** to first-class supported engines
+alongside **PostgreSQL 16**. The 1.3.0 qualification ran the full release matrix — all four engines
+on **PHP 8.2 and 8.4** (eight cells), a fresh installation per cell, and a released
+**1.2.0 → 1.3.0 upgrade replay on every engine** — with zero failed or risky tests. See the
+[Push notifications](/push/) section for the 1.3.0 database-compatibility detail, including the
+**destructive-rollback** note (rollback drops the new Push tables/data and the installation↔session
+link — back up before upgrading).
 :::
 
 ## PHP
@@ -68,10 +70,21 @@ is **off** unless `MOZIA_PAYMENTS_ENABLED=true`, and it is not supported in Mozi
 
 ## Release status
 
-The current released Core is **1.2.0**. The narrative below describes **1.1.0** (which builds on **1.0.0**, the first
-stable release. 1.1.0 is the release these pages target: until it is tagged, its source is the
-`main` branch of the Core repository. Statements about qualification and verification on these pages refer to
-1.0.0 unless they name 1.1.0. Core 1.1.0 adds:
+The current released Core is **1.3.0** (tag `v1.3.0`). It adds **push notifications** and promotes
+**MySQL 8.4** and **MariaDB 10.11 / 11.4** to first-class supported engines alongside PostgreSQL 16
+(see [Database engines](#database-engines)).
+
+::: warning Push notifications are BETA / experimental in 1.3.0
+Real-device APNs/FCM delivery has **not** been independently verified. `provider_accepted` means the
+provider accepted the request, not that the device received the notification; duplicate delivery is
+possible and there is no exactly-once guarantee. Push is **disabled by default** (no provider
+configured answers `501 PUSH_UNAVAILABLE`; device installations are still stored) and is not
+production-stable in this release. See [Push notifications](/push/).
+:::
+
+The narrative below is retained from **1.1.0** (which builds on **1.0.0**, the first
+stable release) for historical context. Statements about qualification and verification in that
+narrative refer to 1.0.0 unless they name 1.1.0. Core 1.1.0 added:
 
 - one-time key provisioning: one public key per new app, secret keys only on request,
   values stored as hashes and shown once ([Keys](/api/keys));
@@ -96,24 +109,27 @@ the full browser suite, two-client realtime, per-collection partitions and the D
 runtime.
 
 There is no published container image: build it from source as in the
-[Quick Start](/guide/quick-start). `@mozia/js` 0.3.0 and `@mozia/react-native` 0.2.0 are on
-npm at the versions documented. `mozia-cli` 0.2.0, which prints a new
-app's one-time keys, is on npm too. See [SDK status](/sdks/).
+[Quick Start](/guide/quick-start). The SDKs and CLI are published at the Core 1.3.0 versions in the
+table below. See [SDK status](/sdks/).
 
 ## Versions
 
-Core, the CLI and each SDK have **independent** version numbers.
+Core, the CLI and each SDK have **independent** version numbers. The versions below are the ones
+published for **Core 1.3.0**.
 
-| Component | Version for Core 1.1 | Where to get it |
+| Component | Version for Core 1.3.0 | Where to get it |
 | --- | --- | --- |
-| Mozia Core | 1.1.0 | source; build the Docker image locally (no published image) |
-| CLI `mozia-cli` | 0.2.0 | `npm install -g mozia-cli@0.2.0` |
-| JavaScript `@mozia/js` | 0.3.0 | `npm install @mozia/js@^0.3.0` |
-| React Native `@mozia/react-native` | 0.2.0 | `npm install @mozia/react-native@^0.2.0` (with `@mozia/js` 0.3.0) |
-| Flutter `mozia_flutter` | 0.2.0 | **not published** (not on pub.dev) |
-| iOS (Swift Package) | 0.2.0 | **not published** (no public release tag) |
-| Android `io.mozia:mozia-android` | 0.2.0 | **not published** (not on Maven Central; coordinates provisional) |
+| Mozia Core | 1.3.0 | source (tag `v1.3.0`); build the Docker image locally (no published image) |
+| CLI `mozia-cli` | 0.3.0 | `npm install -g mozia-cli@0.3.0` |
+| JavaScript `@mozia/js` | 0.5.0 | `npm install @mozia/js@^0.5.0` |
+| React Native `@mozia/react-native` | 0.4.0 | `npm install @mozia/react-native@^0.4.0` (with `@mozia/js` ^0.5.0) |
+| Flutter `mozia_flutter` | 1.2.0 | `mozia_flutter: ^1.2.0` (pub.dev) |
+| iOS (Swift Package) | 1.2.0 | `.package(url: "https://github.com/Mozia-Platform/mozia-ios.git", from: "1.2.0")` |
+| Android `io.github.mozia-platform:mozia-android` | 1.2.0 | Maven Central: `io.github.mozia-platform:mozia-android:1.2.0` |
 | Mozia Cloud | — | coming soon; not available |
 
-The JavaScript and React Native SDKs work with Core 1.0.0 and 1.1.0: 1.1.0 changed no route,
-header or response they use. Earlier releases: [Core 1.0 at a glance](/history/core-1-0).
+A separate iOS **1.1.1** maintenance release fixes a `RecordsAPI.search()` compilation defect in
+1.1.0; use iOS **1.2.0** for Core 1.3.0 push support.
+
+The JavaScript and React Native SDKs work with Core 1.0.0 through 1.3.0. Earlier releases:
+[Core 1.0 at a glance](/history/core-1-0).
