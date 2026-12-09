@@ -40,7 +40,7 @@ Details, including what the SDKs and the CLI do: [Not included in Mozia Core 1.1
 | Billing, quotas, hosted mode | Not part of Core; inert unless a hosted deployment enables them |
 | Moving existing records into per-collection partitions | Collections created before 1.1.0 keep their records in the default partition; see [Operations](/guide/operations#partitioning) |
 | Adding another dashboard account to an app (team membership) | Not available; an app is operated by its owner and platform administrators |
-| MySQL, MariaDB, SQLite | SQLite is not supported in production. MySQL 8.4 and MariaDB 10.11 / 11.4 become supported in Core 1.2.0, **fresh installation only**; the last published release, 1.1.2, supports PostgreSQL 16 only ([Compatibility](/guide/compatibility)) |
+| MySQL, MariaDB, SQLite | SQLite is not supported in production. MySQL 8.4 and MariaDB 10.11 / 11.4 are **first-class supported engines in Core 1.3.0** (fresh install and a verified 1.2.0 → 1.3.0 upgrade); Core 1.2.0 and earlier support PostgreSQL 16 only in production ([Compatibility](/guide/compatibility)) |
 | Upgrades from pre-1.0 builds | Possible but not certified ([Operations](/guide/operations#upgrades)) |
 
 Push and device installations are served only to a server key (`X-Mozia-Api-Key`) whose
@@ -53,7 +53,8 @@ is reached. The client SDKs therefore do not offer these features: their `push` 
 
 ## Platform support
 
-PostgreSQL 16 is the Core 1.0, 1.1 and 1.2 target; Core 1.0.0, 1.1.0, 1.1.1 and 1.1.2 were
-qualified on it with PHP 8.2 and 8.4. Core 1.2.0 also adds
-MySQL 8.4 and MariaDB 10.11 / 11.4 for fresh installations only. See
+PostgreSQL 16 has been the supported engine since Core 1.0; Core 1.0.0, 1.1.0, 1.1.1 and 1.1.2
+were qualified on it with PHP 8.2 and 8.4. **Core 1.3.0** adds **MySQL 8.4** and **MariaDB
+10.11 / 11.4** as first-class supported engines, qualified on PHP 8.2 and 8.4 with a fresh
+install and a verified 1.2.0 → 1.3.0 upgrade on every engine. See
 [Compatibility](/guide/compatibility).

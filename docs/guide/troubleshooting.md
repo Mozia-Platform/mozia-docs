@@ -131,10 +131,10 @@ unavailable. Start there rather than guessing which variable is wrong.
 
 ## SDK setup
 
-`npm install @mozia/js@^0.4.0`, `npm install @mozia/react-native@^0.3.0` and
-`npm install -g mozia-cli@0.2.0` install the launch versions this documentation describes.
-`flutter pub add mozia_flutter`, Swift Package Manager `from: "1.1.0"` and the Gradle
-coordinates `io.github.mozia-platform:mozia-android:1.1.0` install the native SDKs. These
+`npm install @mozia/js@^0.5.0`, `npm install @mozia/react-native@^0.4.0` and
+`npm install -g mozia-cli@0.3.0` install the current versions this documentation describes.
+`flutter pub add mozia_flutter`, Swift Package Manager `from: "1.2.0"` and the Gradle
+coordinates `io.github.mozia-platform:mozia-android:1.2.0` install the native SDKs. These
 published versions are on their registries. See
 [SDK status](/sdks/). The REST API works with any HTTP client.
 

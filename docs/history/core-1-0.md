@@ -3,7 +3,7 @@
 ::: warning Historical page
 This page describes **Mozia Core 1.0.0** as it was at that release, including the package
 versions published at the time. It is kept for reference. The rest of this site describes the
-current release target, **Mozia Core 1.1.0**: see [Supported features](/guide/features),
+current release, **Mozia Core 1.3.0**: see [Supported features](/guide/features),
 [Compatibility](/guide/compatibility) and [SDK status](/sdks/).
 :::
 
@@ -72,14 +72,17 @@ See [Errors](/api/errors).
 No SDK is part of the Core 1.0 support contract. The source versions below are release
 **candidates**; none of them is published in that version.
 
-| SDK | Candidate | Registry today | Realtime | Push and functions |
+The "Published since" column reflects the current release set; the SDKs below have all been
+published since Core 1.0. See [SDK status](/sdks/) for the current versions and install lines.
+
+| SDK | Candidate at 1.0 | Published since | Realtime | Push and functions |
 | --- | --- | --- | --- | --- |
-| JavaScript `@mozia/js` | 0.3.0 | npm has 0.1.0 and 0.2.0 only | socket client (Beta) | refused locally, `CLIENT_UNSUPPORTED` |
-| React Native `@mozia/react-native` | 0.2.0 | not published; needs `@mozia/js` 0.3.0 | via `@mozia/js` | refused locally, `CLIENT_UNSUPPORTED` |
-| Flutter `mozia_flutter` | 0.2.0 | not on pub.dev | socket client (Beta) | refused locally, `CLIENT_UNSUPPORTED` |
-| iOS `Mozia` (Swift) | 0.2.0 | no release tag, so SwiftPM cannot resolve it | socket client implemented in the 0.2.0 candidate, not yet released | refused locally, `CLIENT_UNSUPPORTED` |
-| Android `mozia-android` (Kotlin) | 0.2.0 | no artifact; coordinates `io.mozia:mozia-android` are provisional | socket client implemented in the 0.2.0 candidate, not yet released | refused locally, `CLIENT_UNSUPPORTED` |
-| CLI `mozia-cli` | 0.2.0 | npm has 0.1.0 only | — | reports Core's `501` / `503` |
+| JavaScript `@mozia/js` | 0.3.0 | 0.5.0 on npm | socket client (Beta) | refused locally, `CLIENT_UNSUPPORTED` |
+| React Native `@mozia/react-native` | 0.2.0 | 0.4.0 on npm (needs `@mozia/js` 0.5.0) | via `@mozia/js` | refused locally, `CLIENT_UNSUPPORTED` |
+| Flutter `mozia_flutter` | 0.2.0 | 1.2.0 on pub.dev | socket client (Beta) | refused locally, `CLIENT_UNSUPPORTED` |
+| iOS `Mozia` (Swift) | 0.2.0 | tagged 1.2.0 (SwiftPM) | socket client (Beta) | refused locally, `CLIENT_UNSUPPORTED` |
+| Android `mozia-android` (Kotlin) | 0.2.0 | 1.2.0 on Maven Central (`io.github.mozia-platform:mozia-android`) | socket client (Beta) | refused locally, `CLIENT_UNSUPPORTED` |
+| CLI `mozia-cli` | 0.2.0 | 0.3.0 on npm | — | reports Core's `501` / `503` |
 
 **Push and functions in client SDKs.** Core serves them only to a server key, and a
 client must never hold one. The client SDKs keep the methods for source compatibility,

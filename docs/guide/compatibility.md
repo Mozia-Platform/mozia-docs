@@ -31,7 +31,7 @@ test suites pass on 8.2 and 8.4. 8.3 is not separately tested beyond the 1.1.0 D
 The `db-compat-02` GitHub Actions workflow runs the regression suite on MySQL 8.4 and
 MariaDB 10.11 and 11.4 so that a divergence in query semantics is caught early. It last
 passed on 2026-11-06, before the 1.0.0 release candidate, and did not run for the 1.0.0
-qualification. In the last published release, 1.1.2, that is regression coverage, **not**
+qualification. In Core 1.1.2 and earlier, that is regression coverage, **not**
 production support. Core 1.3.0 makes MySQL 8.4 and MariaDB
 10.11 / 11.4 first-class supported engines, qualified on PHP 8.2 and 8.4 with a fresh install
 and a verified 1.2.0 → 1.3.0 upgrade replay on every engine.
@@ -72,7 +72,7 @@ is **off** unless `MOZIA_PAYMENTS_ENABLED=true`, and it is not supported in Mozi
 
 ## Core 1.1.2
 
-Core 1.1.2, the last published release, is a security and correctness patch on top of 1.1.1. It has
+Core 1.1.2 is a security and correctness patch on top of 1.1.1 (its behaviour carries forward into 1.2.0 and the current 1.3.0). It has
 no database migrations, no dependency changes and no new settings, and supports PostgreSQL
 16 only: MySQL and MariaDB support arrived in Core 1.3.0,
 including a verified upgrade path. Changes a client or operator sees:
