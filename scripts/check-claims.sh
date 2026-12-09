@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Fails when the documentation repeats a claim that is false for the upcoming Mozia Core 1.2.0
-# launch set (Core 1.2.0, @mozia/js 0.4.0, @mozia/react-native 0.3.0, Flutter/iOS/Android 1.1.0,
-# mozia-cli 0.2.0), its CLI and its SDKs, or leaks internal material (project codes, private
-# paths). Core 1.2.0 (tag v1.2.0) and the SDKs are published on their registries (npm, pub.dev,
-# Maven Central, SwiftPM tag); the source repositories open at public launch.
+# Fails when the documentation repeats a claim that is false for the current Mozia Core 1.3.0
+# release set (Core 1.3.0, @mozia/js 0.5.0, @mozia/react-native 0.4.0, Flutter/iOS/Android 1.2.0,
+# mozia-cli 0.3.0), its CLI and its SDKs, or leaks internal material (project codes, private
+# paths). Core 1.3.0 (tag v1.3.0) and the SDKs are published on their registries (npm, pub.dev,
+# Maven Central, SwiftPM tag). For current-VERSION drift (A/F occurrences, stale "upcoming"
+# labels, manifest divergence) run the companion check: node scripts/check-versions.mjs.
 #
 #   bash scripts/check-claims.sh            # scan this repository (docs/, README.md, package.json)
 #   bash scripts/check-claims.sh <dir>...   # scan other directories
@@ -27,11 +28,11 @@ refuses `push` and `functions` \(`501`	client SDKs refuse push/functions locally
 (Released under|licensed under) (the )?MIT|MIT [Ll]icen[sc]ed?|MIT License|© 2024 Mozia Platform|"license": "ISC"	Mozia is Apache-2.0, © 2026 Mokhlas Hussein
 self-hosted or cloud|Free cloud tier|Mozia Cloud is (now )?available|\$[0-9]+ ?/ ?mo(nth)?\b	there is no hosted Mozia service yet: Mozia Cloud is coming soon, with no pricing or dates
 log in \(or register\)|and create an account	dashboard registration is off by default
-from: "0\.[0-9]+\.[0-9]+"|io\.mozia:(android|mozia-android):|<published version>|<tagged version>	the native SDKs are 1.1.0: SwiftPM tag 1.1.0, Maven Central io.github.mozia-platform:mozia-android:1.1.0
+from: "0\.[0-9]+\.[0-9]+"|io\.mozia:(android|mozia-android):|<published version>|<tagged version>	the native SDKs are 1.2.0: SwiftPM tag 1.2.0, Maven Central io.github.mozia-platform:mozia-android:1.2.0
 YYYY-MM-DD	fill in the date the registries were checked
 /api/broadcasting/auth|private-apps\.\{appId\}	realtime auth is /api/apps/{app}/broadcasting/auth on channel private-realtime.<token>
-@mozia/js\*\* `v0\.2\.0`	the documented JavaScript SDK is 0.3.0
-npm: 0\.1\.0|on npm only at|older\*?\*? 0\.1\.0[;,.]|0\.2\.0 is (pending|not published)|CLI 0\.2\.0\]\(/sdks/cli\) is not	mozia-cli 0.2.0 is on npm (latest)
+@mozia/js\*\* `v0\.[1-4]\.0`	the documented JavaScript SDK is 0.5.0
+npm: 0\.1\.0|on npm only at|older\*?\*? 0\.1\.0[;,.]|0\.[23]\.0 is (pending|not published)|CLI 0\.[23]\.0\]\(/sdks/cli\) is not	mozia-cli 0.3.0 is on npm (latest)
 Bad request — Invalid input, validation failed	validation failures are 422 VALIDATION_ERROR
 Sanctum \(app (member|admin)\)	no team membership; owner or platform administrator session
 "my-app"\)|// slug	apps are not resolved by slug

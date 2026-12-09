@@ -11,7 +11,11 @@
     "dev": "vitepress dev docs",
     "build": "vitepress build docs",
     "preview": "vitepress preview docs",
-    "check-claims": "bash scripts/check-claims.sh"
+    "check-claims": "bash scripts/check-claims.sh",
+    "check-versions": "node scripts/check-versions.mjs",
+    "check-versions:html": "node scripts/check-versions.mjs --html docs/.vitepress/dist",
+    "check": "npm run check-versions && npm run check-claims",
+    "validate": "npm run check && npm run docs:build && npm run check-versions:html"
   },
   "keywords": [],
   "author": "Mokhlas Hussein <contact@imokhles.com>",

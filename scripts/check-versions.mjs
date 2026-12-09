@@ -1,0 +1,135 @@
+#!/usr/bin/env node
+// Version-consistency check for the Mozia documentation site (§23).
+//
+// It fails when the site states a CURRENT Core / SDK / CLI version that disagrees with the
+// authoritative manifest (docs/.vitepress/release-manifest.json), or when it still carries
+// a stale "upcoming" label for a now-released version.
+//
+// It deliberately checks ONLY text that is a current-version CLAIM — install commands,
+// "ships with Core X", "the current release is X", a version column, an SDK page's
+// "the version this page describes X". Historical records ("Core 1.1.0 added…",
+// "Fixed in Flutter 1.1.0"), minimum/floor refs ("Core 1.0.0 and later", "needs Core 1.1.0+"),
+// migration refs ("upgrade from 1.2.0") and toolchain versions (PHP/DB/Node) never match a
+// rule, so they are preserved untouched. That is the whole point: no blind global compare.
+//
+// Usage:
+//   node scripts/check-versions.mjs                 # scan docs/ source (markdown)
+//   node scripts/check-versions.mjs --html <dir>    # also scan built HTML in <dir>
+//   node scripts/check-versions.mjs --only-html <dir>
+//
+// Exit code 0 = consistent, 1 = at least one divergence (or a scan/IO error).
+
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, dirname, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, '..');
+const DOCS = join(ROOT, 'docs');
+const MANIFEST_PATH = join(DOCS, '.vitepress', 'release-manifest.json');
+
+const m = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'));
+const V = {
+  core: m.core.version,
+  cli: m.cli.version,
+  js: m.sdks.javascript.version,
+  reactNative: m.sdks.reactNative.version,
+  flutter: m.sdks.flutter.version,
+  ios: m.sdks.ios.version,
+  android: m.sdks.android.version,
+};
+
+// A current-version CLAIM rule: wherever `re` matches, the captured version (group 1) MUST
+// equal the manifest value `field`. `label` names the rule in the report. Rules are written
+// so that only current claims match — never a historical / minimum / migration line.
+const RULES = [
+  // --- Install commands (always install the current version) ---
+  { label: 'npm install @mozia/js',            field: 'js',          re: /@mozia\/js@\^?(\d+\.\d+\.\d+)/g },
+  { label: 'npm install @mozia/react-native',  field: 'reactNative', re: /@mozia\/react-native@\^?(\d+\.\d+\.\d+)/g },
+  { label: 'npm install -g mozia-cli',         field: 'cli',         re: /mozia-cli@\^?(\d+\.\d+\.\d+)/g },
+  { label: 'pubspec mozia_flutter',            field: 'flutter',     re: /mozia_flutter:\s*\^(\d+\.\d+\.\d+)/g },
+  { label: 'Maven Central mozia-android',      field: 'android',     re: /mozia-android:(\d+\.\d+\.\d+)/g },
+  { label: 'SwiftPM mozia-ios',                field: 'ios',         re: /mozia-ios\.git",\s*from:\s*"(\d+\.\d+\.\d+)"/g },
+  { label: 'git clone --branch of mozia-core', field: 'core',        re: /--branch\s+v(\d+\.\d+\.\d+)/g },
+  // --- Current-release labels ---
+  { label: 'ships with Core (current)',        field: 'core',        re: /ships?\s+with\s+(?:the\s+)?(?:upcoming\s+)?Core\s+(\d+\.\d+\.\d+)/g },
+  { label: 'the current release is',           field: 'core',        re: /current\s+release\s+is\s+\*{0,2}(\d+\.\d+\.\d+)/g },
+  { label: 'current released Core is',         field: 'core',        re: /current\s+released\s+Core\s+is\s+\*{0,2}(\d+\.\d+\.\d+)/g },
+  { label: 'current release target Core',      field: 'core',        re: /current\s+release\s+target[,:\s]+\*{0,2}Mozia\s+Core\s+(\d+\.\d+\.\d+)/g },
+];
+
+// Stale "upcoming" labels: a now-released version described as upcoming/unreleased is drift.
+const RELEASED = new Set([V.core, V.js, V.reactNative, V.flutter, V.ios, V.android, V.cli]);
+const UPCOMING_RE = /upcoming[^.\n]*?Core\s+(\d+\.\d+\.\d+)|Core\s+(\d+\.\d+\.\d+)[^.\n]*?\(unreleased\)/g;
+
+function walk(dir, exts, out = []) {
+  for (const entry of readdirSync(dir)) {
+    const p = join(dir, entry);
+    const s = statSync(p);
+    if (s.isDirectory()) {
+      if (['node_modules', 'dist', 'cache', '.temp', 'archive'].includes(entry)) continue;
+      walk(p, exts, out);
+    } else if (exts.some((e) => entry.endsWith(e))) {
+      out.push(p);
+    }
+  }
+  return out;
+}
+
+const findings = [];
+function scan(files, base) {
+  for (const file of files) {
+    const rel = relative(base, file);
+    const lines = readFileSync(file, 'utf8').split('\n');
+    lines.forEach((line, i) => {
+      for (const rule of RULES) {
+        rule.re.lastIndex = 0;
+        let mm;
+        while ((mm = rule.re.exec(line)) !== null) {
+          const got = mm[1];
+          const want = V[rule.field];
+          if (got !== want) {
+            findings.push({ file: rel, line: i + 1, rule: rule.label, got, want, text: line.trim() });
+          }
+        }
+      }
+      UPCOMING_RE.lastIndex = 0;
+      let um;
+      while ((um = UPCOMING_RE.exec(line)) !== null) {
+        const ver = um[1] || um[2];
+        if (RELEASED.has(ver)) {
+          findings.push({ file: rel, line: i + 1, rule: 'stale "upcoming/unreleased" label for a released version', got: ver, want: '(released — drop the upcoming label)', text: line.trim() });
+        }
+      }
+    });
+  }
+}
+
+const args = process.argv.slice(2);
+const htmlFlag = args.indexOf('--html');
+const onlyHtmlFlag = args.indexOf('--only-html');
+
+if (onlyHtmlFlag === -1) {
+  scan(walk(DOCS, ['.md']), DOCS);
+}
+for (const flag of [htmlFlag, onlyHtmlFlag]) {
+  if (flag !== -1) {
+    const dir = args[flag + 1];
+    if (!dir) { console.error(`error: ${args[flag]} needs a directory`); process.exit(1); }
+    scan(walk(dir, ['.html']), dir);
+  }
+}
+
+if (findings.length === 0) {
+  console.log('check-versions: OK — all current Core/SDK/CLI version claims match release-manifest.json');
+  console.log(`  Core ${V.core} · CLI ${V.cli} · @mozia/js ${V.js} · @mozia/react-native ${V.reactNative} · Flutter ${V.flutter} · iOS ${V.ios} · Android ${V.android}`);
+  process.exit(0);
+}
+
+console.error(`check-versions: ${findings.length} version divergence(s) from release-manifest.json\n`);
+for (const f of findings) {
+  console.error(`  ${f.file}:${f.line}  [${f.rule}]  found ${f.got}, expected ${f.want}`);
+  console.error(`      ${f.text}`);
+}
+console.error('\nFix the current-version claim, or (if this is a historical/minimum/migration reference) rephrase it so it is not read as a current claim.');
+process.exit(1);
