@@ -174,7 +174,7 @@ published for **Core 1.3.0**.
 | CLI `mozia-cli` | 0.3.0 | `npm install -g mozia-cli@0.3.0` |
 | JavaScript `@mozia/js` | 0.5.0 | `npm install @mozia/js@^0.5.0` |
 | React Native `@mozia/react-native` | 0.4.0 | `npm install @mozia/react-native@^0.4.0` (with `@mozia/js` ^0.5.0) |
-| Flutter `mozia_flutter` | 1.2.0 | `mozia_flutter: ^1.2.0` (pub.dev) |
+| Flutter `mozia_flutter` | 1.2.1 | `mozia_flutter: ^1.2.1` (pub.dev) |
 | iOS (Swift Package) | 1.2.0 | `.package(url: "https://github.com/Mozia-Platform/mozia-ios.git", from: "1.2.0")` |
 | Android `io.github.mozia-platform:mozia-android` | 1.2.0 | Maven Central: `io.github.mozia-platform:mozia-android:1.2.0` |
 | Mozia Cloud | — | coming soon; not available |

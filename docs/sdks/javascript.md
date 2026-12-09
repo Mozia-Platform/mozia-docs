@@ -73,7 +73,8 @@ status.
 | `records` | `query`, `get`, `create`, `update`, `patch`, `delete` |
 | `files` | `list`, `upload`, `download`, `getUrl`, `delete` |
 | `livequery` | `subscribe` (Realtime, **Beta**) |
-| `push`, `functions` | deprecated; fail locally with `CLIENT_UNSUPPORTED` |
+| `installations` | `register`, `updateToken`, `updateMetadata`, `remove` — register this device for push (app-user session, `/me/installation`; Push is **Beta**). See [Push — JavaScript SDK](/push/sdk-javascript). |
+| `push`, `functions` | deprecated; **sending** is server-side only, so these fail locally with `CLIENT_UNSUPPORTED` |
 
 Record and file calls take the collection's **numeric id**; `livequery.subscribe` takes the
 collection **name**. `mozia.withSession(token)` returns a client that sends the session on every

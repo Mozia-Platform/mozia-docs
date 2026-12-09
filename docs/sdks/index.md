@@ -53,19 +53,25 @@ the REST API is the supported interface.
 
 ### Push, functions and installations
 
-Mozia Core serves push and device installations **only** to a caller holding a server
-key (`X-Mozia-Api-Key`) or a dashboard session, and cloud functions and hooks only to a
-dashboard session (no key type, not even the master key, may manage or invoke them) —
-never to an app key. Even then, `push/send` answers `501 PUSH_UNAVAILABLE` and creating,
-activating or invoking a function answers `503 CLOUD_CODE_DISABLED`
-([Supported features](/guide/features)).
+Push (Core 1.3.0) splits along the key boundary:
 
-A client app must never hold a server key, so the client SDKs (JavaScript, React
-Native, Flutter, iOS, Android) do not offer these features. In the current releases their
-`push` and `functions` methods are kept for source compatibility,
-are marked deprecated, and **fail locally without sending a request**, with the SDK's
-error type, code `CLIENT_UNSUPPORTED` and no HTTP status. The CLI is a developer tool
-that runs with server credentials; it reports Core's `501`/`503` as they are.
+- **Registering this device** is self-service: a client calls `/me/installation` with its
+  **app-user session**, and every client SDK ships this as `installations.*`
+  (`register`, `updateToken`, `updateMetadata`, `remove`); the native SDKs (Flutter, iOS,
+  Android) also ship the optional `MoziaPushTokenManager`. Push is **Beta** and disabled by
+  default. See the [Push](/push/) section.
+- **Sending a notification and configuring providers** need a **server key**
+  (`X-Mozia-Api-Key`) or a dashboard session — never an app key. Until an operator enables
+  push per app, `push/send` answers `501 PUSH_UNAVAILABLE`.
+- **Cloud functions and hooks** are served only to a dashboard session (no key type, not even
+  the master key, may manage or invoke them); creating, activating or invoking one answers
+  `503 CLOUD_CODE_DISABLED` ([Supported features](/guide/features)).
+
+A client app must never hold a server key, so the client SDKs do **not** send push or run
+functions: their `push` and `functions` methods are kept for source compatibility, are marked
+deprecated, and **fail locally without sending a request**, with the SDK's error type, code
+`CLIENT_UNSUPPORTED` and no HTTP status. Send from your server (with a server key), the CLI, or
+the dashboard; the CLI runs with your credentials and reports Core's `501`/`503` as they are.
 
 ### Realtime per SDK
 

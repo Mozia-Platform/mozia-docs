@@ -43,13 +43,15 @@ Details, including what the SDKs and the CLI do: [Not included in Mozia Core 1.1
 | MySQL, MariaDB, SQLite | SQLite is not supported in production. MySQL 8.4 and MariaDB 10.11 / 11.4 are **first-class supported engines in Core 1.3.0** (fresh install and a verified 1.2.0 → 1.3.0 upgrade); Core 1.2.0 and earlier support PostgreSQL 16 only in production ([Compatibility](/guide/compatibility)) |
 | Upgrades from pre-1.0 builds | Possible but not certified ([Operations](/guide/operations#upgrades)) |
 
-Push and device installations are served only to a server key (`X-Mozia-Api-Key`) whose
-type allows the route, or to a dashboard session. Cloud functions and hooks are served to a
-dashboard session only: no key type holds the Cloud Code capabilities, so every key, the
-master key included, is refused with `403 FORBIDDEN`. A request carrying only an app key
-(`X-Mozia-App-Key`) is refused with `401 UNAUTHENTICATED` before the `501`/`503` above
-is reached. The client SDKs therefore do not offer these features: their `push` and
-`functions` methods fail locally with `CLIENT_UNSUPPORTED` ([SDK status](/sdks/)).
+Device installation registration (`/me/installation`) is self-service: a client calls it with
+its **app-user session**, and the client SDKs ship it as `installations.*`. Push **sending** and
+**provider configuration**, by contrast, are served only to a server key (`X-Mozia-Api-Key`)
+whose type allows the route, or to a dashboard session; until an operator enables push per app,
+`push/send` answers `501 PUSH_UNAVAILABLE`. Cloud functions and hooks are served to a dashboard
+session only: no key type holds the Cloud Code capabilities, so every key, the master key
+included, is refused with `403 FORBIDDEN`, and an enabled function still answers
+`503 CLOUD_CODE_DISABLED`. The client SDKs therefore do not **send** push or run functions:
+their `push` and `functions` methods fail locally with `CLIENT_UNSUPPORTED` ([SDK status](/sdks/)).
 
 ## Platform support
 

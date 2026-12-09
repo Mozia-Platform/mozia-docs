@@ -9,7 +9,7 @@ image build, so you do not install them.
 ::: info Core 1.3.0
 This walkthrough builds **Mozia Core 1.3.0**, the current release. There is no published image:
 `docker pull` will not work; the image is built from source below. For Core 1.3.0, `@mozia/js`
-0.5.0, `@mozia/react-native` 0.4.0 and `mozia-cli` 0.3.0 are on npm, `mozia_flutter` 1.2.0 is on
+0.5.0, `@mozia/react-native` 0.4.0 and `mozia-cli` 0.3.0 are on npm, `mozia_flutter` 1.2.1 is on
 pub.dev, the iOS Swift package is tagged 1.2.0, and `mozia-android` 1.2.0 is on Maven Central. See
 [SDK status](/sdks/) and [Supported features](/guide/features).
 :::

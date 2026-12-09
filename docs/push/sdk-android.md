@@ -4,13 +4,17 @@ The Android SDK wraps the Mozia installation calls for Kotlin apps and gives you
 lifecycle manager for registering the device's FCM token. It is **client-only**: sending
 is a server operation and is not exposed here.
 
-::: warning Push is BETA in Core 1.3.0 — and server push never ships in a client
-Core 1.3.0 ships push as a **Beta** capability (disabled by default; not production-stable;
-real-device delivery not independently verified). The Android SDK is **published** on Maven
-Central as `io.github.mozia-platform:mozia-android:1.2.0` ([SDK status](/sdks/)), but server
-push requires a server key and is never done from a client; the SDK's `push`/`functions`
-methods fail locally with `CLIENT_UNSUPPORTED`. The client installation surface shown here may
-run ahead of the published package; send via the [REST API](/api/push), [CLI](/push/cli) or dashboard.
+::: warning Push is BETA in Core 1.3.0 — clients register, servers send
+Core 1.3.0 ships push as a **Beta** capability: disabled by default, not production-stable,
+real-device delivery not independently verified (provider acceptance is not device receipt,
+duplicate delivery is possible, no exactly-once). Until an operator enables push per app, the
+push endpoints answer `501 PUSH_UNAVAILABLE`. The Android SDK is **published** on Maven Central
+as `io.github.mozia-platform:mozia-android:1.2.0` ([SDK status](/sdks/)): **clients register
+their own device** with the published `Mozia.installations` methods (app-user session,
+`/me/installation`), and may use the optional `MoziaPushTokenManager` to keep the installation
+in sync on token refresh. **Sending is server-side only** — it needs a server API key, so the
+client `push`/`functions` methods fail locally with `CLIENT_UNSUPPORTED`; send via the
+[REST API](/api/push), [CLI](/push/cli) or dashboard.
 :::
 
 ## Native boundary

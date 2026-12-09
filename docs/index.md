@@ -125,7 +125,7 @@ notifications** (BETA) and first-class support for **MySQL 8.4** and **MariaDB 1
 alongside **PostgreSQL 16**, qualified on PHP 8.2 and 8.4 — see
 [Release status](/guide/compatibility#release-status). The REST API is usable with any HTTP
 client. The published packages are `@mozia/js` **0.5.0**, `@mozia/react-native` **0.4.0** and
-`mozia-cli` **0.3.0** on npm, `mozia_flutter` **1.2.0** on pub.dev, the iOS Swift package tagged
+`mozia-cli` **0.3.0** on npm, `mozia_flutter` **1.2.1** on pub.dev, the iOS Swift package tagged
 **1.2.0**, and `io.github.mozia-platform:mozia-android` **1.2.0** on Maven Central — see
 [SDK status](/sdks/) and [Versions](/guide/compatibility#versions).
 :::

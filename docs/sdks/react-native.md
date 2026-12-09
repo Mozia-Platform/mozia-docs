@@ -111,9 +111,12 @@ const { records, error, status } = useLiveQueryState(APP_ID, 'notes', {
   support as untested.
 - **Realtime needs a broadcaster.** Without one, `realtime/subscribe` answers
   `503 REALTIME_UNAVAILABLE` and `useLiveQueryState` surfaces that through `error`.
-- **Push and functions** come from `@mozia/js` and fail locally with
-  `CLIENT_UNSUPPORTED` — Mozia Core serves push only to a server key (where it answers
-  `501`) and functions only to a dashboard session, neither of which an app may hold.
+- **Push sending and functions** come from `@mozia/js` and fail locally with
+  `CLIENT_UNSUPPORTED` — Mozia Core serves push *sending* only to a server key (where it
+  answers `501` until enabled) and functions only to a dashboard session, neither of which an
+  app may hold. Registering **this device** for push is supported, via the published
+  `installations.*` methods from `@mozia/js` (app-user session); Push is **Beta** and disabled
+  by default — see [Push — React Native SDK](/push/sdk-react-native).
 - Verified against Core 1.0.0 (`v1.0.0`) on PostgreSQL 16: a React Native 0.77.3 release
   app (Hermes, New Architecture) on an **Android emulator** (API 35) passes 19 of 19
   in-app steps, and the Node live hooks suite passes 3 of 3. Android and iOS Metro

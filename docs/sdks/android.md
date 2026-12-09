@@ -120,6 +120,10 @@ either. Since 1.1.0, `push` and `functions` are deprecated and
 fail **locally, without a request**, with `MoziaError` code `CLIENT_UNSUPPORTED` and no
 HTTP status.
 
+Registering **this device** for push, however, is a published client capability: use
+`Mozia.installations` (and the optional `MoziaPushTokenManager`) with an app-user session.
+Push is **Beta** and disabled by default — see [Push — Android SDK](/push/sdk-android).
+
 ## Known limitations
 
 - The 1.0.0 line was verified on an API 36 emulator; re-verification of the current 1.2.0

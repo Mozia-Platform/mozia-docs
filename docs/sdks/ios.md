@@ -115,6 +115,10 @@ either. Since 1.1.0, `push` and `functions` are deprecated and
 fail **locally, without a request**, with `MoziaError` code `CLIENT_UNSUPPORTED` and no
 HTTP status.
 
+Registering **this device** for push, however, is a published client capability: use
+`Mozia.installations` (and the optional `MoziaPushTokenManager`) with an app-user session.
+Push is **Beta** and disabled by default — see [Push — iOS SDK](/push/sdk-ios).
+
 ## Known limitations
 
 - The 1.0.0 line was verified in the iOS 26 Simulator; the iOS 17 and 18 runtimes were not

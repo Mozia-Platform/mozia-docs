@@ -1,13 +1,12 @@
 {
   "_comment": "AUTHORITATIVE current-release manifest for the Mozia documentation site. Single source of truth for the CURRENT published versions of Core, the CLI and each SDK. Do not advertise unpublished versions here. Historical, minimum ('and later'), migration ('upgrade from') and toolchain (PHP/DB/Node) versions are NOT governed by this file and must keep their own values on the pages. Keep this in sync with the release manifest the launch program maintains. check-versions.mjs reads this file; so may VitePress data loaders (versions.data.ts).",
-  "_flutterPin": "mozia_flutter is pinned to 1.2.0 in this public docs copy on purpose. A post-publish 1.2.1 bump is the launch Lead's to apply across the site; until then the docs must NOT advertise 1.2.1.",
   "asOf": "2026-12-09",
   "core": { "version": "1.3.0", "sha": "812de9e", "repo": "Mozia-Platform/mozia-core", "tag": "v1.3.0" },
   "cli": { "name": "mozia-cli", "version": "0.3.0", "registry": "npm" },
   "sdks": {
     "javascript":   { "name": "@mozia/js",            "version": "0.5.0", "registry": "npm" },
     "reactNative":  { "name": "@mozia/react-native",  "version": "0.4.0", "registry": "npm" },
-    "flutter":      { "name": "mozia_flutter",        "version": "1.2.0", "registry": "pub.dev" },
+    "flutter":      { "name": "mozia_flutter",        "version": "1.2.1", "registry": "pub.dev" },
     "ios":          { "name": "mozia-ios",            "version": "1.2.0", "registry": "SwiftPM" },
     "android":      { "name": "io.github.mozia-platform:mozia-android", "version": "1.2.0", "registry": "Maven Central" }
   },

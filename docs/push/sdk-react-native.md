@@ -4,13 +4,15 @@
 hook and a token manager for the React Native lifecycle. It is **client-only**:
 `MoziaServer` is **not** re-exported, so you cannot (and must not) send from the app.
 
-::: warning Push is BETA in Core 1.3.0 — and server push never ships in a client
-Core 1.3.0 ships push as a **Beta** capability (disabled by default; not production-stable;
-real-device delivery not independently verified). The published `@mozia/react-native` 0.4.0
-depends on `@mozia/js`, whose `push`/`functions` methods are deprecated and fail locally with
-`CLIENT_UNSUPPORTED` — server push is never done from a client. The client installation surface
-shown here may run ahead of the published package; check [SDK status](/sdks/), and send via the
-[REST API](/api/push), [CLI](/push/cli) or dashboard.
+::: warning Push is BETA in Core 1.3.0 — clients register, servers send
+Core 1.3.0 ships push as a **Beta** capability: disabled by default, not production-stable,
+real-device delivery not independently verified (provider acceptance is not device receipt,
+duplicate delivery is possible, no exactly-once). Until an operator enables push per app, the
+push endpoints answer `501 PUSH_UNAVAILABLE`. The published `@mozia/react-native` 0.4.0 wraps
+`@mozia/js`, so **clients register their own device** with the published `installations.*`
+methods (app-user session, `/me/installation`). **Sending is server-side only** — it needs a
+server API key, so the client `push`/`functions` methods fail locally with `CLIENT_UNSUPPORTED`;
+send from your server or via the [REST API](/api/push), [CLI](/push/cli) or dashboard.
 :::
 
 ::: tip Install order
