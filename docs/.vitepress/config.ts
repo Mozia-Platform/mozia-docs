@@ -82,7 +82,7 @@ export default withMermaid(defineConfig({
       {
         text: 'More',
         items: [
-          { text: 'Push notifications (upcoming 1.3.0)', link: '/push/' },
+          { text: 'Push notifications (BETA)', link: '/push/' },
           { text: 'Architecture', link: '/architecture/how-mozia-works' },
           { text: 'DevTools', link: '/devtools/overview' },
           { text: 'Examples', link: '/examples/blog' },
@@ -166,7 +166,7 @@ export default withMermaid(defineConfig({
             { text: 'Files', link: '/api/files' },
             { text: 'Keys', link: '/api/keys' },
             { text: 'Plugins', link: '/api/plugins' },
-            { text: 'Push notifications (upcoming 1.3.0)', link: '/api/push' },
+            { text: 'Push notifications (BETA)', link: '/api/push' },
             { text: 'Errors', link: '/api/errors' },
           ],
         },
@@ -259,7 +259,7 @@ export default withMermaid(defineConfig({
       ],
       '/push/': [
         {
-          text: 'Push notifications (upcoming 1.3.0)',
+          text: 'Push notifications (BETA)',
           items: [
             { text: 'Overview', link: '/push/' },
             { text: 'Provider setup', link: '/push/providers' },

@@ -1,8 +1,9 @@
 # CLI command reference
 
 ::: info Version
-This reference describes `mozia-cli` **0.2.0** (`npm install -g mozia-cli@0.2.0`). The
-older 0.1.0 lacks `keys`, `collections permissions` and the one-time keys of a new app.
+This reference describes `mozia-cli` **0.3.0** (`npm install -g mozia-cli@0.3.0`), which adds
+**push management** for Mozia Core 1.3.0 (`mozia push …`). The older 0.2.0 lacks the push commands;
+0.1.0 also lacks `keys`, `collections permissions` and the one-time keys of a new app.
 :::
 
 Reference for every `mozia` command. For installation and a first walk-through, start with
@@ -276,18 +277,112 @@ mozia records query --app 1 --collection 1 --cursor abc123
 
 ---
 
-## Not provided by Mozia Core
+## Push notifications
 
-Push delivery and Cloud Code are not part of Mozia Core 1.1. The commands remain for servers that
-provide them; against Mozia Core they reach the server with your dashboard token, Core refuses,
-and the command exits `1` with Core's message. See [Not included](/guide/not-included).
+Push management requires **Mozia Core 1.3.0**. Against Core 1.0–1.2 these commands reach the server
+with your dashboard token, Core answers `501 PUSH_UNAVAILABLE`, and the command exits `1`.
+
+::: warning Push is BETA / experimental
+Real-device APNs/FCM delivery has **not** been independently verified. `provider_accepted` means the
+provider accepted the request, not that the device received the notification; duplicate delivery is
+possible and there is no exactly-once guarantee. Push is **disabled by default** (no enabled provider
+→ `501 PUSH_UNAVAILABLE`) and is not production-stable.
+:::
+
+Provider credentials (an FCM service-account JSON, an APNs `.p8` signing key) are **write-only** and
+are read **only from a file or STDIN** — never a command-line argument, never printed back.
+
+### push providers list
+
+```bash
+mozia push providers list --app 1
+```
+
+| Option | Description |
+|--------|-------------|
+| `-a, --app <id>` | App ID (required) |
+
+Lists configured providers (safe metadata only; never credentials).
+
+### push providers inspect
+
+```bash
+mozia push providers inspect --app 1 --id 2
+```
+
+| Option | Description |
+|--------|-------------|
+| `-a, --app <id>` | App ID (required) |
+| `-i, --id <config>` | Provider configuration ID (required) |
+
+### push providers configure fcm / apns
+
+```bash
+# FCM (Android) — credentials from a service-account JSON file or STDIN
+mozia push providers configure fcm --app 1 --credentials-file ./service-account.json
+cat service-account.json | mozia push providers configure fcm --app 1 --credentials-stdin --enabled true
+
+# APNs (iOS) — the .p8 signing key from a file or STDIN
+mozia push providers configure apns --app 1 --team-id TEAMID --key-id KEYID \
+  --bundle-id com.example.app --key-file ./AuthKey.p8 --environment production
+```
+
+**`configure fcm`**
+
+| Option | Description |
+|--------|-------------|
+| `-a, --app <id>` | App ID (required) |
+| `--project-id <id>` | FCM project id (or read from `project_id` in the credentials JSON) |
+| `--environment <env>` | `sandbox` or `production` |
+| `--enabled <bool>` | Set `enabled` to `true` or `false` on write |
+| `--credentials-file <path>` | Path to the service-account JSON (with `client_email` and `private_key`) |
+| `--credentials-stdin` | Read the service-account JSON from standard input |
+
+**`configure apns`**
+
+| Option | Description |
+|--------|-------------|
+| `-a, --app <id>` | App ID (required) |
+| `--team-id <id>` | Apple team id (required) |
+| `--key-id <id>` | APNs auth key id (required) |
+| `--bundle-id <id>` | App bundle id (required) |
+| `--environment <env>` | `sandbox` or `production` |
+| `--enabled <bool>` | Set `enabled` to `true` or `false` on write |
+| `--key-file <path>` | Path to the `.p8` signing key |
+| `--key-stdin` | Read the `.p8` signing key from standard input |
+
+### push providers rotate fcm / apns
+
+Re-send new credentials for an existing provider; the server versions them. Same options as
+`configure fcm` / `configure apns`.
+
+```bash
+mozia push providers rotate fcm --app 1 --credentials-file ./new-service-account.json
+```
+
+### push providers validate / enable / disable / remove
+
+```bash
+mozia push providers validate --app 1 --id 2   # validate against the provider
+mozia push providers enable   --app 1 --id 2
+mozia push providers disable  --app 1 --id 2
+mozia push providers remove   --app 1 --id 2
+```
+
+| Option | Description |
+|--------|-------------|
+| `-a, --app <id>` | App ID (required) |
+| `-i, --id <config>` | Provider configuration ID (required) |
 
 ### push send
 
-Core answers **`501 PUSH_UNAVAILABLE`**; nothing is queued or delivered.
+Send now, or schedule with `--schedule-at`. Targets are explicit; `--broadcast` must be passed to
+reach every registered installation.
 
 ```bash
-mozia push send --app 1 --title "Hello" --body "World"
+mozia push send --app 1 --title "Hello" --body "World" --app-users 10,11
+mozia push send --app 1 --title "Sale" --body "Today only" --broadcast \
+  --schedule-at 2026-12-25T09:00:00+02:00 --idempotency-key winter-sale-1
 ```
 
 | Option | Description |
@@ -295,8 +390,40 @@ mozia push send --app 1 --title "Hello" --body "World"
 | `-a, --app <id>` | App ID (required) |
 | `-t, --title <title>` | Notification title (required) |
 | `-b, --body <body>` | Notification body (required) |
-| `-u, --users <ids>` | Comma-separated user IDs |
-| `-C, --channels <channels>` | Comma-separated channel names |
+| `-d, --data <json>` | Custom data payload (JSON object) |
+| `--installations <ids>` | Target installation IDs (comma-separated) |
+| `--app-users <ids>` | Target app-user IDs (comma-separated) |
+| `--users <ids>` | Target app-user IDs (comma-separated; legacy alias of `--app-users`) |
+| `--channels <names>` | Target channel names (comma-separated) |
+| `--broadcast` | Send to every registered installation (must be explicit) |
+| `--idempotency-key <key>` | A repeat with the same key is not re-sent |
+| `--schedule-at <iso8601>` | Schedule for a timezone-aware ISO-8601 instant |
+
+`provider_accepted` in the response is provider acceptance, not confirmed device delivery.
+
+### push notifications list / get / cancel / retry
+
+```bash
+mozia push notifications list   --app 1 --limit 20 --skip 0
+mozia push notifications get    --app 1 --id 42    # includes delivery status counts
+mozia push notifications cancel --app 1 --id 42    # a scheduled/in-flight one; a sent one may not cancel
+mozia push notifications retry  --app 1 --id 42    # retry the eligible failed outcomes
+```
+
+| Option | Description |
+|--------|-------------|
+| `-a, --app <id>` | App ID (required) |
+| `-i, --id <id>` | Notification ID (required for `get`, `cancel`, `retry`) |
+| `-l, --limit <n>` | `list` only: max to return (default: 20) |
+| `-s, --skip <n>` | `list` only: pagination offset (default: 0) |
+
+---
+
+## Not provided by Mozia Core
+
+Cloud Code (Functions) is not part of Mozia Core. The command remains for servers that provide it;
+against Mozia Core it reaches the server with your dashboard token, Core refuses, and the command
+exits `1` with Core's message. See [Not included](/guide/not-included).
 
 ### functions deploy
 
@@ -346,5 +473,7 @@ The CLI uses the Mozia API. Your server must expose:
 - `POST /api/cli/token` and `DELETE /api/cli/token`, for `mozia login` and `mozia logout`
 - The app-management and app-scoped routes (apps, collections, keys, records)
 
-0.2.0 is written for Mozia Core 1.1.0, which returns a new app's one-time keys; an older server
-returns none, and mozia prints how to create one. See [Deployment](/guide/deployment).
+0.3.0 is written for Mozia Core 1.3.0; its `keys` and app one-time-key behavior need Core 1.1.0+,
+and its `push …` commands need Core 1.3.0 (older servers answer `501 PUSH_UNAVAILABLE`). An older
+server that returns no one-time keys makes mozia print how to create one. See
+[Deployment](/guide/deployment).

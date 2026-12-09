@@ -45,10 +45,10 @@ ACL shown on every row.
 | **React** | [Guide](/frameworks/react) | <span class="mz-ok">Executed</span> — rendered in a browser |
 | **Next.js** | [Guide](/frameworks/nextjs) | <span class="mz-ok">Executed</span> — server-rendered |
 | **Vue** | [Guide](/frameworks/vue) | <span class="mz-ok">Executed</span> — rendered in a browser |
-| **React Native** | [Guide](/sdks/react-native) | <span class="mz-warn">Compiles</span> · <span class="mz-ok">npm 0.2.0</span> |
-| **Flutter** | [Guide](/sdks/flutter) | <span class="mz-warn">Analyses</span> · <span class="mz-no">not published</span> |
-| **Swift / iOS** | [Guide](/sdks/ios) | <span class="mz-warn">Compiles</span> · <span class="mz-no">no release tag</span> |
-| **Kotlin / Android** | [Guide](/sdks/android) | <span class="mz-warn">Compiles</span> · <span class="mz-no">not published</span> |
+| **React Native** | [Guide](/sdks/react-native) | <span class="mz-ok">npm 0.4.0</span> |
+| **Flutter** | [Guide](/sdks/flutter) | <span class="mz-ok">pub.dev 1.2.0</span> |
+| **Swift / iOS** | [Guide](/sdks/ios) | <span class="mz-ok">SwiftPM 1.2.0</span> |
+| **Kotlin / Android** | [Guide](/sdks/android) | <span class="mz-ok">Maven Central 1.2.0</span> |
 | **REST** | [Reference](/api/) | <span class="mz-ok">Executed</span> — any HTTP client |
 
 </div>
@@ -117,10 +117,10 @@ These pages describe **Mozia Core 1.1.0** (the upcoming release; until it is tag
 source is Core's `main` branch), which builds on **1.0.0**, the first stable release. Both were
 qualified on PostgreSQL 16 with PHP 8.2 and 8.4 — see
 [Release status](/guide/compatibility#release-status). The REST API is usable
-with any HTTP client. `@mozia/js` **0.3.0** and `@mozia/react-native` **0.2.0** are on
-npm. The npm package `mozia-cli` is the older **0.1.0**; [CLI 0.2.0](/sdks/cli) is not
-published yet. The Flutter, iOS and Android SDKs are not published yet — see
-[SDK status](/sdks/) before you install.
+with any HTTP client. For **Core 1.3.0**, `@mozia/js` **0.5.0** and `@mozia/react-native` **0.4.0**
+are on npm, `mozia-cli` **0.3.0** is on npm, `mozia_flutter` **1.2.0** is on pub.dev, the iOS Swift
+package is tagged **1.2.0**, and `io.github.mozia-platform:mozia-android` **1.2.0** is on Maven
+Central — see [SDK status](/sdks/) and [Versions](/guide/compatibility#versions).
 :::
 
 ## Scope
