@@ -131,7 +131,7 @@ curl -s -X POST http://127.0.0.1:8080/api/apps/1/push/providers \
   -d '{"provider":"fcm","environment":"production","enabled":true,
        "metadata":{"project_id":"your-firebase-project"},
        "credentials":{"client_email":"svc@your-firebase-project.iam.gserviceaccount.com",
-                      "private_key":"-----BEGIN PRIVATE KEY-----\n...REDACTED...\n-----END PRIVATE KEY-----\n"}}'
+                      "private_key":"<the PEM private key, newline-escaped>"}}'
 ```
 
 ```bash
@@ -141,7 +141,7 @@ curl -s -X POST http://127.0.0.1:8080/api/apps/1/push/providers \
   -H 'Content-Type: application/json' -H 'Accept: application/json' \
   -d '{"provider":"apns","environment":"sandbox","enabled":true,
        "metadata":{"team_id":"TEAMID1234","key_id":"KEYID56789","bundle_id":"com.example.app"},
-       "credentials":{"p8_key":"-----BEGIN PRIVATE KEY-----\n...REDACTED...\n-----END PRIVATE KEY-----\n"}}'
+       "credentials":{"p8_key":"<the PEM private key, newline-escaped>"}}'
 ```
 
 | Field | Required | Notes |
