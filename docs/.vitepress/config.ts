@@ -191,7 +191,7 @@ export default withMermaid(defineConfig({
         text: 'More',
         items: [
           { text: 'Push notifications (BETA)', link: '/push/' },
-          { text: 'Webhooks (UPCOMING)', link: '/webhooks/' },
+          { text: 'Webhooks (BETA)', link: '/webhooks/' },
           { text: 'Architecture', link: '/architecture/how-mozia-works' },
           { text: 'DevTools', link: '/devtools/overview' },
           { text: 'Examples', link: '/examples/blog' },
@@ -277,7 +277,7 @@ export default withMermaid(defineConfig({
             { text: 'Keys', link: '/api/keys' },
             { text: 'Plugins', link: '/api/plugins' },
             { text: 'Push notifications (BETA)', link: '/api/push' },
-            { text: 'Webhooks (UPCOMING)', link: '/api/webhooks' },
+            { text: 'Webhooks (BETA)', link: '/api/webhooks' },
             { text: 'Errors', link: '/api/errors' },
           ],
         },
@@ -395,7 +395,7 @@ export default withMermaid(defineConfig({
       ],
       '/webhooks/': [
         {
-          text: 'Webhooks (UPCOMING)',
+          text: 'Webhooks (BETA)',
           items: [
             { text: 'Overview', link: '/webhooks/' },
             { text: 'Getting started', link: '/webhooks/getting-started' },
