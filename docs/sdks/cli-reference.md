@@ -1,7 +1,7 @@
 # CLI command reference
 
 ::: info Version
-This reference describes `mozia-cli` **0.3.0** (`npm install -g mozia-cli@0.3.0`), which adds
+This reference describes `mozia-cli` **0.4.0** (`npm install -g mozia-cli@0.4.0`), which adds
 **push management** for Mozia Core 1.3.0 (`mozia push …`). The older 0.2.0 lacks the push commands;
 0.1.0 also lacks `keys`, `collections permissions` and the one-time keys of a new app.
 :::

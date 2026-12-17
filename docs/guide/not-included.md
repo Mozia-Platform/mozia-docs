@@ -41,7 +41,11 @@ has no `read` grant, which excludes every record an app user created
 
 ## Outbound webhooks
 
-Core sends no outbound webhooks. The `webhook_key` key type exists but authorizes nothing.
+Outbound webhooks shipped in **Core 1.4.0** as **BETA** — an HMAC-signed, SSRF-protected
+record-change delivery subsystem — and are documented in the [Webhooks](/webhooks/) section.
+They are disabled until an operator creates a subscription, and delivery is at-least-once
+(a receiver may see a duplicate; ordering is not guaranteed). The legacy `webhook_key` key
+type is a separate, unrelated placeholder that authorizes nothing.
 
 ## In the SDKs and the CLI
 
