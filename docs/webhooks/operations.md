@@ -1,8 +1,7 @@
 # Operating webhooks
 
-::: warning Upcoming in Core 1.4.0 — not in the current release
-The configuration and operational guidance below is the **unreleased** Core 1.4.0 contract.
-The current public release is **Core 1.3.0**. See the [Webhooks overview](/webhooks/).
+:::warning Webhooks are BETA in Core 1.4.0
+Webhooks ship in **Core 1.4.0** as **BETA**: Core sends no outbound webhooks until an operator creates a subscription, and delivery is **at-least-once** — a receiver may see a duplicate and ordering is not guaranteed; an HTTP 2xx means the endpoint accepted the request, not that it finished processing it. See the [Webhooks overview](/webhooks/).
 :::
 
 Webhook delivery is asynchronous, so it depends on the same background infrastructure as the
@@ -65,9 +64,9 @@ removes old delivery records; it does not remove subscriptions.
 
 ## Upgrade and rollback considerations
 
-Webhooks are an **upcoming** capability for Core 1.4.0 and are **not** part of the current
-public release (Core 1.3.0). Treat the following as planning guidance for when 1.4.0 is
-released; it is not a dated promise.
+Webhooks ship in **Core 1.4.0** as **BETA** and are disabled until an operator creates a
+subscription. Upgrading from Core 1.3.0 adds the webhook tables and scheduled commands; the
+notes below apply when you enable webhooks.
 
 - **Upgrade.** Webhooks introduce new tables and scheduled commands. After upgrading, ensure
   your queue workers and scheduler are running so deliveries dispatch and history prunes.

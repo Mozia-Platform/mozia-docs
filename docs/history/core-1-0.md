@@ -78,7 +78,7 @@ published since Core 1.0. See [SDK status](/sdks/) for the current versions and 
 | SDK | Candidate at 1.0 | Published since | Realtime | Push and functions |
 | --- | --- | --- | --- | --- |
 | JavaScript `@mozia/js` | 0.3.0 | 0.5.0 on npm | socket client (Beta) | refused locally, `CLIENT_UNSUPPORTED` |
-| React Native `@mozia/react-native` | 0.2.0 | 0.4.0 on npm (needs `@mozia/js` 0.5.0) | via `@mozia/js` | refused locally, `CLIENT_UNSUPPORTED` |
+| React Native `@mozia/react-native` | 0.2.0 | 0.4.0 on npm (needs `@mozia/js` 0.6.0) | via `@mozia/js` | refused locally, `CLIENT_UNSUPPORTED` |
 | Flutter `mozia_flutter` | 0.2.0 | 1.2.1 on pub.dev | socket client (Beta) | refused locally, `CLIENT_UNSUPPORTED` |
 | iOS `Mozia` (Swift) | 0.2.0 | tagged 1.2.0 (SwiftPM) | socket client (Beta) | refused locally, `CLIENT_UNSUPPORTED` |
 | Android `mozia-android` (Kotlin) | 0.2.0 | 1.2.0 on Maven Central (`io.github.mozia-platform:mozia-android`) | socket client (Beta) | refused locally, `CLIENT_UNSUPPORTED` |

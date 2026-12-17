@@ -1,10 +1,7 @@
 # Webhooks — JavaScript server SDK
 
-::: warning Upcoming in Core 1.4.0 — not in the current release
-Webhook management is part of the **unreleased** Core 1.4.0 contract. The current public
-release is **Core 1.3.0**, and webhook management is **not** in the currently published
-`@mozia/js`. The surface below documents the frozen operation set so you can build against it;
-the final method names ship with a future SDK release. See the [Webhooks overview](/webhooks/).
+:::warning Webhooks are BETA in Core 1.4.0
+Webhooks ship in **Core 1.4.0** as **BETA**: Core sends no outbound webhooks until an operator creates a subscription, and delivery is **at-least-once** — a receiver may see a duplicate and ordering is not guaranteed; an HTTP 2xx means the endpoint accepted the request, not that it finished processing it. See the [Webhooks overview](/webhooks/).
 :::
 
 Webhook management is **server-side only**. It is exposed through `@mozia/js`'s server client

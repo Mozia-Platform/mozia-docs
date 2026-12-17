@@ -1,10 +1,7 @@
 # API — Webhooks
 
-::: warning Upcoming in Core 1.4.0 — not in the current release
-Every path, field, and code below is drawn from the **frozen, unreleased** Core 1.4.0 webhooks
-contract. The current public release is **Core 1.3.0**, which exposes none of these routes and
-sends no outbound webhooks ([Not included](/guide/not-included#outbound-webhooks)). Build
-against this, but do not treat it as available on a published release.
+:::warning Webhooks are BETA in Core 1.4.0
+Webhooks ship in **Core 1.4.0** as **BETA**: Core sends no outbound webhooks until an operator creates a subscription, and delivery is **at-least-once** — a receiver may see a duplicate and ordering is not guaranteed; an HTTP 2xx means the endpoint accepted the request, not that it finished processing it. See the [Webhooks overview](/webhooks/).
 :::
 
 Webhook management is a **privileged server-key** surface — the same entry point as other

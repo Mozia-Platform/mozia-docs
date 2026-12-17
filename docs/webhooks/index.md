@@ -5,13 +5,8 @@ register a subscription against an app, choose which record events you care abou
 delivers a signed JSON request to your endpoint for each matching change — so your systems
 react to data changes without polling the API.
 
-::: warning Upcoming in Core 1.4.0 — not in the current release
-Webhooks are an **upcoming** capability targeted for **Core 1.4.0**, which is **unreleased**.
-The current public release is **Core 1.3.0**, and in Core 1.3.0 Core sends **no** outbound
-webhooks ([Not included](/guide/not-included#outbound-webhooks)). Everything in this section
-documents the frozen Core 1.4.0 contract so integrators can build against it, but you cannot
-run it on a published release yet. Nothing here is a dated promise, and the shapes may still
-change before release. Do not treat webhooks as production-stable.
+:::warning Webhooks are BETA in Core 1.4.0
+Webhooks ship in **Core 1.4.0** as **BETA**: Core sends no outbound webhooks until an operator creates a subscription, and delivery is **at-least-once** — a receiver may see a duplicate and ordering is not guaranteed; an HTTP 2xx means the endpoint accepted the request, not that it finished processing it. See the [Webhooks overview](/webhooks/).
 :::
 
 ## What webhooks are for
