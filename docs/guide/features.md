@@ -26,6 +26,8 @@ the API and still be excluded here; this page, not the route table, is the contr
 | [Realtime](/guide/realtime) | Best effort, at most once; events during a transport outage are lost |
 | Search (`/api/apps/{app}/search`) | Substring match over a record's JSON data, not full-text search; scans the app's records. On for every app, no per-app switch. Since 1.1.2 it shares the records routes' SDK rate limit and returns full pages with an exact `meta.total` |
 | [Push notifications](/push/) | New in Core 1.3.0, **disabled by default**; not production-stable. Clients register their own device via `installations.*` (app-user session). **Sending** needs a server key or dashboard session and answers `501 PUSH_UNAVAILABLE` until a provider is enabled; real-device delivery is not independently verified |
+| [Webhooks](/webhooks/) | New in Core 1.4.0, **BETA**. HMAC-signed, SSRF-protected delivery of record changes to app-scoped HTTPS endpoints. Inert until an operator creates a subscription; at-least-once delivery (possible duplicates, no ordering). Server-side management only |
+| [Lifecycle Hooks](/lifecycle-hooks/) | New in Core 1.5.0, **BETA**. External-HTTP hooks (`beforeCreate` … `afterDelete`) that call an app-scoped HTTPS endpoint before or after a record write; a **before** hook may validate, transform, or reject, and **fails the write closed** if unavailable; after hooks are at-least-once. SSRF-protected and HMAC-signed, reusing the webhooks transport. **Separate from the disabled Cloud Code hooks** below — Core still runs no uploaded code. Inert until an operator creates an active hook; server-side management only |
 
 ## Excluded from Mozia Core
 
@@ -33,7 +35,7 @@ Details, including what the SDKs and the CLI do: [Not included in Mozia Core](/g
 
 | Feature | What the API does |
 | --- | --- |
-| Cloud Code (functions, hooks) | Creating, activating or invoking answers `503 CLOUD_CODE_DISABLED`. Listing, deleting and deactivating still work, from a dashboard session. A hook left active by an earlier release makes writes to its collection fail with `503 CLOUD_CODE_DISABLED` until it is deactivated. |
+| Cloud Code (functions, in-process hooks) | The legacy **in-process** `beforeSave` / `afterSave` cloud code. Creating, activating or invoking answers `503 CLOUD_CODE_DISABLED`. Listing, deleting and deactivating still work, from a dashboard session. A hook left active by an earlier release makes writes to its collection fail with `503 CLOUD_CODE_DISABLED` until it is deactivated. **Not** the same as the new external-HTTP [Lifecycle Hooks](/lifecycle-hooks/) (BETA), which run no code in Core. |
 | Outbound webhooks (BETA) | Added in Core 1.4.0 as **BETA**: HMAC-signed, SSRF-protected delivery of record changes to app-scoped HTTPS endpoints. Disabled until an operator creates a subscription; at-least-once delivery (possible duplicates, no ordering). See [Webhooks](/webhooks/). (The legacy `webhook_key` key type is unrelated and authorizes nothing.) |
 | App-user roles or groups | Not included. ACL `roles` entries name dashboard roles; for app users they grant nothing ([ACL](/guide/concepts#acl-and-roles)). |
 | Payments (Stripe plugin) | Off unless `MOZIA_PAYMENTS_ENABLED=true`. Not supported even when enabled. |

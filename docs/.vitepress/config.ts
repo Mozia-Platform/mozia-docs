@@ -192,6 +192,7 @@ export default withMermaid(defineConfig({
         items: [
           { text: 'Push notifications (BETA)', link: '/push/' },
           { text: 'Webhooks (BETA)', link: '/webhooks/' },
+          { text: 'Lifecycle Hooks (BETA)', link: '/lifecycle-hooks/' },
           { text: 'Architecture', link: '/architecture/how-mozia-works' },
           { text: 'DevTools', link: '/devtools/overview' },
           { text: 'Examples', link: '/examples/blog' },
@@ -278,6 +279,7 @@ export default withMermaid(defineConfig({
             { text: 'Plugins', link: '/api/plugins' },
             { text: 'Push notifications (BETA)', link: '/api/push' },
             { text: 'Webhooks (BETA)', link: '/api/webhooks' },
+            { text: 'Lifecycle Hooks (BETA)', link: '/api/lifecycle-hooks' },
             { text: 'Errors', link: '/api/errors' },
           ],
         },
@@ -415,6 +417,31 @@ export default withMermaid(defineConfig({
             { text: 'JavaScript server SDK', link: '/webhooks/sdk-javascript' },
             { text: 'CLI', link: '/webhooks/cli' },
             { text: 'Dashboard', link: '/webhooks/dashboard' },
+          ],
+        },
+      ],
+      '/lifecycle-hooks/': [
+        {
+          text: 'Lifecycle Hooks (BETA)',
+          items: [
+            { text: 'Overview', link: '/lifecycle-hooks/' },
+            { text: 'Getting started', link: '/lifecycle-hooks/getting-started' },
+            { text: 'Managing hooks', link: '/lifecycle-hooks/hooks' },
+            { text: 'Events and ordering', link: '/lifecycle-hooks/events' },
+            { text: 'Before vs after semantics', link: '/lifecycle-hooks/semantics' },
+            { text: 'The hook contract', link: '/lifecycle-hooks/contract' },
+            { text: 'REST API reference', link: '/api/lifecycle-hooks' },
+            { text: 'Security and privacy', link: '/lifecycle-hooks/security' },
+            { text: 'Operations', link: '/lifecycle-hooks/operations' },
+            { text: 'Troubleshooting', link: '/lifecycle-hooks/troubleshooting' },
+          ],
+        },
+        {
+          text: 'SDK and tooling',
+          items: [
+            { text: 'JavaScript server SDK', link: '/lifecycle-hooks/sdk-javascript' },
+            { text: 'CLI', link: '/lifecycle-hooks/cli' },
+            { text: 'Dashboard', link: '/lifecycle-hooks/dashboard' },
           ],
         },
       ],

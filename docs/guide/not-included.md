@@ -18,10 +18,10 @@ Push is **not** an excluded feature: it ships in Core 1.3.0 as a **Beta** capabi
   dashboard session — never an app key. Until an operator enables and configures a provider
   per app, `POST /api/apps/{app}/push/send` answers **`501 PUSH_UNAVAILABLE`** and queues nothing.
 
-## Cloud Code (functions and hooks)
+## Cloud Code (in-process functions and hooks)
 
-No server-side code runs: cloud functions and lifecycle hooks such as `beforeSave` /
-`afterSave` are not executed.
+No uploaded server-side code runs: the legacy **in-process** cloud functions and cloud hooks
+(`beforeSave` / `afterSave` cloud code) are not executed.
 
 - Creating, activating or invoking a function or hook answers **`503 CLOUD_CODE_DISABLED`**.
   Listing, deleting and deactivating still work.
@@ -33,11 +33,19 @@ No server-side code runs: cloud functions and lifecycle hooks such as `beforeSav
   the hook was meant to run. Deactivate or delete the hook from the dashboard to restore
   writes.
 
-Run server-side logic in your own backend, calling the REST API with a server key. In Mozia Core
-a key cannot act as an app user, a record written with a key has no app-user owner
-(`created_by` is empty), and a key other than the master key reads only records whose ACL
-has no `read` grant, which excludes every record an app user created
-([Keys](/api/keys#what-a-key-reads)).
+::: warning Cloud Code hooks are not Lifecycle Hooks
+This disabled, in-process `beforeSave` / `afterSave` cloud code is a **different feature** from
+the external-HTTP [Lifecycle Hooks](/lifecycle-hooks/) added in **Core 1.5.0** (BETA). Lifecycle
+Hooks call an HTTPS endpoint you control (SSRF-protected, HMAC-signed) before or after a write;
+they run **no code inside Core** and do not change the Cloud Code status — it stays disabled and
+still answers `503 CLOUD_CODE_DISABLED`.
+:::
+
+Run server-side logic in your own backend, calling the REST API with a server key — or let a
+[Lifecycle Hook](/lifecycle-hooks/) call your backend on each write. In Mozia Core a key cannot
+act as an app user, a record written with a key has no app-user owner (`created_by` is empty),
+and a key other than the master key reads only records whose ACL has no `read` grant, which
+excludes every record an app user created ([Keys](/api/keys#what-a-key-reads)).
 
 ## Outbound webhooks
 
@@ -46,6 +54,17 @@ record-change delivery subsystem — and are documented in the [Webhooks](/webho
 They are disabled until an operator creates a subscription, and delivery is at-least-once
 (a receiver may see a duplicate; ordering is not guaranteed). The legacy `webhook_key` key
 type is a separate, unrelated placeholder that authorizes nothing.
+
+## Lifecycle Hooks
+
+Lifecycle Hooks are **not** an excluded feature: they ship in **Core 1.5.0** as a **BETA**
+external-HTTP subsystem and are documented in the [Lifecycle Hooks](/lifecycle-hooks/) section.
+A hook calls an app-scoped HTTPS endpoint (SSRF-protected, HMAC-signed, reusing the webhooks
+transport) **before** or **after** a record write — a before hook may validate, transform, or
+reject the write and **fails the write closed** if its receiver is unavailable, and after hooks
+are at-least-once. They run **no code inside Core**, so they are distinct from the disabled
+in-process Cloud Code hooks above, which still answer `503 CLOUD_CODE_DISABLED`. The feature is
+inert until an operator creates an active hook, and management is server-side only.
 
 ## In the SDKs and the CLI
 
