@@ -1,22 +1,22 @@
 {
-  "_comment": "NON-ACTIVE PREVIEW — NOT read by any tool. This is the EXACT promotion the Mozia Platform 1.4.0 (webhooks) release (Mozia Core 1.4.0) will apply by overwriting release-manifest.json with these values. It is deliberately a separate file: check-versions.mjs, versions.ts and versions.data.ts all read ONLY release-manifest.json, so this file changes nothing about the published site. DO NOT import it and DO NOT advertise 1.4.0 as available while it lives here. At release time, copy this content over release-manifest.json (keeping the authoritative comment there) and re-run `npm run check` + `npm run validate`. Only Core, the CLI and @mozia/js move in this release; the webhooks surface is server-only, so @mozia/react-native and the mobile SDKs (Flutter/iOS/Android) are unchanged (see §11).",
+  "_comment": "NON-ACTIVE PREVIEW — NOT read by any tool. This is the EXACT promotion the Mozia Platform 1.5.0 (Lifecycle Hooks) release (Mozia Core 1.5.0) will apply by overwriting release-manifest.json with these values. It is deliberately a separate file: check-versions.mjs, versions.ts and versions.data.ts all read ONLY release-manifest.json, so this file changes nothing about the published site. DO NOT import it and DO NOT advertise 1.5.0 as available while it lives here. At release time, copy this content over release-manifest.json (keeping the authoritative comment there) and re-run `npm run check` + `npm run validate`. Only Core, the CLI and @mozia/js move in this release; the lifecycle-hook surface is server-only, so @mozia/react-native and the mobile SDKs (Flutter/iOS/Android) are unchanged.",
   "_promotionDiffFromActive": {
-    "core.version": "1.3.0 -> 1.4.0",
-    "core.sha": "812de9e -> <final v1.4.0 release SHA> (webhooks candidate branch feat/core-1.4.0-webhooks)",
-    "core.tag": "v1.3.0 -> v1.4.0",
-    "cli.version": "0.3.0 -> 0.4.0",
-    "sdks.javascript.version": "0.5.0 -> 0.6.0",
-    "sdks.reactNative.version": "0.4.0 (unchanged — webhooks are server-only)",
+    "core.version": "1.4.0 -> 1.5.0",
+    "core.sha": "70e9e2c -> <final v1.5.0 release SHA> (lifecycle-hooks candidate branch feat/core-1.5.0-lifecycle-hooks @ c9e1c11)",
+    "core.tag": "v1.4.0 -> v1.5.0",
+    "cli.version": "0.4.0 -> 0.5.0",
+    "sdks.javascript.version": "0.6.0 -> 0.7.0",
+    "sdks.reactNative.version": "0.4.0 (unchanged — lifecycle hooks are server-only)",
     "sdks.flutter/ios/android": "unchanged (1.2.1 / 1.2.0 / 1.2.0)",
-    "features.webhooks": "planned -> beta",
-    "compatibility.upgradeFrom": "1.2.0 -> 1.3.0",
+    "features.lifecycleHooks": "planned -> beta",
+    "compatibility.upgradeFrom": "1.3.0 -> 1.4.0",
     "asOf": "set to the date the registries are re-checked at release"
   },
   "asOf": "TBD-AT-RELEASE",
-  "core": { "version": "1.4.0", "sha": "TBD-FINAL-RELEASE-SHA", "repo": "Mozia-Platform/mozia-core", "tag": "v1.4.0" },
-  "cli": { "name": "mozia-cli", "version": "0.4.0", "registry": "npm" },
+  "core": { "version": "1.5.0", "sha": "TBD-FINAL-RELEASE-SHA", "repo": "Mozia-Platform/mozia-core", "tag": "v1.5.0" },
+  "cli": { "name": "mozia-cli", "version": "0.5.0", "registry": "npm" },
   "sdks": {
-    "javascript":   { "name": "@mozia/js",            "version": "0.6.0", "registry": "npm" },
+    "javascript":   { "name": "@mozia/js",            "version": "0.7.0", "registry": "npm" },
     "reactNative":  { "name": "@mozia/react-native",  "version": "0.4.0", "registry": "npm" },
     "flutter":      { "name": "mozia_flutter",        "version": "1.2.1", "registry": "pub.dev" },
     "ios":          { "name": "mozia-ios",            "version": "1.2.0", "registry": "SwiftPM" },
@@ -26,11 +26,11 @@
     "databases": ["PostgreSQL 16", "MySQL 8.4", "MariaDB 10.11", "MariaDB 11.4"],
     "php": ["8.2", "8.4"],
     "matrixCells": 8,
-    "upgradeFrom": "1.3.0",
+    "upgradeFrom": "1.4.0",
     "rollback": "destructive"
   },
   "features": {
     "push": "beta", "realtime": "beta", "search": "available-limited",
-    "webhooks": "beta", "lifecycleHooks": "planned", "cloudFunctions": "planned", "cloud": "planned"
+    "webhooks": "beta", "lifecycleHooks": "beta", "cloudFunctions": "planned", "cloud": "planned"
   }
 }
