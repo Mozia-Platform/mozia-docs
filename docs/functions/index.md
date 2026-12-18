@@ -33,11 +33,15 @@ input and a context, and captures its return value and logs. Typical uses:
   bounded JSON result back.
 - **React to a record change** — an [after lifecycle hook](/lifecycle-hooks/semantics) can trigger
   an **async** function invocation, fully decoupled from the write.
-- **Validate a write** — a [before lifecycle hook](/lifecycle-hooks/semantics) can call a function
-  **synchronously** to accept or reject a write, but **only when hardened isolation is available**,
-  fail-closed otherwise.
-- **Integrate with Core** — a function that opts into `allow_net` is handed a **short-lived,
-  narrowly-scoped** Mozia token and may call the Core API host, and nothing else.
+- **Integrate with Core** — a function that opts into `allow_net` reaches **its own app's records**
+  through an in-process broker (`context.mozia.records.*`) over the sandbox's stdio — scoped to
+  `records.read` / `records.write`, with no network.
+
+:::info Not in 1.6.0 BETA
+A **synchronous before-hook → function** (validate/reject a write inline) is **deferred** in 1.6.0:
+lifecycle→function is wired for **after-events only**. Raw internet egress from a function is also not
+offered in 1.6.0.
+:::
 
 Core orchestrates the sandbox; your JavaScript runs inside it. Core never interprets your source.
 

@@ -127,11 +127,17 @@ a hostile-code boundary, and full isolation needs a Linux/gVisor (or Firecracker
   names are exposed (`--allow-env=<NAMES>`). Non-secret config lives in `env`; sensitive values live
   in `function_secrets`, which are **write-only**: never returned by the API, never logged, and
   redacted from output.
-- **Scoped Mozia token.** When a function declares `allow_net=true` for Core access, the control
-  plane mints a **short-lived** (TTL `functions.mozia_token_ttl`, default **120s**), **explicitly
-  scoped** token bound to the app, function, and invocation — **not** the master key, **not** the
-  database credentials — and injects it as `MOZIA_TOKEN`. Network egress is allowlisted to the Core
-  API host only; everything else stays default-deny.
+- **Scoped Core access via an in-process broker (no network).** When a function declares
+  `allow_net=true`, it reaches **its own app's records** through `context.mozia` — an in-process
+  broker carried over the sandbox's stdio, **not** the network (the sandbox stays `--deny-net` /
+  `--network=none` under every provider). Core performs each call under a **non-master, app-scoped**
+  identity limited to `records.read` / `records.write`; tenant isolation, record ACLs and field ACLs
+  are preserved exactly as on the REST API. A short-lived scoped token (TTL
+  `functions.mozia_token_ttl`, default **120s**) is still minted for audit — **not** the master key,
+  **not** the database credentials — but the broker, not raw egress, is the channel. Broker calls are
+  bounded per invocation (`functions.max_broker_calls`, default **200**). A function with Core access
+  can, by design, read/modify its app's records and can deliberately return a secret it was given —
+  granting Core access or a secret is a trust decision by the function's owner.
 
 ## Authorization and tenant isolation
 
@@ -140,9 +146,11 @@ a hostile-code boundary, and full isolation needs a Linux/gVisor (or Firecracker
   capabilities, distinct from the legacy `cloud-code.*`.
 - **Per-function invocation authz.** Each function's `invoke_auth` is a set drawn from `server`,
   `dashboard`, and `app_user`. An app-user session may invoke **only** if the function opts into
-  `app_user` **and** the caller is an authenticated app user — never unauthenticated, never public.
-  The dual gate resolves the app context and reads the request `principal` attribute, closing the
-  historical push authorization gap.
+  `app_user`, the caller is an authenticated app user of the app, **and** the caller passes the
+  per-function app-user access policy (`app_user_access`: null = any app user of the app, or an
+  allow-list of app-user ids) — never unauthenticated, never public. The single invoke route runs
+  under the app-user session stack, which also authenticates server/app keys (capability
+  `functions.invoke`) and dashboard sessions.
 - **Recursion guard.** Each invocation carries a `depth`; an invocation triggered from inside a
   running function carries `depth+1`. At `depth >= functions.max_depth` (default **3**) the
   invocation is `rejected`, so a function cannot recurse without bound.

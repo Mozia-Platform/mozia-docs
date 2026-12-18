@@ -166,7 +166,8 @@ curl -s -X POST https://core.example.com/api/apps/1/functions \
 | `memory_mb` | no | Integer; default 128, clamped to `max_memory_mb` (512) |
 | `max_concurrency` | no | Integer; default 5 |
 | `invoke_auth` | no | Set of `server` / `dashboard` / `app_user`; default `["server"]`. Never public |
-| `allow_net` | no | Boolean, default `false`; when true, egress to the Core API host only |
+| `allow_net` | no | Boolean, default `false`; when true, grants scoped Core **record** access via the in-process broker (`context.mozia`) — not raw network egress |
+| `app_user_access` | no | `{ "app_user_ids": number[] }` or `null`. Narrows `app_user` invocation to these app users; `null` = any app user of the app |
 | `allow_env` | no | Array of env/secret names exposed to the sandbox |
 | `env` | no | Non-secret config map (readable back; stored encrypted) |
 
@@ -200,7 +201,7 @@ curl -s -X PATCH https://core.example.com/api/apps/1/functions/order-total \
   -d '{"timeout_ms":8000,"max_concurrency":10,"invoke_auth":["server","dashboard"]}'
 ```
 
-Updatable: `description`, `timeout_ms`, `memory_mb`, `max_concurrency`, `invoke_auth`, `allow_net`,
+Updatable: `description`, `timeout_ms`, `memory_mb`, `max_concurrency`, `invoke_auth`, `app_user_access`, `allow_net`,
 `allow_env`, `env`. Secrets and source are never set here. Returns the updated function object.
 
 ## 5. Delete a function {#delete-a-function}

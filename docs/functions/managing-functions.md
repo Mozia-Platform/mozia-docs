@@ -159,9 +159,19 @@ caller is an authenticated app user. The default is `["server"]`. See
 ## Network and Core access {#network-and-core-access}
 
 `allow_net` is **off** by default — the function has no network at all. Setting `allow_net=true`
-allowlists egress to the **Core API host only** and hands the function a **short-lived, scoped**
-`MOZIA_TOKEN` (and a `context.mozia` client) bound to the app, function, and invocation. It is not
-the master key. See [scoped Core access](/functions/security#secrets-and-scoped-core-access).
+grants **scoped Core record access** through an **in-process broker** (`context.mozia.records.*`)
+carried over the sandbox's stdio — **not** the network, which stays fully denied. Core performs each
+call under a non-master, app-scoped identity limited to `records.read` / `records.write`; broker
+calls are capped per invocation (`functions.max_broker_calls`, default 200). In 1.6.0 this is Core
+record access, **not** raw internet egress. See
+[scoped Core access](/functions/security#secrets-and-scoped-core-access).
+
+### Per-function app-user access policy {#app-user-access}
+
+When `invoke_auth` includes `app_user`, the optional `app_user_access` narrows **which** app users
+may invoke: omit it (or `null`) to allow **any** authenticated app user of the app, or set
+`{ "app_user_ids": [1, 2, 3] }` to restrict to those app users. The coarse opt-in is `invoke_auth`
+itself; app users of another app, and unauthenticated callers, are always refused.
 
 ## Delete
 

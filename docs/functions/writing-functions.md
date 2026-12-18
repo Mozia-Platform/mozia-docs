@@ -101,20 +101,24 @@ not a limitation to work around; it is the security model ([Security and isolati
 
 ### Calling Core from a function
 
-When a function declares `allow_net=true`, Core mints a **short-lived, narrowly scoped** token
-(`MOZIA_TOKEN`) bound to the app, function, and invocation and exposes it as `context.mozia`. Net
-egress is allowlisted to the Core API host only:
+When a function declares `allow_net=true`, it is granted **scoped Core record access** through an
+**in-process broker** exposed as `context.mozia` — **not** the network. The call travels over the
+sandbox's stdio to Core, which performs it under a non-master, app-scoped identity limited to
+`records.read` / `records.write`; the sandbox keeps its network fully denied under every provider.
 
 ```js
 export default async function (input, context) {
-  if (!context.mozia) throw new Error('allow_net is not enabled for this function');
+  if (!context.mozia) throw new Error('allow_net (Core access) is not enabled for this function');
   const record = await context.mozia.records.get(input.collection, input.id);
   return { title: record.data.title };
 }
 ```
 
-The token is **not** the master key and **not** your database credentials; it expires after
-`functions.mozia_token_ttl` (default **120s**). See
+`context.mozia.records` exposes `list`, `get`, `create`, `update`, `delete` for **your own app's**
+records only — tenant isolation, record ACLs and field ACLs are enforced exactly as on the REST API.
+**1.6.0 BETA bounds:** records only; `list` is newest-first with `limit`/`skip` (no arbitrary field
+filter yet); broker calls are capped per invocation (`functions.max_broker_calls`, default 200). In
+1.6.0 `allow_net` grants this broker access, **not** raw internet egress. See
 [scoped Core access](/functions/security#secrets-and-scoped-core-access).
 
 ## Dependencies: minimal and vendored
