@@ -1,6 +1,6 @@
 # Compatibility
 
-What Mozia Core targets (the current release is **1.4.0**), what has actually been verified, and
+What Mozia Core targets (the current release is **1.5.0**), what has actually been verified, and
 what is not implemented. Some 1.0/1.1 qualification narrative is retained below for historical
 context where it has not been superseded.
 
@@ -121,8 +121,9 @@ Upgrading needs a few steps first ([Operations](/guide/operations#upgrading-to-1
 
 ## Release status
 
-The current released Core is **1.4.0** (tag `v1.3.0`). It adds **push notifications** and promotes
-**MySQL 8.4** and **MariaDB 10.11 / 11.4** to first-class supported engines alongside PostgreSQL 16
+The current released Core is **1.5.0** (tag `v1.5.0`). Over the 1.3.0 engine-support line it adds
+outbound **Webhooks** (BETA, 1.4.0) and **Lifecycle Hooks** (BETA, 1.5.0); **MySQL 8.4** and
+**MariaDB 10.11 / 11.4** are first-class supported engines alongside PostgreSQL 16
 (see [Database engines](#database-engines)).
 
 ::: warning Push notifications are BETA / experimental in 1.3.0
@@ -166,21 +167,23 @@ table below. See [SDK status](/sdks/).
 ## Versions
 
 Core, the CLI and each SDK have **independent** version numbers. The versions below are the ones
-published for **Core 1.3.0**.
+published for **Core 1.5.0**.
 
-| Component | Version for Core 1.3.0 | Where to get it |
+| Component | Version for Core 1.5.0 | Where to get it |
 | --- | --- | --- |
-| Mozia Core | 1.3.0 | source (tag `v1.3.0`); build the Docker image locally (no published image) |
-| CLI `mozia-cli` | 0.3.0 | `npm install -g mozia-cli@0.4.0` |
-| JavaScript `@mozia/js` | 0.5.0 | `npm install @mozia/js@^0.6.0` |
+| Mozia Core | 1.5.0 | source (tag `v1.5.0`); build the Docker image locally (no published image) |
+| CLI `mozia-cli` | 0.5.0 | `npm install -g mozia-cli@0.5.0` |
+| JavaScript `@mozia/js` | 0.7.0 | `npm install @mozia/js@^0.7.0` |
 | React Native `@mozia/react-native` | 0.4.0 | `npm install @mozia/react-native@^0.4.0` (with `@mozia/js` ^0.5.0) |
 | Flutter `mozia_flutter` | 1.2.1 | `mozia_flutter: ^1.2.1` (pub.dev) |
 | iOS (Swift Package) | 1.2.0 | `.package(url: "https://github.com/Mozia-Platform/mozia-ios.git", from: "1.2.0")` |
 | Android `io.github.mozia-platform:mozia-android` | 1.2.0 | Maven Central: `io.github.mozia-platform:mozia-android:1.2.0` |
 | Mozia Cloud | — | coming soon; not available |
 
-A separate iOS **1.1.1** maintenance release fixes a `RecordsAPI.search()` compilation defect in
-1.1.0; use iOS **1.2.0** for Core 1.3.0 push support.
+The mobile SDKs (React Native, Flutter, iOS, Android) are unchanged since the Core 1.3.0 line — the
+1.4.0 Webhooks and 1.5.0 Lifecycle Hooks surfaces are server-only. A separate iOS **1.1.1**
+maintenance release fixes a `RecordsAPI.search()` compilation defect in 1.1.0; use iOS **1.2.0**
+with Core 1.5.0.
 
 The JavaScript and React Native SDKs work with Core 1.0.0 through 1.3.0. Earlier releases:
 [Core 1.0 at a glance](/history/core-1-0).

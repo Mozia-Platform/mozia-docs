@@ -4,7 +4,7 @@
 `useLiveQuery` and `useLiveQueryState`.
 
 ::: tip Published
-`@mozia/react-native` **0.4.0**, the version this page describes, ships with
+`@mozia/react-native` **0.4.0**, the version this page describes, was released for
 Core 1.3.0 and is **published** on npm. It depends on `@mozia/js`
 `^0.5.0`, which is also published. The examples below are type-checked against it.
 See [packaging status](#packaging-status).

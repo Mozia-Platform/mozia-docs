@@ -1,9 +1,10 @@
 # CLI command reference
 
 ::: info Version
-This reference describes `mozia-cli` **0.4.0** (`npm install -g mozia-cli@0.4.0`), which adds
-**push management** for Mozia Core 1.3.0 (`mozia push …`). The older 0.2.0 lacks the push commands;
-0.1.0 also lacks `keys`, `collections permissions` and the one-time keys of a new app.
+This reference describes `mozia-cli` **0.5.0** (`npm install -g mozia-cli@0.5.0`), which adds
+**lifecycle-hook management** for Mozia Core 1.5.0 (`mozia lifecycle-hook …`), on top of the 0.4.0
+webhook commands and the 0.3.0 push commands (`mozia push …`). The older 0.2.0 lacks the push
+commands; 0.1.0 also lacks `keys`, `collections permissions` and the one-time keys of a new app.
 :::
 
 Reference for every `mozia` command. For installation and a first walk-through, start with
@@ -473,7 +474,8 @@ The CLI uses the Mozia API. Your server must expose:
 - `POST /api/cli/token` and `DELETE /api/cli/token`, for `mozia login` and `mozia logout`
 - The app-management and app-scoped routes (apps, collections, keys, records)
 
-0.3.0 is written for Mozia Core 1.3.0; its `keys` and app one-time-key behavior need Core 1.1.0+,
-and its `push …` commands need Core 1.3.0 (older servers answer `501 PUSH_UNAVAILABLE`). An older
+0.5.0 is written for Mozia Core 1.5.0; its `keys` and app one-time-key behavior need Core 1.1.0+,
+its `push …` commands need Core 1.3.0 (older servers answer `501 PUSH_UNAVAILABLE`), its
+`webhook …` commands need Core 1.4.0, and its `lifecycle-hook …` commands need Core 1.5.0. An older
 server that returns no one-time keys makes mozia print how to create one. See
 [Deployment](/guide/deployment).

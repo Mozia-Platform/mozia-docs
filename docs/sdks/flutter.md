@@ -2,7 +2,7 @@
 
 The Dart client for Mozia: auth, records, files and live queries.
 
-`mozia_flutter` **1.2.1**, the version this page describes, ships with Core
+`mozia_flutter` **1.2.1**, the version this page describes, was released for Core
 1.3.0 and is **published** on pub.dev. It works with Mozia Core 1.0.0
 and later; the 1.0.0 line was qualified against Core 1.1.0, and the 1.1.0 line added the
 list-`data` fix that the current 1.2.x line carries. See [packaging status](#packaging-status).
