@@ -139,6 +139,12 @@ a hostile-code boundary, and full isolation needs a Linux/gVisor (or Firecracker
   can, by design, read/modify its app's records and can deliberately return a secret it was given —
   granting Core access or a secret is a trust decision by the function's owner.
 
+The gVisor provider drives the **local Docker socket** on the worker host (the default
+`MOZIA_FUNCTIONS_DOCKER_BINARY=docker`). **Never expose the Docker daemon over an unsecured TCP
+socket** (e.g. `tcp://0.0.0.0:2375`) to reach it — an unauthenticated Docker TCP endpoint is root-
+equivalent on the host. Run the worker on the same host as dockerd, or use a TLS-mutual-authenticated
+socket if a remote daemon is unavoidable.
+
 ## Authorization and tenant isolation
 
 - Management requires the server capability `functions.manage` (or a dashboard manage ability);
