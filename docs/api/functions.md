@@ -168,6 +168,8 @@ curl -s -X POST https://core.example.com/api/apps/1/functions \
 | `invoke_auth` | no | Set of `server` / `dashboard` / `app_user`; default `["server"]`. Never public |
 | `allow_net` | no | Boolean, default `false`; when true, grants scoped Core **record** access via the in-process broker (`context.mozia`) — not raw network egress |
 | `app_user_access` | no | `{ "app_user_ids": number[] }` or `null`. Narrows `app_user` invocation to these app users; `null` = any app user of the app |
+| `execution_identity` | no | `caller` (default) or `service`. The Core-broker identity the function acts as |
+| `service_grants` | no | For `service`: a subset of `records.read` / `records.write` |
 | `allow_env` | no | Array of env/secret names exposed to the sandbox |
 | `env` | no | Non-secret config map (readable back; stored encrypted) |
 

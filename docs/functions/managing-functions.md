@@ -173,6 +173,19 @@ may invoke: omit it (or `null`) to allow **any** authenticated app user of the a
 `{ "app_user_ids": [1, 2, 3] }` to restrict to those app users. The coarse opt-in is `invoke_auth`
 itself; app users of another app, and unauthenticated callers, are always refused.
 
+### Execution identity: who the function acts as in Core {#execution-identity}
+
+When a function uses the Core broker (`allow_net`), its record operations run under an EXPLICIT identity:
+
+| `execution_identity` | The broker acts as | Use it when |
+| --- | --- | --- |
+| `caller` (default) | the invoker — an **app user** is bound to **their own** record ACLs; a server/dashboard caller gets a non-master server-level key; a system trigger (lifecycle/schedule) gets **no** Core access | the function should only touch what the caller can |
+| `service` | an explicit, **manage-authorized** identity narrowed to `service_grants` (a subset of `records.read` / `records.write`), regardless of caller | the function needs server-level record access even when invoked by an app user |
+
+An app-user invocation can **never** implicitly elevate to a broader identity — that requires setting
+`execution_identity: service` (a manage operation). Per-invocation budgets apply
+(`max_broker_calls`, `max_broker_bytes`); secrets must meet a minimum length so they stay redactable.
+
 ## Delete
 
 Deleting a function is a **soft delete**. Its invocation history is retained for diagnostics and
