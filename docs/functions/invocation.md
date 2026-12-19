@@ -1,7 +1,7 @@
 # Invocation
 
 :::warning Functions Runtime is BETA and off by default
-The Functions Runtime is a **BETA** subsystem on the **Core 1.6.0** branch (unreleased). It is
+The Functions Runtime is a **BETA** subsystem in **Core 1.6.0**. It is
 **disabled by default** (`MOZIA_FUNCTIONS_AVAILABLE=false`) and **fail-closed**. Async invocation
 is **at-least-once**, not exactly-once — deduplicate on `correlation_id`. See the
 [Functions Runtime overview](/functions/).

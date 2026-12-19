@@ -13,7 +13,7 @@ This page describes `mozia-cli` **0.5.0** (which adds lifecycle-hook management 
 You need Node.js 20 or newer.
 
 ```bash
-npm install -g mozia-cli@0.5.0
+npm install -g mozia-cli@0.6.0
 mozia --version   # 0.3.0
 ```
 

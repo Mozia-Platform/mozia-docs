@@ -22,7 +22,7 @@ client were not — see [Compatibility](/guide/compatibility).
 ## 1. Build the image
 
 ```bash
-git clone --branch v1.5.0 https://github.com/Mozia-Platform/mozia-core.git mozia-core
+git clone --branch v1.6.0 https://github.com/Mozia-Platform/mozia-core.git mozia-core
 cd mozia-core
 
 docker build --file Dockerfile --tag mozia-core:local .

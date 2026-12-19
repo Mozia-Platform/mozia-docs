@@ -119,7 +119,7 @@ the next and previous page; see [Data](/guide/data#pagination).
 - **[CLI](/sdks/cli)** and the **[CLI command reference](/sdks/cli-reference)**
 
 ::: tip Current status
-These pages describe **Mozia Core 1.5.0** (tag `v1.5.0`), the current release. It builds on the
+These pages describe **Mozia Core 1.6.0** (tag `v1.6.0`), the current release. It builds on the
 earlier stable line — **1.0.0** (the first stable release), **1.1.0** and **1.3.0** (push
 notifications BETA, plus **MySQL 8.4** and **MariaDB 10.11 / 11.4** alongside **PostgreSQL 16**) —
 and adds outbound **Webhooks** (BETA, 1.4.0) and **Lifecycle Hooks** (BETA, 1.5.0): secure

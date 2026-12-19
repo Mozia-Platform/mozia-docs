@@ -1,7 +1,7 @@
 # Operating the Functions Runtime
 
 :::warning Functions Runtime is BETA and off by default
-The Functions Runtime is a **BETA** subsystem on the **Core 1.6.0** branch (unreleased). It is
+The Functions Runtime is a **BETA** subsystem in **Core 1.6.0**. It is
 **disabled by default** (`MOZIA_FUNCTIONS_AVAILABLE=false`) and **fail-closed**. See the
 [Functions Runtime overview](/functions/).
 :::
@@ -86,7 +86,7 @@ it.
 
 ## Upgrade and rollback considerations
 
-The Functions Runtime is a **BETA** subsystem targeted for **Core 1.6.0** (unreleased). The upgrade
+The Functions Runtime is a **BETA** subsystem in **Core 1.6.0**. The upgrade
 from Core 1.5.0 is **additive**.
 
 :::tip Upgrade note (1.5.0 → 1.6.0)

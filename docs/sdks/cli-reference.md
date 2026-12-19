@@ -1,9 +1,10 @@
 # CLI command reference
 
 ::: info Version
-This reference describes `mozia-cli` **0.5.0** (`npm install -g mozia-cli@0.5.0`), which adds
-**lifecycle-hook management** for Mozia Core 1.5.0 (`mozia lifecycle-hook …`), on top of the 0.4.0
-webhook commands and the 0.3.0 push commands (`mozia push …`). The older 0.2.0 lacks the push
+This reference describes `mozia-cli` **0.6.0** (`npm install -g mozia-cli@0.6.0`), which adds
+**OSS Functions Runtime management** for Mozia Core 1.6.0 (`mozia function …`, BETA), on top of the
+0.5.0 lifecycle-hook commands (`mozia lifecycle-hook …`), the 0.4.0 webhook commands and the 0.3.0
+push commands (`mozia push …`). The older 0.2.0 lacks the push
 commands; 0.1.0 also lacks `keys`, `collections permissions` and the one-time keys of a new app.
 :::
 

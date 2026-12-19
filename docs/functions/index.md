@@ -6,7 +6,7 @@ a lifecycle hook. Core builds the sandbox command, enforces a wall-clock timeout
 bounded result — it **never** `eval`s or interprets your code in the Laravel/API process.
 
 :::warning Functions Runtime is BETA and off by default
-The Functions Runtime is a **BETA** subsystem on the **Core 1.6.0** branch (unreleased). It is
+The Functions Runtime is a **BETA** subsystem in **Core 1.6.0**. It is
 **disabled by default** (`MOZIA_FUNCTIONS_AVAILABLE=false`) and **fail-closed**: without a
 configured, healthy, **hostile-code-safe** isolation provider it **refuses to execute** — no
 function code runs, and activation and invocation short-circuit to `FUNCTIONS_ISOLATION_UNAVAILABLE`.

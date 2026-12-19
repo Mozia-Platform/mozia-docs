@@ -1,6 +1,6 @@
 # Compatibility
 
-What Mozia Core targets (the current release is **1.5.0**), what has actually been verified, and
+What Mozia Core targets (the current release is **1.6.0**), what has actually been verified, and
 what is not implemented. Some 1.0/1.1 qualification narrative is retained below for historical
 context where it has not been superseded.
 
@@ -121,8 +121,9 @@ Upgrading needs a few steps first ([Operations](/guide/operations#upgrading-to-1
 
 ## Release status
 
-The current released Core is **1.5.0** (tag `v1.5.0`). Over the 1.3.0 engine-support line it adds
-outbound **Webhooks** (BETA, 1.4.0) and **Lifecycle Hooks** (BETA, 1.5.0); **MySQL 8.4** and
+The current released Core is **1.6.0** (tag `v1.6.0`). Over the 1.3.0 engine-support line it adds
+outbound **Webhooks** (BETA, 1.4.0), **Lifecycle Hooks** (BETA, 1.5.0) and the **OSS Functions
+Runtime** (BETA, 1.6.0, disabled by default); **MySQL 8.4** and
 **MariaDB 10.11 / 11.4** are first-class supported engines alongside PostgreSQL 16
 (see [Database engines](#database-engines)).
 
@@ -171,9 +172,9 @@ published for **Core 1.5.0**.
 
 | Component | Version for Core 1.5.0 | Where to get it |
 | --- | --- | --- |
-| Mozia Core | 1.5.0 | source (tag `v1.5.0`); build the Docker image locally (no published image) |
-| CLI `mozia-cli` | 0.5.0 | `npm install -g mozia-cli@0.5.0` |
-| JavaScript `@mozia/js` | 0.7.0 | `npm install @mozia/js@^0.7.0` |
+| Mozia Core | 1.6.0 | source (tag `v1.6.0`); build the Docker image locally (no published image) |
+| CLI `mozia-cli` | 0.6.0 | `npm install -g mozia-cli@0.6.0` |
+| JavaScript `@mozia/js` | 0.8.0 | `npm install @mozia/js@^0.8.0` |
 | React Native `@mozia/react-native` | 0.4.0 | `npm install @mozia/react-native@^0.4.0` (with `@mozia/js` ^0.5.0) |
 | Flutter `mozia_flutter` | 1.2.1 | `mozia_flutter: ^1.2.1` (pub.dev) |
 | iOS (Swift Package) | 1.2.0 | `.package(url: "https://github.com/Mozia-Platform/mozia-ios.git", from: "1.2.0")` |

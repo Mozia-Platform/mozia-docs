@@ -131,8 +131,8 @@ unavailable. Start there rather than guessing which variable is wrong.
 
 ## SDK setup
 
-`npm install @mozia/js@^0.7.0`, `npm install @mozia/react-native@^0.4.0` and
-`npm install -g mozia-cli@0.5.0` install the current versions this documentation describes.
+`npm install @mozia/js@^0.8.0`, `npm install @mozia/react-native@^0.4.0` and
+`npm install -g mozia-cli@0.6.0` install the current versions this documentation describes.
 `flutter pub add mozia_flutter`, Swift Package Manager `from: "1.2.0"` and the Gradle
 coordinates `io.github.mozia-platform:mozia-android:1.2.0` install the native SDKs. These
 published versions are on their registries. See
