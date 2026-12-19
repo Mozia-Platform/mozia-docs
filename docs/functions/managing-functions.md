@@ -125,7 +125,7 @@ A function has two kinds of configuration, both injected into the sandbox as env
 curl -s -X PUT https://core.example.com/api/apps/1/functions/order-total/secrets/STRIPE_KEY \
   -H "X-Mozia-Api-Key: SERVER_KEY" \
   -H 'Content-Type: application/json' -H 'Accept: application/json' \
-  -d '{"value":"sk_live_…"}'
+  -d '{"value":"sk_test_…"}'
 
 # Delete a secret
 curl -s -X DELETE https://core.example.com/api/apps/1/functions/order-total/secrets/STRIPE_KEY \
