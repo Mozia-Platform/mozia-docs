@@ -9,7 +9,7 @@ and run against a live Mozia Core, not a list of frameworks we expect to work.
 Each row below was installed from a locally packed `@mozia/js` 0.4.0 tarball into a clean
 project, type-checked, built for production, and — for the browser targets — loaded
 in headless Chromium and checked for rendered rows and console errors. The current published
-version is **0.8.0** (`npm install @mozia/js@^0.8.0`).
+version is **0.8.1** (`npm install @mozia/js@^0.8.1`).
 
 | Target | Install | Types | Prod build | Live data | Console errors |
 |---|---|---|---|---|---|

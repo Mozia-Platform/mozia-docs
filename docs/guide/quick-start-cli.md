@@ -89,7 +89,7 @@ Skipping this step is the single most likely reason a first call returns 404.
 ## 6. Install the SDK
 
 ```bash
-npm install @mozia/js@^0.8.0
+npm install @mozia/js@^0.8.1
 ```
 
 ## 7. Create a record

@@ -77,7 +77,6 @@ override.
 | `max_memory_mb` | `512` | — | Ceiling for `memory_mb` |
 | `max_output_bytes` | `262144` | — | Bound on a returned result (256 KiB) |
 | `max_log_bytes` | `65536` | — | Bound on captured logs (64 KiB) |
-| `mozia_token_ttl` | `120` | — | TTL (seconds) of the scoped Core-access token minted for `allow_net` functions (audit; the broker is the channel) |
 | `max_broker_calls` | `200` | `MOZIA_FUNCTIONS_MAX_BROKER_CALLS` | Per-invocation ceiling on `context.mozia` (Core broker) calls |
 | `max_depth` | `3` | `MOZIA_FUNCTIONS_MAX_DEPTH` | Recursion bound for lifecycle→function and function→write→hook→function |
 | `dispatch_schedule` | `true` | `MOZIA_FUNCTIONS_DISPATCH_SCHEDULE` | Whether the minutely dispatch reconciler is scheduled |

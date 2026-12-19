@@ -2,7 +2,7 @@
 
 ## Status
 
-**1.2.0**, the version this page describes, ships with Core 1.6.0 and is
+**1.2.0**, the version this page describes, ships with Core 1.6.1 and is
 **published** — tagged `1.2.0` of `Mozia-Platform/mozia-ios`. It works
 with Mozia Core 1.0.0 and later; the 1.0.0 line was qualified against Core 1.1.0 (on macOS,
 76/76 unit tests and 12/12 live checks; in the iOS 26 Simulator, the unit tests, 10/10 live

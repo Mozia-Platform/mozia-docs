@@ -2,7 +2,7 @@
 
 ## Status
 
-**1.2.0**, the version this page describes, ships with Core 1.6.0 and is
+**1.2.0**, the version this page describes, ships with Core 1.6.1 and is
 **published** on Maven Central as `io.github.mozia-platform:mozia-android`.
 It works with Mozia Core 1.0.0 and later; the 1.0.0 line was qualified against Core 1.1.0
 (76 unit tests, 11/11 live checks, and a minified (R8) sample app on an Android 16 (API 36)

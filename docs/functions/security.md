@@ -132,9 +132,8 @@ a hostile-code boundary, and full isolation needs a Linux/gVisor (or Firecracker
   broker carried over the sandbox's stdio, **not** the network (the sandbox stays `--deny-net` /
   `--network=none` under every provider). Core performs each call under a **non-master, app-scoped**
   identity limited to `records.read` / `records.write`; tenant isolation, record ACLs and field ACLs
-  are preserved exactly as on the REST API. A short-lived scoped token (TTL
-  `functions.mozia_token_ttl`, default **120s**) is still minted for audit — **not** the master key,
-  **not** the database credentials — but the broker, not raw egress, is the channel. Broker calls are
+  are preserved exactly as on the REST API. The broker is the **only** Core-access channel — no bearer
+  token, no master key, and no database credentials ever reach the sandbox. Broker calls are
   bounded per invocation (`functions.max_broker_calls`, default **200**). A function with Core access
   can, by design, read/modify its app's records and can deliberately return a secret it was given —
   granting Core access or a secret is a trust decision by the function's owner.

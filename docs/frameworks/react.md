@@ -13,7 +13,7 @@ cd my-app
 npm install @mozia/js
 ```
 ::: info Version
-`npm install @mozia/js@^0.8.0` installs **0.8.0**, the current published version. It ships
+`npm install @mozia/js@^0.8.1` installs **0.8.1**, the current published version. It ships
 with Core 1.6.0 and is **published** on npm.
 See [SDK status](../sdks/).
 :::
