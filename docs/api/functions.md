@@ -92,11 +92,11 @@ never present**.
 ```json
 { "id": 12, "name": "order-total", "runtime": "javascript",
   "description": "Compute an order total", "active": true,
-  "active_revision": { "id": 44, "revision": 3,
-    "digest": "9f2b…<64 hex>…c01a", "entrypoint": "main.js" },
+  "active_revision_id": 44,
   "timeout_ms": 5000, "memory_mb": 128, "max_concurrency": 5,
-  "invoke_auth": ["server"], "allow_net": false, "allow_env": ["CURRENCY"],
-  "env": { "CURRENCY": "USD" },
+  "invoke_auth": ["server"], "app_user_access": null,
+  "execution_identity": "caller", "service_grants": [],
+  "allow_net": false, "allow_env": ["CURRENCY"],
   "created_at": "2026-12-18T12:00:00.000000Z",
   "updated_at": "2026-12-18T12:00:00.000000Z" }
 ```
@@ -171,7 +171,7 @@ curl -s -X POST https://core.example.com/api/apps/1/functions \
 | `execution_identity` | no | `caller` (default) or `service`. The Core-broker identity the function acts as |
 | `service_grants` | no | For `service`: a subset of `records.read` / `records.write` |
 | `allow_env` | no | Array of env/secret names exposed to the sandbox |
-| `env` | no | Non-secret config map (readable back; stored encrypted) |
+| `env` | no | Non-secret config map, **write-only**: stored encrypted and passed to the sandbox, but **never returned on a read** (the function object omits `env`). List the names you want visible to the sandbox in `allow_env` too |
 
 **`201`** returns the function object. A new function is **inactive** — it runs nothing until a
 revision is deployed and activated.
@@ -325,7 +325,7 @@ curl -s -X POST https://core.example.com/api/apps/1/functions/order-total/invoke
 
 | Field | Required | Rules |
 | --- | --- | --- |
-| `mode` | no | `sync` or `async`; default `sync` |
+| `mode` | no | `sync` or `async`; **default `async`** (returns `202` with a `queued` invocation — needs a running queue worker + the dispatch reconciler). Pass `"mode": "sync"` for an inline `200` with the result |
 | `input` | no | JSON value passed to the handler as `input`; default `{}` |
 
 **Sync → `200`** returns the completed invocation object (bounded `result`, redacted `logs`). On

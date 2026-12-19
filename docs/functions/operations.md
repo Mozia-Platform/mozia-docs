@@ -48,6 +48,11 @@ fall back to an unsafe provider silently. See
 | Command | Schedule | Gated on |
 | --- | --- | --- |
 | `mozia:function-invoke-dispatch` | every minute | the feature available **and** `functions.dispatch_schedule` |
+| `mozia:function-prune-sandboxes` | every 5 minutes | the feature available **and** `functions.dispatch_schedule` |
+
+`mozia:function-prune-sandboxes` reclaims sandbox containers and staging directories left behind by a
+worker that crashed mid-execution (orphan recovery). Its grace window is floored to the longest
+possible execution, so it never removes a sandbox that is still legitimately running.
 
 On infrastructure where a long-running worker cannot stay up, async invocations will not run; sync
 invocations still do. See [Operations](/guide/operations) and [Scaling](/guide/scaling) for queue
