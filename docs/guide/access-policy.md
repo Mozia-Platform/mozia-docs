@@ -3,7 +3,9 @@
 ::: tip BETA — opt-in
 `access_policy` is a **BETA**, opt-in capability (Core 1.7.0+). A collection without an
 `access_policy` behaves exactly as before: when the policy is `null` the behaviour is
-byte-identical to Core 1.6.2, so existing apps are unaffected.
+byte-identical to Core 1.6.2, so existing apps are unaffected. It is managed through the
+Collections **API** and the **CLI** (`mozia collections create/update --config`); a dedicated
+Dashboard editor is **deferred** to a later release.
 :::
 
 An **access policy** lets a child collection derive its read access from a parent record,
