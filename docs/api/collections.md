@@ -63,3 +63,7 @@ granted write access.").
 
 Until granted, requests answer `404` rather than `403`, so a collection's existence is
 not disclosed.
+
+The create and update bodies also accept an optional `access_policy` object (Core 1.7.0+,
+**BETA**) for parent-derived read access and a server-assigned author. See
+[Access Policy](/guide/access-policy).

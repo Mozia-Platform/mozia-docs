@@ -222,6 +222,7 @@ export default withMermaid(defineConfig({
             { text: 'Data', link: '/guide/data' },
             { text: 'Files', link: '/guide/files' },
             { text: 'Realtime', link: '/guide/realtime' },
+            { text: 'Access Policy (BETA)', link: '/guide/access-policy' },
           ],
         },
         {
