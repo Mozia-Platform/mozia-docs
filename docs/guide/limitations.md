@@ -1,6 +1,6 @@
 # Known limitations
 
-Limits of Core 1.3.0 (1.2.0 is the prior release)
+Limits of Core 1.5.0 (1.4.0 is the prior release)
 that you should plan around. Excluded features
 are listed under [Supported features](/guide/features#excluded-from-mozia-core).
 
@@ -91,7 +91,7 @@ are listed under [Supported features](/guide/features#excluded-from-mozia-core).
 
 ## SDKs
 
-- No SDK is part of the Mozia Core support contract. For Core 1.3.0: `@mozia/js` 0.6.0,
-  `@mozia/react-native` 0.4.0 and `mozia-cli` 0.3.0 are on npm; `mozia_flutter` 1.2.1 is on
+- No SDK is part of the Mozia Core support contract. For Core 1.5.0: `@mozia/js` 0.7.0,
+  `@mozia/react-native` 0.4.0 and `mozia-cli` 0.5.0 are on npm; `mozia_flutter` 1.2.1 is on
   pub.dev; the iOS Swift package is tagged 1.2.0; and `io.github.mozia-platform:mozia-android`
   1.2.0 is on Maven Central. See [SDK status](/sdks/).

@@ -3,7 +3,7 @@
 ::: warning Historical page
 This page describes **Mozia Core 1.0.0** as it was at that release, including the package
 versions published at the time. It is kept for reference. The rest of this site describes the
-current release, **Mozia Core 1.3.0**: see [Supported features](/guide/features),
+current release, **Mozia Core 1.5.0**: see [Supported features](/guide/features),
 [Compatibility](/guide/compatibility) and [SDK status](/sdks/).
 :::
 
