@@ -1,11 +1,11 @@
 {
     "_comment": "AUTHORITATIVE current-release manifest for the Mozia documentation site. Single source of truth for the CURRENT published versions of Core, the CLI and each SDK. Do not advertise unpublished versions here. Historical, minimum ('and later'), migration ('upgrade from') and toolchain (PHP/DB/Node) versions are NOT governed by this file and must keep their own values on the pages. Keep this in sync with the release manifest the launch program maintains. check-versions.mjs reads this file; so may VitePress data loaders (versions.data.ts).",
-    "asOf": "2026-12-19",
+    "asOf": "2026-12-20",
     "core": {
-        "version": "1.6.1",
-        "sha": "8a747c3",
+        "version": "1.6.2",
+        "sha": "02fa9e9",
         "repo": "Mozia-Platform/mozia-core",
-        "tag": "v1.6.1"
+        "tag": "v1.6.2"
     },
     "cli": {
         "name": "mozia-cli",

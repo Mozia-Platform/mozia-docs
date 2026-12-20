@@ -1,6 +1,6 @@
 # Compatibility
 
-What Mozia Core targets (the current release is **1.6.1**), what has actually been verified, and
+What Mozia Core targets (the current release is **1.6.2**), what has actually been verified, and
 what is not implemented. Some 1.0/1.1 qualification narrative is retained below for historical
 context where it has not been superseded.
 
@@ -121,11 +121,20 @@ Upgrading needs a few steps first ([Operations](/guide/operations#upgrading-to-1
 
 ## Release status
 
-The current released Core is **1.6.1** (tag `v1.6.1`). Over the 1.3.0 engine-support line it adds
+The current released Core is **1.6.2** (tag `v1.6.2`). Over the 1.3.0 engine-support line it adds
 outbound **Webhooks** (BETA, 1.4.0), **Lifecycle Hooks** (BETA, 1.5.0) and the **OSS Functions
 Runtime** (BETA, 1.6.0, disabled by default); **MySQL 8.4** and
 **MariaDB 10.11 / 11.4** are first-class supported engines alongside PostgreSQL 16
 (see [Database engines](#database-engines)).
+
+**1.6.2** is a delivery-reliability maintenance release (no new features, no schema or API change).
+It bounds retry across Functions, Webhooks, Lifecycle Hooks and Push: a worker killed between
+claiming a delivery and recording its result is no longer re-dispatched without bound — once attempts
+exceed `max_attempts` the delivery is terminalized. That terminal outcome is recorded as **unknown**
+(an abandoned attempt may already have reached the external endpoint), distinct from a confirmed
+failure — a `Failed` status does **not** mean the provider never accepted the delivery. Delivery stays
+**at-least-once**: duplicate side effects remain possible; it is not exactly-once and not
+duplicate-free.
 
 ::: warning Push notifications are BETA / experimental in 1.3.0
 Real-device APNs/FCM delivery has **not** been independently verified. `provider_accepted` means the
