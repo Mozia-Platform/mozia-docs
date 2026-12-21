@@ -1,6 +1,6 @@
 # Compatibility
 
-What Mozia Core targets (the current release is **1.7.0**), what has actually been verified, and
+What Mozia Core targets (the current release is **1.7.1**), what has actually been verified, and
 what is not implemented. Some 1.0/1.1 qualification narrative is retained below for historical
 context where it has not been superseded.
 
@@ -121,7 +121,7 @@ Upgrading needs a few steps first ([Operations](/guide/operations#upgrading-to-1
 
 ## Release status
 
-The current released Core is **1.7.0** (tag `v1.7.0`). Over the 1.3.0 engine-support line it adds
+The current released Core is **1.7.1** (tag `v1.7.1`). Over the 1.3.0 engine-support line it adds
 outbound **Webhooks** (BETA, 1.4.0), **Lifecycle Hooks** (BETA, 1.5.0), the **OSS Functions
 Runtime** (BETA, 1.6.0, disabled by default) and **Advanced Record Authorization** (BETA, 1.7.0,
 opt-in); **MySQL 8.4** and **MariaDB 10.11 / 11.4** are first-class supported engines alongside
