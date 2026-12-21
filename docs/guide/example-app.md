@@ -4,6 +4,15 @@ One data model, four front ends. Every snippet on the framework pages reads and
 writes the same collection, so you can start in Node and finish in Next.js without
 changing the backend.
 
+::: tip Runnable example apps
+Looking for complete, runnable apps? **Mozia Tasks** ships for every official SDK — web,
+React Native, Flutter, iOS and Android — plus a **Secure Chat** BETA reference built on Core
+1.7.0's `access_policy`. The source, with setup and per-example qualification notes, is at
+[Mozia-Platform/mozia-examples](https://github.com/Mozia-Platform/mozia-examples). Secure Chat
+is secure only when the `messages` collection is provisioned with the `access_policy`
+([access-policy guide](./access-policy)); the older trusted relay is deprecated.
+:::
+
 ## The model
 
 A single collection called `notes`:
