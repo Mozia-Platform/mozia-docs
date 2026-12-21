@@ -17,6 +17,43 @@ This repository is the **single source** of Mozia's public documentation: guides
 reference, SDK and CLI pages, DevTools, architecture and examples. It describes the current
 **Mozia Core 1.7.1** release (tag `v1.7.1`); **1.7.0** is the prior release.
 
+<!-- The "Current ecosystem" section below is generated from the canonical release manifest
+     (docs/.vitepress/release-manifest.json) by mozia-ops/scripts/sync-ecosystem.mjs. Edit the
+     manifest, not the generated lines between the mozia:managed markers. -->
+
+## Current ecosystem
+
+<!-- mozia:managed:core-version -->
+**Mozia Core 1.7.1** (tag `v1.7.1`)
+<!-- mozia:managed:end -->
+
+SDKs and CLI (published):
+
+<!-- mozia:managed:sdk-table -->
+| Package | Version | Registry |
+| --- | --- | --- |
+| @mozia/js | 0.9.0 | npm |
+| @mozia/react-native | 0.4.0 | npm |
+| mozia_flutter | 1.2.1 | pub.dev |
+| mozia-ios | 1.2.0 | SwiftPM |
+| io.github.mozia-platform:mozia-android | 1.2.0 | Maven Central |
+| mozia-cli | 0.7.0 | npm |
+<!-- mozia:managed:end -->
+
+Feature maturity (introductions are immutable history):
+
+<!-- mozia:managed:feature-status -->
+- **Realtime LiveQuery** — Beta (since 1.0.0)
+- **Search** — Available (limited) (since 1.0.0)
+- **Push notifications** — Beta (since 1.3.0)
+- **Webhooks** — Beta (since 1.4.0)
+- **Lifecycle Hooks** — Beta (since 1.5.0)
+- **OSS Functions Runtime** — Beta (since 1.6.0)
+- **Advanced Record Authorization** — Beta (since 1.7.0)
+- **Legacy in-process Cloud Code** — Disabled
+- **Mozia Cloud** — Planned
+<!-- mozia:managed:end -->
+
 Mozia Core keeps only its operator runbooks and the documentation its tests read (for example
 the tested install guide, [`docs/GETTING_STARTED.md`](https://github.com/Mozia-Platform/mozia-core/blob/main/docs/GETTING_STARTED.md));
 pages here link to them.
