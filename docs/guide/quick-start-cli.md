@@ -18,7 +18,7 @@ registration is off by default.
 ## 2. Install the CLI and log in
 
 ```bash
-npm install -g mozia-cli@0.6.0
+npm install -g mozia-cli@0.7.0
 mozia login --server http://localhost:8080
 ```
 
@@ -89,7 +89,7 @@ Skipping this step is the single most likely reason a first call returns 404.
 ## 6. Install the SDK
 
 ```bash
-npm install @mozia/js@^0.8.1
+npm install @mozia/js@^0.9.0
 ```
 
 ## 7. Create a record

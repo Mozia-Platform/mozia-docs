@@ -119,14 +119,16 @@ the next and previous page; see [Data](/guide/data#pagination).
 - **[CLI](/sdks/cli)** and the **[CLI command reference](/sdks/cli-reference)**
 
 ::: tip Current status
-These pages describe **Mozia Core 1.6.0** (tag `v1.6.0`), the current release. It builds on the
+These pages describe **Mozia Core 1.7.0** (tag `v1.7.0`), the current release. It builds on the
 earlier stable line — **1.0.0** (the first stable release), **1.1.0** and **1.3.0** (push
 notifications BETA, plus **MySQL 8.4** and **MariaDB 10.11 / 11.4** alongside **PostgreSQL 16**) —
-and adds outbound **Webhooks** (BETA, 1.4.0) and **Lifecycle Hooks** (BETA, 1.5.0): secure
-external HTTP before/after record hooks. All engines are qualified on PHP 8.2 and 8.4 — see
+and adds outbound **Webhooks** (BETA, 1.4.0), **Lifecycle Hooks** (BETA, 1.5.0), the **OSS
+Functions Runtime** (BETA, 1.6.0, disabled by default) and **Advanced Record Authorization**
+(BETA, 1.7.0, opt-in): parent-derived, non-widening record readability via a collection
+`access_policy`. All engines are qualified on PHP 8.2 and 8.4 — see
 [Release status](/guide/compatibility#release-status). The REST API is usable with any HTTP
-client. The published packages are `@mozia/js` **0.7.0**, `@mozia/react-native` **0.4.0** and
-`mozia-cli` **0.5.0** on npm, `mozia_flutter` **1.2.1** on pub.dev, the iOS Swift package tagged
+client. The published packages are `@mozia/js` **0.9.0**, `@mozia/react-native` **0.4.0** and
+`mozia-cli` **0.7.0** on npm, `mozia_flutter` **1.2.1** on pub.dev, the iOS Swift package tagged
 **1.2.0**, and `io.github.mozia-platform:mozia-android` **1.2.0** on Maven Central — see
 [SDK status](/sdks/) and [Versions](/guide/compatibility#versions).
 :::

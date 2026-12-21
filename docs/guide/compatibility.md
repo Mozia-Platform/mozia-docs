@@ -1,6 +1,6 @@
 # Compatibility
 
-What Mozia Core targets (the current release is **1.6.2**), what has actually been verified, and
+What Mozia Core targets (the current release is **1.7.0**), what has actually been verified, and
 what is not implemented. Some 1.0/1.1 qualification narrative is retained below for historical
 context where it has not been superseded.
 
@@ -121,13 +121,21 @@ Upgrading needs a few steps first ([Operations](/guide/operations#upgrading-to-1
 
 ## Release status
 
-The current released Core is **1.6.2** (tag `v1.6.2`). Over the 1.3.0 engine-support line it adds
-outbound **Webhooks** (BETA, 1.4.0), **Lifecycle Hooks** (BETA, 1.5.0) and the **OSS Functions
-Runtime** (BETA, 1.6.0, disabled by default); **MySQL 8.4** and
-**MariaDB 10.11 / 11.4** are first-class supported engines alongside PostgreSQL 16
-(see [Database engines](#database-engines)).
+The current released Core is **1.7.0** (tag `v1.7.0`). Over the 1.3.0 engine-support line it adds
+outbound **Webhooks** (BETA, 1.4.0), **Lifecycle Hooks** (BETA, 1.5.0), the **OSS Functions
+Runtime** (BETA, 1.6.0, disabled by default) and **Advanced Record Authorization** (BETA, 1.7.0,
+opt-in); **MySQL 8.4** and **MariaDB 10.11 / 11.4** are first-class supported engines alongside
+PostgreSQL 16 (see [Database engines](#database-engines)).
 
-**1.6.2** is a delivery-reliability maintenance release (no new features, no schema or API change).
+**1.7.0** adds **Advanced Record Authorization** (BETA, opt-in). A collection may set an
+`access_policy` so a record's readability is derived from a parent record's permissions and
+per-record ACL: a child ACL can still narrow access but never widen it beyond what the parent
+allows (see [Access Policy](/guide/access-policy)). It is **off by default** and managed through the
+Collections API and the CLI (`mozia collections create/update --config`); a dedicated Dashboard
+editor is deferred to a later release. The upgrade applies one additive migration and is
+byte-compatible with 1.6.2 for apps that do not opt in.
+
+**1.6.2** (the prior release) was a delivery-reliability maintenance release (no new features, no schema or API change).
 It bounds retry across Functions, Webhooks, Lifecycle Hooks and Push: a worker killed between
 claiming a delivery and recording its result is no longer re-dispatched without bound — once attempts
 exceed `max_attempts` the delivery is terminalized. That terminal outcome is recorded as **unknown**
@@ -177,13 +185,13 @@ table below. See [SDK status](/sdks/).
 ## Versions
 
 Core, the CLI and each SDK have **independent** version numbers. The versions below are the ones
-published for **Core 1.5.0**.
+published for **Core 1.7.0**.
 
-| Component | Version for Core 1.5.0 | Where to get it |
+| Component | Version for Core 1.7.0 | Where to get it |
 | --- | --- | --- |
-| Mozia Core | 1.6.0 | source (tag `v1.6.0`); build the Docker image locally (no published image) |
-| CLI `mozia-cli` | 0.6.0 | `npm install -g mozia-cli@0.6.0` |
-| JavaScript `@mozia/js` | 0.8.1 | `npm install @mozia/js@^0.8.1` |
+| Mozia Core | 1.7.0 | source (tag `v1.7.0`); build the Docker image locally (no published image) |
+| CLI `mozia-cli` | 0.7.0 | `npm install -g mozia-cli@0.7.0` |
+| JavaScript `@mozia/js` | 0.9.0 | `npm install @mozia/js@^0.9.0` |
 | React Native `@mozia/react-native` | 0.4.0 | `npm install @mozia/react-native@^0.4.0` (with `@mozia/js` ^0.5.0) |
 | Flutter `mozia_flutter` | 1.2.1 | `mozia_flutter: ^1.2.1` (pub.dev) |
 | iOS (Swift Package) | 1.2.0 | `.package(url: "https://github.com/Mozia-Platform/mozia-ios.git", from: "1.2.0")` |
