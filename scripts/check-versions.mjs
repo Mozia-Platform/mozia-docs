@@ -138,6 +138,42 @@ for (const flag of [htmlFlag, onlyHtmlFlag]) {
   }
 }
 
+// Feature-claim consistency: a released feature (has `introduced`) may never be "planned";
+// `introduced` must be <= the current Core; and the features introduced in the current release
+// must equal `newInRelease` (so a historical introduction version is never overwritten by the
+// latest release number). Mirrors the website guard.
+{
+  const cmp = (a, b) => {
+    const pa = a.split('.').map(Number), pb = b.split('.').map(Number);
+    for (let i = 0; i < 3; i++) if ((pa[i] ?? 0) !== (pb[i] ?? 0)) return (pa[i] ?? 0) - (pb[i] ?? 0);
+    return 0;
+  };
+  const RELEASED = new Set(['stable', 'beta', 'available-limited']);
+  const feats = m.features ?? {};
+  const add = (rule, got, want, text) =>
+    findings.push({ file: '.vitepress/release-manifest.json', line: 0, rule, got, want, text });
+  const introducedThis = [];
+  for (const [key, f] of Object.entries(feats)) {
+    if (typeof f !== 'object' || f === null) { add('feature-shape', String(f), 'object', `features.${key} must be an object {status, introduced?}`); continue; }
+    if (f.introduced !== undefined) {
+      if (!/^\d+\.\d+\.\d+$/.test(f.introduced)) add('feature-introduced', f.introduced, 'semver', `features.${key}.introduced`);
+      else {
+        if (cmp(f.introduced, V.core) > 0) add('feature-introduced', f.introduced, `<= ${V.core}`, `features.${key}.introduced ahead of current Core`);
+        if (cmp(f.introduced, V.core) === 0) introducedThis.push(key);
+      }
+      if (f.status === 'planned') add('feature-status', 'planned', 'a released status', `features.${key} has introduced ${f.introduced} but is "planned"`);
+    }
+    if ((f.status === 'planned' || f.status === 'disabled') && f.introduced !== undefined)
+      add('feature-status', f.status, 'no introduced', `features.${key} "${f.status}" must not carry an introduced version`);
+    if (RELEASED.has(f.status) && f.introduced === undefined)
+      add('feature-status', f.status, 'an introduced version', `features.${key} released status needs an introduced version`);
+  }
+  const newInRelease = [...(m.newInRelease ?? [])].sort();
+  const gotNew = introducedThis.sort();
+  if (JSON.stringify(gotNew) !== JSON.stringify(newInRelease))
+    add('new-in-release', `[${gotNew.join(', ')}]`, `[${newInRelease.join(', ')}]`, 'features introduced in the current Core must equal newInRelease');
+}
+
 if (findings.length === 0) {
   console.log('check-versions: OK — all current Core/SDK/CLI version claims match release-manifest.json');
   console.log(`  Core ${V.core} · CLI ${V.cli} · @mozia/js ${V.js} · @mozia/react-native ${V.reactNative} · Flutter ${V.flutter} · iOS ${V.ios} · Android ${V.android}`);

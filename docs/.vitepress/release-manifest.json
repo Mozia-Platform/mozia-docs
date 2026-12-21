@@ -55,13 +55,15 @@
         "rollback": "destructive"
     },
     "features": {
-        "push": "beta",
-        "realtime": "beta",
-        "search": "available-limited",
-        "webhooks": "beta",
-        "lifecycleHooks": "beta",
-        "functions": "beta",
-        "cloudFunctions": "planned",
-        "cloud": "planned"
-    }
+        "realtime": { "label": "Realtime LiveQuery", "status": "beta", "introduced": "1.0.0" },
+        "search": { "label": "Search", "status": "available-limited", "introduced": "1.0.0" },
+        "push": { "label": "Push notifications", "status": "beta", "introduced": "1.3.0" },
+        "webhooks": { "label": "Webhooks", "status": "beta", "introduced": "1.4.0" },
+        "lifecycleHooks": { "label": "Lifecycle Hooks", "status": "beta", "introduced": "1.5.0" },
+        "functions": { "label": "OSS Functions Runtime", "status": "beta", "introduced": "1.6.0" },
+        "advancedRecordAuth": { "label": "Advanced Record Authorization", "status": "beta", "introduced": "1.7.0" },
+        "legacyCloudCode": { "label": "Legacy in-process Cloud Code", "status": "disabled" },
+        "cloud": { "label": "Mozia Cloud", "status": "planned" }
+    },
+    "newInRelease": ["advancedRecordAuth"]
 }

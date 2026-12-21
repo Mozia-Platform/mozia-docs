@@ -179,7 +179,7 @@ the full browser suite, two-client realtime, per-collection partitions and the D
 runtime.
 
 There is no published container image: build it from source as in the
-[Quick Start](/guide/quick-start). The SDKs and CLI are published at the Core 1.3.0 versions in the
+[Quick Start](/guide/quick-start). The SDKs and CLI are published at the Core 1.7.0 versions in the
 table below. See [SDK status](/sdks/).
 
 ## Versions
@@ -203,5 +203,5 @@ The mobile SDKs (React Native, Flutter, iOS, Android) are unchanged since the Co
 maintenance release fixes a `RecordsAPI.search()` compilation defect in 1.1.0; use iOS **1.2.0**
 with Core 1.5.0.
 
-The JavaScript and React Native SDKs work with Core 1.0.0 through 1.3.0. Earlier releases:
+The JavaScript and React Native SDKs work with Core 1.0.0 through 1.7.0. Earlier releases:
 [Core 1.0 at a glance](/history/core-1-0).
