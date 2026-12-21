@@ -51,11 +51,13 @@ const RULES = [
   { label: 'Maven Central mozia-android',      field: 'android',     re: /mozia-android:(\d+\.\d+\.\d+)/g },
   { label: 'SwiftPM mozia-ios',                field: 'ios',         re: /mozia-ios\.git",\s*from:\s*"(\d+\.\d+\.\d+)"/g },
   { label: 'git clone --branch of mozia-core', field: 'core',        re: /--branch\s+v(\d+\.\d+\.\d+)/g },
-  // --- Current-release labels ---
-  { label: 'ships with Core (current)',        field: 'core',        re: /ships?\s+with\s+(?:the\s+)?(?:upcoming\s+)?Core\s+(\d+\.\d+\.\d+)/g },
-  { label: 'the current release is',           field: 'core',        re: /current\s+release\s+is\s+\*{0,2}(\d+\.\d+\.\d+)/g },
-  { label: 'current released Core is',         field: 'core',        re: /current\s+released\s+Core\s+is\s+\*{0,2}(\d+\.\d+\.\d+)/g },
-  { label: 'current release target Core',      field: 'core',        re: /current\s+release\s+target[,:\s]+\*{0,2}Mozia\s+Core\s+(\d+\.\d+\.\d+)/g },
+  // --- Current-release labels (wrap: also matched against whitespace-normalized whole-file
+  //     text, so a claim split across wrapped lines is still caught) ---
+  { label: 'ships with Core (current)',        field: 'core', wrap: true, re: /ships?\s+with\s+(?:the\s+)?(?:upcoming\s+)?Core\s+(\d+\.\d+\.\d+)/g },
+  { label: 'the current release is',           field: 'core', wrap: true, re: /current\s+release\s+is\s+\*{0,2}(\d+\.\d+\.\d+)/g },
+  { label: 'current released Core is',         field: 'core', wrap: true, re: /current\s+released\s+Core\s+is\s+\*{0,2}(\d+\.\d+\.\d+)/g },
+  { label: 'current release target Core',      field: 'core', wrap: true, re: /current\s+release\s+target[,:\s]+\*{0,2}Mozia\s+Core\s+(\d+\.\d+\.\d+)/g },
+  { label: 'Core X, the current release',      field: 'core', wrap: true, re: /Core\s+\*{0,2}(\d+\.\d+\.\d+)\*{0,2},?\s+the\s+current\s+release/g },
 ];
 
 // Stale "upcoming" labels: a now-released version described as upcoming/unreleased is drift.
@@ -89,7 +91,20 @@ const findings = [];
 function scan(files, base) {
   for (const file of files) {
     const rel = relative(base, file);
-    const lines = readFileSync(file, 'utf8').split('\n');
+    const raw = readFileSync(file, 'utf8');
+    const lines = raw.split('\n');
+    // Whole-file pass (whitespace-normalized) for wrap-flagged current-release rules, so a claim
+    // broken across wrapped source lines is still caught. Deduped against the per-line findings.
+    const seenWrap = new Set();
+    const normalized = raw.replace(/\s+/g, ' ');
+    for (const rule of RULES) {
+      if (!rule.wrap) continue;
+      rule.re.lastIndex = 0;
+      let wm;
+      while ((wm = rule.re.exec(normalized)) !== null) {
+        if (wm[1] !== V[rule.field]) seenWrap.add(`${rule.label}|${wm[1]}`);
+      }
+    }
     lines.forEach((line, i) => {
       for (const rule of RULES) {
         rule.re.lastIndex = 0;
@@ -99,6 +114,7 @@ function scan(files, base) {
           const want = V[rule.field];
           if (got !== want) {
             findings.push({ file: rel, line: i + 1, rule: rule.label, got, want, text: line.trim() });
+            if (rule.wrap) seenWrap.delete(`${rule.label}|${got}`);
           }
         }
       }
@@ -120,6 +136,11 @@ function scan(files, base) {
         }
       }
     });
+    // Emit wrap-only findings a per-line pass could not have reported (claim split across lines).
+    for (const key of seenWrap) {
+      const [label, got] = key.split('|');
+      findings.push({ file: rel, line: 0, rule: `${label} (line-wrapped)`, got, want: V.core, text: '(current-release claim split across wrapped lines)' });
+    }
   }
 }
 

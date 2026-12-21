@@ -14,7 +14,7 @@ npm install @mozia/js
 ```
 ::: info Version
 `npm install @mozia/js@^0.9.0` installs **0.9.0**, the current published version. It ships
-with Core 1.7.0 and is **published** on npm.
+with Core 1.7.1 and is **published** on npm.
 See [SDK status](../sdks/).
 :::
 
