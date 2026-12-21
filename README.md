@@ -15,14 +15,14 @@
 
 This repository is the **single source** of Mozia's public documentation: guides, the API
 reference, SDK and CLI pages, DevTools, architecture and examples. It describes the current
-**Mozia Core 1.2.0** release (tag `v1.2.0`); **1.1.2** is the prior release.
+**Mozia Core 1.7.1** release (tag `v1.7.1`); **1.7.0** is the prior release.
 
 Mozia Core keeps only its operator runbooks and the documentation its tests read (for example
 the tested install guide, [`docs/GETTING_STARTED.md`](https://github.com/Mozia-Platform/mozia-core/blob/main/docs/GETTING_STARTED.md));
 pages here link to them.
 
-> **Availability.** Not deployed yet. No documentation host has been chosen, and deploying is
-> manual only (see [Deployment](#deployment)).
+> **Availability.** Deployed at <https://mozia.zossia.com/docs/> via the established atomic
+> InMotion mechanism (see [Deployment](#deployment)).
 
 ## Development
 
@@ -36,7 +36,7 @@ npm run dev        # http://localhost:5173
 ## Checks
 
 ```bash
-npm run check-claims   # fails on claims that are false for Core 1.1.0, internal codes, private paths
+npm run check-claims   # fails on claims that are false for the current Core, internal codes, private paths
 npm run build          # VitePress fails on any dead internal link
 ```
 
