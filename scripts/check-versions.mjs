@@ -57,7 +57,16 @@ const RULES = [
   { label: 'the current release is',           field: 'core', wrap: true, re: /current\s+release\s+is\s+\*{0,2}(\d+\.\d+\.\d+)/g },
   { label: 'current released Core is',         field: 'core', wrap: true, re: /current\s+released\s+Core\s+is\s+\*{0,2}(\d+\.\d+\.\d+)/g },
   { label: 'current release target Core',      field: 'core', wrap: true, re: /current\s+release\s+target[,:\s]+\*{0,2}Mozia\s+Core\s+(\d+\.\d+\.\d+)/g },
-  { label: 'Core X, the current release',      field: 'core', wrap: true, re: /Core\s+\*{0,2}(\d+\.\d+\.\d+)\*{0,2},?\s+the\s+current\s+release/g },
+  // "Core X, the current release" — tolerate an intervening parenthetical such as a tag, e.g.
+  //   "Mozia Core 1.7.0 (tag `v1.7.0`), the current release"
+  // which an earlier version of this rule (no parenthetical) missed on the docs homepage.
+  { label: 'Core X, the current release',      field: 'core', wrap: true, re: /Core\s+\*{0,2}(\d+\.\d+\.\d+)\*{0,2}(?:\s*\([^)]*\))?,?\s+the\s+current\s+release/g },
+  // A tag literal named as the current release must match the current Core (tag v<core>).
+  { label: 'tag vX, the current release',      field: 'core', wrap: true, re: /tag\s+`?v(\d+\.\d+\.\d+)`?\s*\)?,?\s+the\s+current\s+release/g },
+  // Current-release mapping labels: a "Version for Core X" column header or a
+  // "published for/at the Core X" line names the CURRENT Core, so X must be the current version.
+  { label: 'Version for Core X (current map)', field: 'core', wrap: true, re: /Version\s+for\s+Core\s+\*{0,2}(\d+\.\d+\.\d+)/g },
+  { label: 'published for/at Core X (current)',field: 'core', wrap: true, re: /published\s+(?:for\s+|at\s+the\s+)\*{0,2}Core\s+\*{0,2}(\d+\.\d+\.\d+)/g },
 ];
 
 // Stale "upcoming" labels: a now-released version described as upcoming/unreleased is drift.
@@ -93,10 +102,16 @@ function scan(files, base) {
     const rel = relative(base, file);
     const raw = readFileSync(file, 'utf8');
     const lines = raw.split('\n');
-    // Whole-file pass (whitespace-normalized) for wrap-flagged current-release rules, so a claim
-    // broken across wrapped source lines is still caught. Deduped against the per-line findings.
+    // Whole-file pass for wrap-flagged current-release rules, so a claim broken across wrapped
+    // source lines — or across inline HTML tags in rendered output, e.g.
+    //   "Mozia Core 1.7.0</strong> (tag <code>v1.7.0</code>), the current release"
+    // — is still caught. Inline formatting tags are stripped (block tags like <p>/<td>/<li> are
+    // kept, so text from separate elements never joins into a false claim); then whitespace is
+    // normalized. Deduped against the per-line findings.
     const seenWrap = new Set();
-    const normalized = raw.replace(/\s+/g, ' ');
+    const normalized = raw
+      .replace(/<\/?(?:strong|em|b|i|code|span|a|sup|sub|mark|small|wbr)\b[^>]*>/gi, '')
+      .replace(/\s+/g, ' ');
     for (const rule of RULES) {
       if (!rule.wrap) continue;
       rule.re.lastIndex = 0;

@@ -14,7 +14,8 @@
     "check-claims": "bash scripts/check-claims.sh",
     "check-versions": "node scripts/check-versions.mjs",
     "check-versions:html": "node scripts/check-versions.mjs --html docs/.vitepress/dist",
-    "check": "npm run check-versions && npm run check-claims",
+    "test:versions": "node scripts/check-versions.test.mjs",
+    "check": "npm run check-versions && npm run test:versions && npm run check-claims",
     "validate": "npm run check && npm run docs:build && npm run check-versions:html"
   },
   "keywords": [],

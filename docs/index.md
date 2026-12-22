@@ -118,20 +118,51 @@ the next and previous page; see [Data](/guide/data#pagination).
 - **[Examples](/examples/blog)** — blog, chat, e-commerce and social backends
 - **[CLI](/sdks/cli)** and the **[CLI command reference](/sdks/cli-reference)**
 
-::: tip Current status
-These pages describe **Mozia Core 1.7.0** (tag `v1.7.0`), the current release. It builds on the
-earlier stable line — **1.0.0** (the first stable release), **1.1.0** and **1.3.0** (push
-notifications BETA, plus **MySQL 8.4** and **MariaDB 10.11 / 11.4** alongside **PostgreSQL 16**) —
-and adds outbound **Webhooks** (BETA, 1.4.0), **Lifecycle Hooks** (BETA, 1.5.0), the **OSS
-Functions Runtime** (BETA, 1.6.0, disabled by default) and **Advanced Record Authorization**
-(BETA, 1.7.0, opt-in): parent-derived, non-widening record readability via a collection
-`access_policy`. All engines are qualified on PHP 8.2 and 8.4 — see
-[Release status](/guide/compatibility#release-status). The REST API is usable with any HTTP
-client. The published packages are `@mozia/js` **0.9.0**, `@mozia/react-native` **0.4.0** and
-`mozia-cli` **0.7.0** on npm, `mozia_flutter` **1.2.1** on pub.dev, the iOS Swift package tagged
-**1.2.0**, and `io.github.mozia-platform:mozia-android` **1.2.0** on Maven Central — see
-[SDK status](/sdks/) and [Versions](/guide/compatibility#versions).
-:::
+## Current status
+
+These pages describe the current self-hosted **Mozia Core** release and its published client
+packages. Everything below is generated from the canonical release manifest, so it never drifts
+from what is actually published. The REST API is usable with any HTTP client. **Mozia Cloud** is
+not part of this: see [Scope](#scope). For the full picture see
+[Release status](/guide/compatibility#release-status), [SDK status](/sdks/) and
+[Versions](/guide/compatibility#versions).
+
+### Current published releases
+
+<table>
+<thead><tr><th>Component</th><th>Current version</th><th>Registry</th></tr></thead>
+<tbody>
+<tr><td>Mozia Core</td><td><strong>{{ v.versions.core }}</strong> (tag {{ v.versions.coreTag }})</td><td>GitHub release</td></tr>
+<tr v-for="s in v.sdkTable" :key="s.name"><td><a :href="s.link">{{ s.name }}</a></td><td>{{ s.version }}</td><td>{{ s.registry }}</td></tr>
+</tbody>
+</table>
+
+### Feature introduction history
+
+Each feature's **introduced** version is immutable history — the release it first shipped in — and
+is independent of the current Core version above.
+
+<table>
+<thead><tr><th>Feature</th><th>Introduced</th></tr></thead>
+<tbody>
+<tr v-for="f in v.features.filter(f => f.introduced)" :key="f.key"><td>{{ f.label }}</td><td>{{ f.introduced }}</td></tr>
+</tbody>
+</table>
+
+### Feature availability and BETA status
+
+<table>
+<thead><tr><th>Feature</th><th>Status</th><th>Notes</th></tr></thead>
+<tbody>
+<tr v-for="f in v.features" :key="f.key"><td>{{ f.label }}</td><td>{{ f.statusLabel }}</td><td>{{ f.note }}</td></tr>
+</tbody>
+</table>
+
+### Supported database engines and PHP
+
+Qualified engines: **<span v-for="(d, i) in v.compatibility.databases" :key="d">{{ d }}{{ i < v.compatibility.databases.length - 1 ? ', ' : '' }}</span>**, each on **PHP {{ v.compatibility.php.join(' and ') }}** — see
+[Release status](/guide/compatibility#release-status). In-place upgrades are supported from Core
+{{ v.compatibility.upgradeFrom }}.
 
 ## Scope
 

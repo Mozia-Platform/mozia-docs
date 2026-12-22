@@ -1,6 +1,16 @@
+---
+description: What Mozia Core targets and what has actually been verified — supported database engines, PHP versions, SDK and CLI compatibility, the current release and what is not implemented.
+---
+
 # Compatibility
 
-What Mozia Core targets (the current release is **1.7.1**), what has actually been verified, and
+<script setup>
+// Current-release version comes from release-manifest.json via the data loader, so the
+// current-release mentions below never drift. Historical/qualification versions stay literal.
+import { data as v } from '../.vitepress/versions.data.ts'
+</script>
+
+What Mozia Core targets (the current release is **{{ v.versions.core }}**), what has actually been verified, and
 what is not implemented. Some 1.0/1.1 qualification narrative is retained below for historical
 context where it has not been superseded.
 
@@ -179,17 +189,17 @@ the full browser suite, two-client realtime, per-collection partitions and the D
 runtime.
 
 There is no published container image: build it from source as in the
-[Quick Start](/guide/quick-start). The SDKs and CLI are published at the Core 1.7.0 versions in the
+[Quick Start](/guide/quick-start). The SDKs and CLI are published at the Core {{ v.versions.core }} versions in the
 table below. See [SDK status](/sdks/).
 
 ## Versions
 
 Core, the CLI and each SDK have **independent** version numbers. The versions below are the ones
-published for **Core 1.7.0**.
+published for **Core {{ v.versions.core }}**.
 
-| Component | Version for Core 1.7.0 | Where to get it |
+| Component | Version for Core {{ v.versions.core }} | Where to get it |
 | --- | --- | --- |
-| Mozia Core | 1.7.0 | source (tag `v1.7.0`); build the Docker image locally (no published image) |
+| Mozia Core | {{ v.versions.core }} | source (tag `v1.7.1`); build the Docker image locally (no published image) |
 | CLI `mozia-cli` | 0.7.0 | `npm install -g mozia-cli@0.7.0` |
 | JavaScript `@mozia/js` | 0.9.0 | `npm install @mozia/js@^0.9.0` |
 | React Native `@mozia/react-native` | 0.4.0 | `npm install @mozia/react-native@^0.4.0` (with `@mozia/js` ^0.5.0) |
@@ -203,5 +213,5 @@ The mobile SDKs (React Native, Flutter, iOS, Android) are unchanged since the Co
 maintenance release fixes a `RecordsAPI.search()` compilation defect in 1.1.0; use iOS **1.2.0**
 with Core 1.5.0.
 
-The JavaScript and React Native SDKs work with Core 1.0.0 through 1.7.0. Earlier releases:
+The JavaScript and React Native SDKs work with Core 1.0.0 through {{ v.versions.core }}. Earlier releases:
 [Core 1.0 at a glance](/history/core-1-0).
