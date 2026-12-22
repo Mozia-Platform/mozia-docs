@@ -21,7 +21,10 @@ hero:
 
 <script setup>
 // Current SDK versions come from release-manifest.json via the data loader, so the badges
-// below never drift from the manifest. See .vitepress/versions.ts.
+// below never drift from the manifest. See .vitepress/versions.ts. withBase() applies the
+// site base (/docs/) to dynamic links, which VitePress does not rewrite the way it does
+// static markdown links.
+import { withBase } from 'vitepress'
 import { data as v } from './.vitepress/versions.data.ts'
 </script>
 
@@ -133,7 +136,7 @@ not part of this: see [Scope](#scope). For the full picture see
 <thead><tr><th>Component</th><th>Current version</th><th>Registry</th></tr></thead>
 <tbody>
 <tr><td>Mozia Core</td><td><strong>{{ v.versions.core }}</strong> (tag {{ v.versions.coreTag }})</td><td>GitHub release</td></tr>
-<tr v-for="s in v.sdkTable" :key="s.name"><td><a :href="s.link">{{ s.name }}</a></td><td>{{ s.version }}</td><td>{{ s.registry }}</td></tr>
+<tr v-for="s in v.sdkTable" :key="s.name"><td><a :href="withBase(s.link)">{{ s.name }}</a></td><td>{{ s.version }}</td><td>{{ s.registry }}</td></tr>
 </tbody>
 </table>
 
